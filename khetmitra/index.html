@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>MTD KhetMitra | પાકનું કેલેન્ડર અને ખાતર ગણતરી</title>
+<meta name="description" content="ગુજરાતી ખેડૂત માટે બજાર ભાવ, પાક મુજબ ખાતરની ગણતરી, જીવાત અને રોગનાં લક્ષણો, જમીન માપણી અને ખેડૂત યોજનાઓ."/>
+<title>ખેતમિત્ર | ગુજરાતના બજાર ભાવ, પાક સંરક્ષણ અને ખાતર કેલેન્ડર</title>
 <style>
 *{box-sizing:border-box}body{background:#f6f7ef;color:#183e30;margin:0;font:15px/1.55 Arial,"Noto Sans Gujarati",sans-serif}header{background:white;border-bottom:1px solid #e2e7dc}nav,main{width:min(1050px,93%);margin:auto}nav,.row,h2,.brand{display:flex;align-items:center;justify-content:space-between;gap:10px}nav{height:72px}.brand{font:bold 22px Arial;letter-spacing:-.8px}.brand span{color:#539136}button,input,select{font:inherit;color:inherit;border:1px solid #cbd7cc;border-radius:10px;background:white;padding:11px;min-width:0}button,select{cursor:pointer}button:hover,select:hover{border-color:#238256}input,select{display:block;width:100%;margin-top:6px;height:48px;font-size:16px}input:focus,select:focus,button:focus-visible{outline:3px solid #a5d38e}nav button{padding:7px 14px;font-weight:bold}.hero{background:#143f32;position:relative;overflow:hidden;border-radius:22px;color:white;margin:24px 0;padding:36px}.hero svg{position:absolute;right:0;bottom:0;height:100%;width:55%}.hero div{position:relative;width:54%}h1{font-size:clamp(24px,3vw,35px);line-height:1.4;margin:0 0 8px}.hero p{margin:0;color:#e1f1dc}.grid,.pair{display:grid;grid-template-columns:1.18fr 1fr;gap:22px;align-items:start}.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}section,aside{background:white;border:1px solid #dfe6da;border-radius:20px;padding:25px;box-shadow:0 5px 16px #183e3006;min-width:0}h2{justify-content:flex-start;margin:0 0 16px;font-size:20px}i{font:700 15px Arial;border-radius:11px;background:#e3f2d8;color:#306827;padding:10px}.tabs{background:#eff3ec;padding:4px;display:flex;border-radius:12px}.tabs button{border:0;background:none;width:50%;font-weight:bold;font-size:14px}.tabs [aria-pressed=true]{background:#1b6548;color:white}label{font-weight:bold;font-size:14px;min-width:0}small,p,footer{color:#576e60;font-size:14px}hr{border:0;border-top:1px solid #e1e8de;margin:22px 0}.summary{background:#eef6df;border-radius:14px;padding:18px 20px}.summary strong{font-size:30px;display:block;overflow-wrap:anywhere}.row{padding:10px 0;border-bottom:1px dashed #d9e2d7}.row b{text-align:right;overflow-wrap:anywhere}.area{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.area div{background:#f6f8f4;border-radius:10px;padding:10px 14px;overflow-wrap:anywhere}.area b{display:block;font-size:18px}.primary{background:#196245;color:white;font-weight:bold;width:100%;border:0}.primary:hover{background:#114232}footer{text-align:center;padding:20px}#reset{border:none;font-weight:bold;color:#286949;width:100%;margin-top:6px}#warning{color:#a23f17} [hidden]{display:none!important}
 @media(max-width:760px){.grid{grid-template-columns:1fr;gap:14px}section,aside{padding:17px}.hero{padding:22px 18px 112px;margin:14px 0}.hero div{width:100%}.hero svg{width:100%;height:110px}.brand{font-size:19px}nav{height:60px}.pair{gap:9px}input,select{padding:8px}.tabs button{padding:10px 3px}}
@@ -27,12 +28,41 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:bold;color:#15583e}#n
 .dose strong{display:block;font-size:16px;overflow-wrap:anywhere}.dose em{display:block;font-style:normal;font-size:14px;color:#535b51}.dose small{margin:4px 0;display:block}
 .trace .dose{background:#fffaf0}.basis{font-size:15px;font-weight:bold;padding:10px 0;color:#125837}.caution{color:#8b4112}
 @media print{#doseInputs{display:none}.dose{border:1px solid #ddd}.event{break-inside:avoid}}
+[hidden]{display:none!important}
+#backHome{font-weight:bold;color:#175b40;margin:20px 0;display:inline-block}
+#home a,#shield a,#toPest{color:#145b40;font-weight:bold;text-underline-offset:4px}
+.shortcuts,.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.shortcuts a,.services a{display:flex;gap:13px;align-items:center;border-radius:16px;border:1px solid #dbe5d9;background:white;padding:18px 15px;text-decoration:none;font-size:17px}
+.shortcuts svg{width:44px;height:44px;flex-shrink:0;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none;background:#e4f4dc;padding:9px;border-radius:13px}
+.shortcuts a:first-child svg{color:#99560c;background:#fff0cf}.shortcuts a:nth-child(3) svg{background:#dff2ef}.shortcuts a:last-child svg{color:#525090;background:#edecfb}
+.shortcuts a:hover,.services a:hover{border-color:#428c61;box-shadow:0 4px 10px #193e3012}
+.hubgrid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+.sidecol{display:flex;flex-direction:column;gap:14px;min-width:0}
+#pick{flex:1}#pick label{display:block;margin:10px 0}
+#home button:disabled{opacity:.5;cursor:default}
+.helpbox,.topline{display:flex;justify-content:space-between;align-items:center;gap:7px}
+.helpbox{padding:17px;background:#e1efcf;border-radius:16px;font-size:16px}.helpbox a{text-align:right}
+#weight{width:auto;height:41px;margin:0;background:#f4f8ee;padding:5px;font-size:14px}
+.topline h2{margin:0}#home table{width:100%;border-collapse:collapse;text-align:right;font-size:16px;font-variant-numeric:tabular-nums}
+#home td,#home th{padding:10px 5px;border-bottom:1px solid #e5ecdf}#home th{font-size:14px;background:#eff5e9}
+#home td:first-child,#home th:first-child{text-align:left;padding-left:9px}
+#home td:last-child{font-weight:bold;color:#116642}
+#home small{display:block;font-weight:400;font-size:13px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.pills a,.pills button{border-radius:20px;background:#f2f6ec;padding:7px 11px;font-size:14px;text-decoration:none}
+#protectLink,#toPest{display:block;width:100%;font-weight:bold;margin-top:10px;background:#fff8e8;border:1px solid #edd7a0}
+.morehead{margin:28px 0 12px}.services a{display:block;font-size:16px}.services small{margin-top:5px}
+#shield{max-width:800px;margin:auto}#shield details{background:#f4f8ef;border-radius:14px;padding:15px;margin:12px 0}
+#shield summary{cursor:pointer;font-weight:bold}#shield p,#shield li{font-size:16px;line-height:1.75}#shield .primary{margin-top:15px}
+@media(max-width:910px){.shortcuts,.services{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.hubgrid{grid-template-columns:1fr}.shortcuts a{font-size:15px;padding:12px 8px;gap:7px}.shortcuts svg{width:34px;height:34px;padding:6px}}
+@media(max-width:520px){#market{padding:13px}#home table{font-size:14px}#home td,#home th{padding:9px 3px}#home td:first-child{padding-left:3px}#home th{font-size:12px}.topline h2{font-size:17px}.services a{padding:12px}.shortcuts a{font-size:14px}#shield .pair{grid-template-columns:1fr}}
+@media print{#backHome,#toPest,#shield .pair{display:none!important}}
 </style>
 </head>
 <body>
-<header><nav><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="12" fill="#175b40"/><path fill="#c7e976" d="M18 27Q16 9 33 8Q34 24 18 27"/><path fill="white" d="M17 26Q5 25 6 14Q17 14 17 26M6 32Q17 23 34 31Q17 29 6 34"/></svg><div>MTD <span>KhetMitra</span></div></div><button id="lang">हिन्दी</button></nav></header>
+<header><nav><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="12" fill="#175b40"/><path fill="#c7e976" d="M18 27Q16 9 33 8Q34 24 18 27"/><path fill="white" d="M17 26Q5 25 6 14Q17 14 17 26M6 32Q17 23 34 31Q17 29 6 34"/></svg><div>MTD <span>KhetMitra</span></div></div><a id="phoneTop" style="color:#176242;font-weight:bold;text-decoration:none;font-size:14px" href="tel:18001801551">કિસાન હેલ્પલાઇન ↗</a><button id="lang">हिन्दी</button></nav></header>
 <main>
-<div class="hero">
+<a id="backHome" href="#home" hidden>← ખેતમિત્ર • મુખ્ય પાનું</a><div id="banner" class="hero">
 <svg viewBox="0 0 520 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#87c2a7"/><stop offset="1" stop-color="#ffe497"/></linearGradient><linearGradient id="fade"><stop stop-color="#143f32"/><stop offset="1" stop-color="#143f32" stop-opacity="0"/></linearGradient></defs>
 <path fill="url(#sky)" d="M0 0H520V180H0Z"/><circle cx="364" cy="67" r="40" fill="#ffed9f"/>
@@ -45,8 +75,45 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:bold;color:#15583e}#n
 <g fill="#174833"><path d="M466 108l4 -49 5 49M489 111l3 -39 5 39"/><ellipse cx="470" cy="58" rx="12" ry="34"/><ellipse cx="493" cy="68" rx="9" ry="27"/></g>
 <g transform="translate(281 66)"><path d="M3 28H73V42H3ZM9 7H40V32H9Z" fill="#f6ad39"/><path fill="#204637" d="M5 4H43V9H5ZM14 10H35V26H14ZM59 15H63V30H59Z"/><circle cx="17" cy="39" r="17" fill="#183e30"/><circle cx="17" cy="39" r="8" fill="#f2d88a"/><circle cx="64" cy="43" r="11" fill="#183e30"/><circle cx="64" cy="43" r="5" fill="#f2d88a"/></g>
 <path fill="url(#fade)" d="M0 0H230V180H0Z"/></svg>
-<div><h1 data-t="પાકનું કેલેન્ડર અને ખાતર ગણતરી|फसल कैलेंडर और खाद की गणना"></h1><p data-t="પાક પસંદ કરો, ખાતરનો સમય જાણો અને જમીન પ્રમાણે ખર્ચ ગણો.|फसल चुनें, खाद देने का समय देखें और खेत के माप से खर्च निकालें।"></p></div></div>
-<div class="tabs switch"><button id="schedule" data-t="પાકનું ખાતર કેલેન્ડર|खाद का कैलेंडर"></button><button id="calc" data-t="જમીન અને ખર્ચ ગણો|जमीन और खर्च का हिसाब"></button></div>
+<div><h1>ખેતીની વાત, ગુજરાતીમાં</h1><p>તમારા પાકના બજાર ભાવ જુઓ, ખાતરની માત્રા ગણો અને રોગ–જીવાતની તપાસ ક્યારે કરવી તે જાણો.</p></div></div>
+<div id="home">
+<div class="shortcuts">
+<a href="#market"><svg viewBox="0 0 32 32"><path d="M4 27h24M7 22v-6m8 6V12m8 10V9M4 11l9-6 5 2 9-5"/></svg>બજાર ભાવ</a>
+<a href="#feed"><svg viewBox="0 0 32 32"><path d="M16 27V16Q14 4 28 4Q28 17 16 16M16 21Q3 21 3 10Q14 10 16 21M6 28Q16 23 26 28"/></svg>ખાતર કેલેન્ડર</a>
+<a href="#protect"><svg viewBox="0 0 32 32"><path d="M16 3L28 8Q28 24 16 29Q4 24 4 8ZM10 15l4 4 8-9"/></svg>રોગ અને જીવાત</a>
+<a href="#land"><svg viewBox="0 0 32 32"><rect x="6" y="3" width="20" height="26" rx="3"/><path d="M10 8h12v4H10ZM11 18h1m4 0h1m4 0h1M11 23h1m4 0h1m4 0h1"/></svg>જમીન અને ખર્ચ</a>
+</div>
+<div class="hubgrid">
+<section id="market"><div class="topline"><h2>માર્કેટ યાર્ડના ભાવ</h2><select id="weight" aria-label="ભાવનું એકમ"><option value="5">૨૦ કિલો</option><option value="1">૧ ક્વિન્ટલ</option></select></div>
+<p>૧૯ ડિસેમ્બર ૨૦૨૬ · નોંધાયેલા ભાવ, આપમેળે બદલાતા નથી.</p>
+<table><thead><tr><th>પાક / યાર્ડ</th><th>નીચો</th><th>ઊંચો</th><th>પ્રચલિત</th></tr></thead><tbody id="quotes"></tbody></table>
+<p>ભાવ રૂપિયામાં છે. પાકના નામ પર ક્લિક કરીને નવા ભાવ અને આવકની તારીખ તપાસો.</p>
+<div class="pills"><a href="https://www.apmcrajkot.com/daily_rates/">રાજકોટ APMC ↗</a><a href="https://www.enam.gov.in/web/dashboard/live_price">અન્ય યાર્ડ • e-NAM ↗</a></div>
+</section>
+<div class="sidecol">
+<section id="pick"><h2>મારા પાકની સંભાળ</h2><label>પાક શોધો<input id="findPlan" type="search" placeholder="જેમ કે કાકડી, કપાસ, jeera"/></label>
+<label>પાક અને પદ્ધતિ<select id="choice"></select></label><p id="found" role="status"></p>
+<div class="pills" id="quick"><button value="49">કપાસ</button><button value="104">શિયાળુ ખીરા</button><button value="60">મગફળી</button><button value="70">જીરું</button></div>
+<button class="primary" id="feedLink">ખાતર ક્યારે અને કેટલું આપવું? →</button>
+<button id="protectLink">જીવાત અને છંટકાવ તપાસો →</button></section>
+<div class="helpbox">ખેતી અંગે પ્રશ્ન છે? <a href="tel:18001801551">કિસાન કૉલ સેન્ટર<br/>1800 180 1551</a></div>
+</div></div>
+<h2 class="morehead">ખેડૂત માટે ઉપયોગી સેવાઓ</h2>
+<div class="services">
+<a href="https://mausam.imd.gov.in/imd_latest/contents/subdivisionwise-warning_mc.php?id=9">હવામાન અને ચેતવણી ↗<small>વરસાદ અને પવન • IMD અમદાવાદ</small></a>
+<a href="https://ikhedut.gujarat.gov.in/">યોજના અને સહાય ↗<small>ગુજરાત સરકાર • iKhedut</small></a>
+<a href="https://soilhealth.dac.gov.in/">જમીનની તપાસ ↗<small>સોઇલ હેલ્થ કાર્ડ</small></a>
+<a href="https://pmkisan.gov.in/">પી.એમ. કિસાન ↗<small>લાભાર્થીની સ્થિતિ અને નોંધણી</small></a>
+</div>
+</div>
+<section id="shield" hidden>
+<h2>પાક સંરક્ષણ અને છંટકાવ</h2>
+<div class="pair"><label>નામથી શોધો<input type="search" id="pestQuery" placeholder="પાકનું નામ"/></label><label>પાક અને પદ્ધતિ<select id="pestCrop"></select></label></div>
+<div id="advicePanel" aria-live="polite"></div>
+<div class="trace"><h3>દવા વાપરતાં પહેલાં</h3>લેબલ પર પાક, જીવાત, ફોર્મ્યુલેશન, માત્રા અને છેલ્લાં છંટકાવથી તોડણી સુધીનો સમય તપાસો. પાક માટે મંજૂરી ન હોય તો વાપરશો નહીં. પવન કે વરસાદમાં છંટકાવ ટાળો. સુરક્ષા સાધનો પહેરો. નિષ્ણાતની પુષ્ટિ વગર દવા કે ખાતર ભેળવશો નહીં.<p><a href="tel:18001801551">ગુજરાતીમાં સલાહ • 1800 180 1551</a></p></div>
+<button id="toFeed" class="primary">આ પાકનું ખાતર કેલેન્ડર →</button>
+</section>
+<div id="tools" hidden><div class="tabs switch"><button id="schedule" data-t="પાકનું ખાતર કેલેન્ડર|खाद का कैलेंडर"></button><button id="calc" data-t="જમીન અને ખર્ચ ગણો|जमीन और खर्च का हिसाब"></button></div>
 <section id="calendar">
 <div class="row"><h2 data-t="તમારો પાક પસંદ કરો|अपनी फसल चुनें"></h2><small id="count"></small></div>
 <div class="pair"><label><span data-t="પાકનો પ્રકાર|फसल का वर्ग"></span><select id="group"></select></label><label><span data-t="નામથી શોધો|नाम से खोजें"></span><input type="search" id="searchCrop" placeholder="કપાસ / कपास / cotton"/></label></div>
@@ -58,7 +125,7 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:bold;color:#15583e}#n
 <label id="dateRateBox" hidden="hidden"><span data-t="ખારેક • આ મહિને પ્રતિ છોડ ખાતર (ગ્રામ), સ્થાનિક ભલામણ મુજબ|खजूर • इस महीने प्रति पौधा खाद (ग्राम), स्थानीय सलाह से"></span><input id="dateRate" inputmode="decimal"/></label>
 <label id="waterBox" hidden="hidden"><span data-t="સ્પ્રે ટાંકીમાં તૈયાર દ્રાવણ (લિટર)|स्प्रे टंकी में तैयार घोल (लीटर)"></span><input id="litres" value="15" inputmode="decimal"/></label>
 </div>
-<div id="plan" aria-live="polite"></div>
+<button id="toPest" data-t="આ પાકની જીવાત અને છંટકાવ જુઓ →|इस फसल की कीट और छिड़काव जानकारी (गुजराती) →"></button><div id="plan" aria-live="polite"></div>
 <details id="extra"><summary data-t="સ્થાનિક નિષ્ણાતની સલાહ ઉમેરો|स्थानीय विशेषज्ञ की सलाह जोड़ें"></summary>
 <p data-t="આ નોંધ આ જ પાનાં પર રહેશે. પાનું બંધ કરતાં પહેલાં PDF સાચવો.|यह नोट इसी पेज पर रहेगा। पेज बंद करने से पहले PDF सेव करें।"></p>
 <div class="pair"><label><span data-t="ખાતર અથવા સૂક્ષ્મ તત્ત્વ|खाद या सूक्ष्म तत्व"></span><input id="advice" maxlength="120"/></label><label><span data-t="દિવસ, અલ્પવિરામથી અલગ કરો|दिन, कॉमा से अलग करें"></span><input id="days" placeholder="20, 40, 60"/></label></div>
@@ -85,7 +152,7 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:bold;color:#15583e}#n
 <div id="output" aria-live="polite"></div>
 <button class="primary" id="print" data-t="પ્રિન્ટ / PDF સાચવો|प्रिंट / PDF सेव करें"></button>
 <button id="reset" data-t="ફરીથી શરૂ કરો|फिर से शुरू करें"></button></aside></div>
-<footer>MTD KhetMitra · <span data-t="માપ અને ખર્ચ અંદાજિત છે.|माप और खर्च अनुमानित हैं।"></span></footer>
+</div><footer>MTD KhetMitra · <span data-t="માપ અને ખર્ચ અંદાજિત છે.|माप और खर्च अनुमानित हैं।"></span></footer>
 </main>
 <script>
 (()=>{
@@ -412,7 +479,7 @@ function winterPlan(c,start){
 function showPlan(){
  
  showNotes()
- const c=crops[$('crop').value],out=$('plan')
+ $('toPest').hidden=!$('crop').value;const c=crops[$('crop').value],out=$('plan')
  $('printPlan').disabled=!c
  $('datebox').hidden=!c||c.mode==='A'||!c.events.match(/(?:^| )m?\d/)&&!micros[c.micro]?.[2]
  $('doseInputs').hidden=!c
@@ -447,7 +514,7 @@ $('goCalc').onclick=()=>{
  if($('unit').selectedIndex===1)$('local').value=$('vigha').value
  $('rate').value='';mode(false)
  }
- view(false);$('size').focus()
+ goPage('land');$('size').focus()
 }
 $('printPlan').onclick=()=>window.print()
 $('searchCrop').oninput=filterCrops
@@ -485,8 +552,143 @@ $('add').onclick=()=>{
 }
 
 language();mode(false)
-if(typeof location!=='undefined'&&location.hash==='#winter-khira'){$('crop').value=String(winterCrop.id);view(true);showPlan()}
+const marketRows=[
+['કપાસ','બોટાદ (હડદડ)',9110,10125,9625,'cotton/gujarat/botad%28haddad%29-apmc'],
+['મગફળી','અમરેલી',5000,7750,7225,'groundnut/gujarat/the-agricultural-produce-market-committee-amreli'],
+['જીરું','ઊંઝા',21000,27125,24600,'cummin-seed%28jeera%29/gujarat/unjha-apmc'],
+['ડુંગળી','મહુવા (સ્ટેશન રોડ)',750,3125,1891,'onion/gujarat/mahuva%28station-road%29-apmc'],
+['ઘઉં','રાજકોટ',2750,3355,3050,'wheat/gujarat/rajkot-apmc']]
+function market(){
+ $('quotes').innerHTML=marketRows.map(([crop,yard,lo,high,modal,url])=>'<tr><td><a href="https://www.livemandirates.com/commodity/'+url+'">'+crop+' ↗</a><small>'+yard+'</small></td>'+[lo,high,modal].map(x=>'<td>₹'+fmt(x/Number($('weight').value),2)+'</td>').join('')+'</tr>').join('')
+}
+$('weight').onchange=market;market()
+const plantInfo={}
+function entry(ids,stage,pest,chemical,wait){
+ for(const id of ids.split(','))(plantInfo[id]??=[]).push([stage,pest,chemical,wait])
+}
+const ac='Acetamiprid 20% SP',af='Afidopyropen 50 g/L DC',eb='Emamectin benzoate 5% SG',ct='Chlorantraniliprole 18.5% SC',tm='Thiamethoxam 25% WG',im='Imidacloprid 17.8% SL'
+entry('0,1','નવી ડાળીઓ અને ફળ પર કાણાં કે સુકાયેલી ટોચ દેખાય ત્યારે','ડૂંખ અને ફળ કોરી ખાનાર ઇયળ',eb,5)
+plantInfo[0][0][3]=3
+entry('0','વૃદ્ધિ વખતે પાનની નીચે તપાસો','સફેદમાખી અને તડતડિયાં',af,1)
+entry('1,4','કૂણી પાંદડી પર વસાહત દેખાય ત્યારે','મોલો',ac,3)
+plantInfo[4][0][3]=7
+entry('2','વેલની વૃદ્ધિથી ફળ ઉતારવા સુધી પાનની નીચે તપાસો','સફેદમાખી',af,5)
+entry('3','નવી કૂંપળો અને ફૂલમાં તપાસો','થ્રિપ્સ',ac,3)
+entry('3,5','ફળ બેસે ત્યારે ઈંડાં અને નાની ઇયળ તપાસો','ફળ કોરી ખાનાર ઇયળ',ct,3)
+entry('4','દડો બંધાતા પહેલાં અંદરનાં પાન જુઓ','હીરાફૂદી',ct,3)
+entry('5','વૃદ્ધિ વખતે પાનની નીચે તપાસો','સફેદમાખી',tm,5)
+entry('6','ફૂલ બંધાતા પહેલાં પાન પર નાનાં કાણાં તપાસો','હીરાફૂદી','Spinosad 2.5% SC',3)
+entry('10','નાનાં ફળ પર કાણાં દેખાય ત્યારે','ફળ કોરી ખાનાર ઇયળ',ct,7)
+entry('19','વેલ વધે ત્યારે પાનની નીચે તપાસો','સફેદમાખી અને લાલ કરોળી','Diafenthiuron 50% WP',5)
+entry('30,31','પાનની ગડીમાં ચાંદી જેવી લીટીઓ દેખાય ત્યારે','થ્રિપ્સ','Fipronil 80% WG',15)
+entry('49,50','કૂંપળથી જીંડવા સુધી પાનની નીચે તપાસો','મોલો, તડતડિયાં, થ્રિપ્સ, સફેદમાખી','Flonicamid 50% WG',25)
+entry('49,50','ફૂલ અને લીલાં જીંડવાં તપાસો','અમેરિકન લીલી ઇયળ','Spinosad 45% SC',10)
+entry('51','પોંગળીમાં નાનાં કાણાં અને તાજી હગાર તપાસો','લશ્કરી ઇયળ (ફોલ આર્મીવર્મ)','Emamectin benzoate 1.5% + Profenofos 35% WDG (તૈયાર ફોર્મ્યુલેશન)',35)
+entry('54','ઊંબી આવે ત્યારે દાણા અને પાન તપાસો','મોલો',tm,21)
+entry('55,56','ફૂટ વખતે છોડના થડ પાસે તપાસો','બદામી ચૂસિયાં',ac,7)
+entry('55,56','ફૂટ વખતે સૂકી ડૂંખ અને વળેલાં પાન તપાસો','ગાભમારો અને પાન વાળનાર ઇયળ',ct,47)
+entry('60','પાન ચવાયેલાં દેખાય ત્યારે નાની ઇયળો તપાસો','સ્પોડોપ્ટેરા (લશ્કરી ઇયળ)','Flubendiamide 20% WG',31)
+entry('60','વૃદ્ધિ વખતે પાનની નીચે તપાસો','મોલો અને તડતડિયાં',im,40)
+entry('62','પાનમાં કાણાં અને ડાળીમાં વીંટી જેવા કાપ તપાસો','લીલી અર્ધગોળાકાર ઇયળ, થડમાખી અને ગર્ડલ બીટલ',ct,22)
+entry('64','કળી પહેલાં પાનની નીચે તપાસો','સફેદમાખી, તડતડિયાં અને થ્રિપ્સ',im,30)
+entry('65,70','ફૂલદાંડી અને નવી કૂંપળો તપાસો','મોલો',tm,21)
+plantInfo[70][0][3]=5
+entry('66,67','ફૂલથી શીંગ ભરાય ત્યાં સુધી નાની ઇયળ તપાસો','શીંગ કોરી ખાનાર ઇયળ',eb,14)
+entry('69','શીંગ બેસતી વખતે તપાસો','શીંગ કોરી ખાનાર ઇયળ',ct,20)
+entry('77','મંજરી પર જીવાત અને ચીકાશ તપાસો','મધિયો',tm,30)
+entry('80','નવી ફૂટ અને નાનાં ફળની તપાસ કરો','થ્રિપ્સ અને ફળ કોરી ખાનાર ઇયળ','Lambda-cyhalothrin 4.9% CS',5)
+entry('81,82','નવી ફૂટ તપાસો','સિટ્રસ સિલા',tm,20)
+entry('85','નવી ફૂટ અને નાની દ્રાક્ષ તપાસો','થ્રિપ્સ',eb,5)
+function watchFor(n){
+ if(n===104||n===2||n>=9&&n<=20)return 'વેલ વધે ત્યારે પાનની નીચે સફેદમાખી અને પીળા ખૂણાવાળા ડાઘ તપાસો. ફળ બેસે ત્યારે ફળમાખીના ડંખ જુઓ. સડેલાં ફળ અલગ કરો.'
+ if(n===49||n===50)return 'ફૂલ આવે ત્યારથી ચોંટેલી પાંખડીઓ અને જીંડવામાં ગુલાબી ઇયળ તપાસો. ફેરોમોન ટ્રેપની નોંધ રાખો. અસરગ્રસ્ત ફૂલ અલગ કરો.'
+ if([4,6,8,46].includes(n))return 'અંદરના પાન અને પાનની નીચે ઈંડાં, લીલી ઇયળ અને ઝીણાં કાણાં તપાસો. દડો કે ફૂલ બંધાય તે પહેલાં ખાસ નજર રાખો.'
+ if([30,31,32].includes(n))return 'બે પાનની વચ્ચે થ્રિપ્સ, પાન પર ચાંદી જેવી લીટી અને જાંબલી ડાઘ તપાસો. ડાઘ અને જીવાતનું નિદાન અલગથી કરાવો.'
+ if(n>=21&&n<=26||n>=66&&n<=69)return 'કૂંપળે મોલો અને ફૂલથી શીંગ ભરાય ત્યાં સુધી ઇયળ અને કાણાં તપાસો. અસરગ્રસ્ત શીંગ ખોલીને જુઓ.'
+ if(n>=28&&n<=39||n===74||n===75)return 'ઉગાવા પછી છોડ પીળો પડે તો મૂળ અને કંદ તપાસો. પોચો સડો હોય તો પાણી ભરાતું અટકાવો અને નમૂનો બતાવો.'
+ if(n>=51&&n<=58||n===40||n===103)return 'ઉગાવા પછી વચ્ચેનું પાન સુકાય છે કે નહીં અને થડમાં કાણાં તપાસો. વધતી અવસ્થામાં પાન પર ધાબાં અને ઇયળની હગાર જુઓ.'
+ if(n>=70&&n<=76)return 'વૃદ્ધિ અને ફૂલ સમયે છોડ સુકાવા, પાન પર ડાઘ, સફેદ ભૂકી અને મોલા માટે તપાસો. આખો છોડ સુકાય તો મૂળનો નમૂનો પણ લો.'
+ if(n>=77&&n<=94)return 'નવી ફૂટ પર ચૂસિયા જીવાત, ફૂલ સમયે મંજરી અને ફળ બેસે ત્યારે ડાઘ કે ડંખ તપાસો. ખરી પડેલાં અસરગ્રસ્ત ફળ અલગ કરો.'
+ if(n>=95&&n<=101)return 'નવી કૂંપળ અને કળીમાં થ્રિપ્સ, પાનની નીચે કરોળી અને ફૂલ પર ડાઘ તપાસો.'
+ if(n>=41&&n<=48||n===102)return 'દરેક કાપણી પહેલાં પાનની નીચે જીવાત અને ડાઘ તપાસો. આગામી કાપણી સુધી સલામત અંતર ન મળે તો દવા વાપરશો નહીં.'
+ return 'ઉગાવા પછી મૂળ પાસે સડો, નવી વૃદ્ધિમાં પાન નીચે ચૂસિયા જીવાત અને ફૂલ વખતે ઈંડાં કે ઇયળ તપાસો. અસરગ્રસ્ત ભાગનો ફોટો લો.'
+}
+const guides={"0":"https://niphm.gov.in/IPMPackages/Brinjal.pdf","1":"https://www.niphm.gov.in/IPMPackages/Okra.pdf","2":"https://niphm.gov.in/IPMPackages/CucurbitaceousVegetable.pdf","3":"https://niphm.gov.in/IPMPackages/Chillies-Capsicum-R.pdf","4":"https://www.niphm.gov.in/IPMPackages/CabbageandCauliflower.pdf","5":"https://niphm.gov.in/IPMPackages/Tomato.pdf","6":"https://www.niphm.gov.in/IPMPackages/CabbageandCauliflower.pdf","7":"https://niphm.gov.in/IPMPackages/Chillies-Capsicum-R.pdf","8":"https://www.niphm.gov.in/IPMPackages/CabbageandCauliflower.pdf","9":"https://niphm.gov.in/IPMPackages/CucurbitaceousVegetable.pdf","10":"https://niphm.gov.in/IPMPackages/CucurbitaceousVegetable.pdf","11":"https://niphm.gov.in/IPMPackages/CucurbitaceousVegetable.pdf","12":"https://niphm.gov.in/IPMPackages/CucurbitaceousVegetable.pdf","13":"https://niphm.gov.in/IPMPackages/CucurbitaceousVegetable.pdf","14":"https://niphm.gov.in/IPMPackages/CucurbitaceousVegetable.pdf","15":"https://niphm.gov.in/IPMPackages/CucurbitaceousVegetable.pdf","16":"https://niphm.gov.in/IPMPackages/CucurbitaceousVegetable.pdf","17":"https://niphm.gov.in/IPMPackages/CucurbitaceousVegetable.pdf","18":"https://niphm.gov.in/IPMPackages/CucurbitaceousVegetable.pdf","19":"https://niphm.gov.in/IPMPackages/CucurbitaceousVegetable.pdf","20":"https://niphm.gov.in/IPMPackages/CucurbitaceousVegetable.pdf","21":"https://niphm.gov.in/IPMPackages/leguminousveg.pdf","22":"https://niphm.gov.in/IPMPackages/leguminousveg.pdf","23":"https://niphm.gov.in/IPMPackages/leguminousveg.pdf","24":"https://niphm.gov.in/IPMPackages/leguminousveg.pdf","25":"https://niphm.gov.in/IPMPackages/leguminousveg.pdf","26":"https://niphm.gov.in/IPMPackages/leguminousveg.pdf","27":"https://niphm.gov.in/IPMPackages/Drumstick.pdf","28":"https://niphm.gov.in/IPMPackages/Potato.pdf","30":"https://niphm.gov.in/IPMPackages/Onion.pdf","31":"https://niphm.gov.in/IPMPackages/Onion.pdf","46":"https://www.niphm.gov.in/IPMPackages/CabbageandCauliflower.pdf","47":"https://niphm.gov.in/IPMPackages/Curryleaf.pdf","49":"https://niphm.gov.in/IPMPackages/Cotton.pdf","50":"https://niphm.gov.in/IPMPackages/Cotton.pdf","51":"https://www.niphm.gov.in/IPMPackages/Maize.pdf","52":"https://niphm.gov.in/IPMPackages/Sorghum.pdf","53":"https://niphm.gov.in/IPMPackages/Pearlmillet.pdf","55":"https://niphm.gov.in/IPMPackages/Rice.pdf","56":"https://niphm.gov.in/IPMPackages/Rice.pdf","58":"https://niphm.gov.in/IPMPackages/Sugarcane.pdf","59":"https://niphm.gov.in/IPMPackages/Tobacco.pdf","60":"https://niphm.gov.in/IPMPackages/Groundnut.pdf","61":"https://www.niphm.gov.in/IPMPackages/Sesame.pdf","62":"https://niphm.gov.in/IPMPackages/Soyabean.pdf","63":"https://niphm.gov.in/IPMPackages/Castor.pdf","64":"https://niphm.gov.in/IPMPackages/Sunflower.pdf","65":"https://niphm.gov.in/IPMPackages/Mustard.pdf","66":"https://www.niphm.gov.in/IPMPackages/Chickpea.pdf","67":"https://niphm.gov.in/IPMPackages/Redgram.pdf","68":"https://niphm.gov.in/IPMPackages/BlackgramandGreengram.pdf","69":"https://niphm.gov.in/IPMPackages/BlackgramandGreengram.pdf","71":"https://www.niphm.gov.in/IPMPackages/Fennel.pdf","72":"https://niphm.gov.in/IPMPackages/Coriander.pdf","73":"https://niphm.gov.in/IPMPackages/Fenugreek.pdf","74":"https://niphm.gov.in/IPMPackages/Turmeric.pdf","75":"https://niphm.gov.in/IPMPackages/Ginger.pdf","77":"https://niphm.gov.in/IPMPackages/Mango.pdf","78":"https://www.niphm.gov.in/IPMPackages/Banana.pdf","79":"https://niphm.gov.in/IPMPackages/Papaya.pdf","80":"https://niphm.gov.in/IPMPackages/Pomegranate.pdf","81":"https://www.niphm.gov.in/IPMPackages/Citrus.pdf","82":"https://www.niphm.gov.in/IPMPackages/Citrus.pdf","83":"https://niphm.gov.in/IPMPackages/Guava.pdf","84":"https://niphm.gov.in/IPMPackages/Sapota.pdf","85":"https://niphm.gov.in/IPMPackages/Grapes.pdf","86":"https://www.niphm.gov.in/IPMPackages/Amla.pdf","87":"https://niphm.gov.in/IPMPackages/Ber.pdf","88":"https://www.niphm.gov.in/IPMPackages/Jackfruit.pdf","89":"https://niphm.gov.in/IPMPackages/Pineapple.pdf","92":"https://niphm.gov.in/IPMPackages/Coconut.pdf","93":"https://niphm.gov.in/IPMPackages/Strawberry.pdf","94":"https://niphm.gov.in/IPMPackages/Litchi.pdf","104":"https://niphm.gov.in/IPMPackages/CucurbitaceousVegetable.pdf"}
+function symptom(id){
+ const info={
+ 1:['પાનની નસોનું જાળું પીળું પડે તો પીળી નસના મોઝેક માટે તપાસ કરાવો.','www.agritech.tnau.ac.in/crop_protection/bhendi_diseases_4.html'],
+ 2:['પાન પર નસો વચ્ચે પીળા ખૂણાવાળા ડાઘ અને નીચે ભૂખરી ફૂગ હોય તો તળછારો તપાસો.','agritech.tnau.ac.in/horticulture/pdf/tech_bulletin/national/IPM-Schedule-for-vegetables.pdf#page=50'],
+ 3:['કૂણાં પાન વળે અને નાના રહે તો પાનના કોકડવા સાથે થ્રિપ્સ અને કથીરીની પણ તપાસ કરાવો.','www.agritech.tnau.ac.in/crop_protection/chilli_diseases_7.html'],
+ 5:['નીચેનાં પાન પર ગોળ ડાઘમાં એકની અંદર બીજી વલયો જેવી રેખાઓ હોય તો વહેલો સુકારો તપાસો.','agritech.tnau.ac.in/pdf/9.pdf#page=23'],
+ 54:['પાન કે થડ પર કાટ જેવા ભૂકીવાળા ઊપસેલા ટપકાં દેખાય તો ગેરુ માટે તપાસ કરાવો.','www.agritech.tnau.ac.in/crop_protection/crop_prot_crop%20diseases_cereals_wheat.html'],
+ 55:['વચ્ચે રાખોડી અને બંને છેડે અણીવાળા ડાઘ દેખાય તો કરમોડી (બ્લાસ્ટ)ની તપાસ કરાવો.','www.agritech.tnau.ac.in/expert_system/paddy/cpdisblast.html'],
+ 60:['પાન પર ગોળ ભૂરા કે કાળા ડાઘ અને પાન વહેલાં ખરે તો ટિક્કા માટે તપાસ કરાવો.','agritech.tnau.ac.in/org_farm/orgfarm_prac_agri_groundnut_diseases.html'],
+ 70:['ઝીણાં ભૂરાં ટપકાં ધીમે ધીમે કાળાં પડે તો કાળિયા રોગની તપાસ કરાવો.','agritech.tnau.ac.in/crop_protection/cumin_diseases_2.html']
+ }[id===104?2:id===56?55:id]
+ return info?'<div class="note"><b>રોગની શક્યતા</b><p>'+info[0]+'</p><a href="https://'+info[1]+'">લક્ષણો સરખાવો • TNAU ↗</a></div>':''
+}
+function protect(){
+ const c=crops[$('pestCrop').value],panel=$('advicePanel')
+ $('toFeed').disabled=!c
+ if(!c){panel.textContent='પાક મળ્યો નથી. બીજું નામ લખો.';return}
+ const n=c.id,refs=plantInfo[n]||[]
+ panel.innerHTML='<h2>'+c.gu+'</h2><h3>ક્યારે અને શું તપાસવું?</h3><p>'+watchFor(n)+'</p>'+symptom(n)+
+ (guides[n]?'<a href="'+guides[n]+'">પાકની સંકલિત જીવાત વ્યવસ્થાપન માર્ગદર્શિકા • NIPHM PDF ↗</a>':'')+
+ '<h3>છંટકાવ ક્યારે કરવો?</h3><p>માત્ર દિવસ ગણીને છંટકાવ ન કરો. ખેતરમાં અલગ અલગ જગ્યાએ તપાસ કરો. જીવાતની ઓળખ અને નુકસાનની આર્થિક સીમા વિશે સ્થાનિક કૃષિ અધિકારીની સલાહ લો. રોગ માટે જીવાતની દવા વાપરશો નહીં.</p>'+
+ (refs.length?'<div class="note">નીચેનાં નામો કેન્દ્ર સરકારની ૦૧-૦૨-૨૦૨૩ની યાદીના સંદર્ભ છે. આજની મંજૂરી અને તમારા ઉત્પાદનનું લેબલ ચકાસ્યા પછી જ નિર્ણય લો. દિવસનો આંકડો તોડણી પહેલાંની રાહ છે, ફરી છાંટવાનો સમય નથી.</div>'+
+ refs.map(([stage,pest,chemical,wait])=>'<details open><summary>'+pest+'</summary><p>'+stage+' • ઉપદ્રવની પુષ્ટિ કરાવો.</p>લેબલ પર શોધવાનું નામ<br/><b>'+chemical+'</b><p>છેલ્લા છંટકાવ પછી લણણી પહેલાંની રાહ • <b>'+wait+' દિવસ</b></p></details>').join('')+
+ '<a href="https://ppqs.gov.in/sites/default/files/mup_of_insecticides_up_to_01.02.2023.pdf">કેન્દ્ર સરકારની મૂળ યાદી • PPQS PDF ↗</a>':
+ '<div class="note">આ પદ્ધતિ માટે ચોક્કસ દવા અને તોડણીના અંતરની પુષ્ટિ બાકી છે. '+(n===104?'નેટ હાઉસમાં ખુલ્લા ખેતરની દવા આપમેળે લાગુ પડતી નથી. ':'')+'પાકની ઉંમર, છેલ્લી દવા અને ફોટા સાથે કૃષિ અધિકારીનો સંપર્ક કરો.</div>')
+}
+function choose(query,select,preset){
+ const q=$(query).value.trim().toLowerCase(),list=crops.filter(c=>[c.gu,c.hindi,c.key].join(' ').toLowerCase().includes(q))
+ const box=$(select),old=String(preset??box.value)
+ box.replaceChildren(...list.map(c=>new Option(c.gu,c.id)))
+ if(list.some(c=>String(c.id)===old))box.value=old
+ if(select==='choice'){
+ $('found').textContent=list.length?list.length+' યોજનાઓ મળી':'પાક મળ્યો નથી. બીજું નામ લખો.'
+ $('feedLink').disabled=$('protectLink').disabled=!list.length
+ }else protect()
+}
+$('findPlan').oninput=()=>choose('findPlan','choice')
+$('pestQuery').oninput=()=>choose('pestQuery','pestCrop')
+$('pestCrop').onchange=protect
+$('quick').onclick=e=>{if(e.target.tagName==='BUTTON'){$('findPlan').value='';choose('findPlan','choice',e.target.value)}}
+choose('findPlan','choice',49)
+function goPage(route,id){
+ if(id==='')return
+ const hash='#'+route+(id==null?'':'-'+id)
+ if(location.hash===hash)routePage();else location.hash=hash
+}
+$('feedLink').onclick=()=>goPage('feed',$('choice').value)
+$('protectLink').onclick=()=>goPage('protect',$('choice').value)
+$('toFeed').onclick=()=>goPage('feed',$('pestCrop').value)
+$('toPest').onclick=()=>goPage('protect',$('crop').value)
+$('schedule').onclick=()=>goPage('feed',$('crop').value||0)
+$('calc').onclick=()=>goPage('land')
+function routePage(){
+ const hash=location.hash.slice(1),match=/^(feed|protect)(?:-(\d+))?$/.exec(hash)
+ const section=hash==='winter-khira'?'feed':match?match[1]:hash==='land'?'land':'home'
+ let id=hash==='winter-khira'?104:Number(match?.[2]??($('choice').value||49))
+ if(!crops[id])id=49
+ const home=section==='home',tool=section==='land'||section==='feed'
+ $('home').hidden=$('banner').hidden=!home
+ $('shield').hidden=section!=='protect'
+ $('tools').hidden=$('lang').hidden=!tool
+ $('backHome').hidden=home;$('phoneTop').hidden=!home
+ document.documentElement.lang=tool&&hi?'hi':'gu'
+ if(section==='feed'){
+ $('group').selectedIndex=0;$('searchCrop').value='';filterCrops();$('crop').value=String(id);showPlan();view(true)
+ }else if(section==='protect'){
+ $('pestQuery').value='';choose('pestQuery','pestCrop',id)
+ }else if(section==='land')view(false)
+ if(hash==='market')$('market').scrollIntoView()
+ else window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',routePage)
+routePage()
 })()
+
 </script>
 </body>
 </html>
