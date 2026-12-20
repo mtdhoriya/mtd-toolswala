@@ -21,6 +21,12 @@
 @media(max-width:600px){#calendar .pair{grid-template-columns:100%;gap:12px}.event{grid-template-columns:1fr;gap:4px}.switch button{font-size:14px}#calendar .row{align-items:start}#count{max-width:100px}.event small{display:inline;margin-left:7px}}
 @media print{#calendar>.pair,#calendar>.row,.switch,.hero{display:none!important}#calendar{border:none}#calendar h2{margin-top:0}.event{padding:5px}#plan h3{break-after:avoid}.trace{break-inside:avoid}}
 details{margin-top:18px}summary{cursor:pointer;font-weight:bold;color:#15583e}#notes{overflow-wrap:anywhere}@media print{details{display:none}}
+#doseInputs{padding:2px 16px 14px;background:#f4f7ed;border-radius:12px;margin-top:12px}
+#doseInputs label{display:block;margin-top:10px}#doseInputs .pair{margin:0}
+.dose{display:block;background:#f4f8ef;border-radius:10px;padding:10px;margin-top:6px;color:#174633}
+.dose strong{display:block;font-size:16px;overflow-wrap:anywhere}.dose em{display:block;font-style:normal;font-size:14px;color:#535b51}.dose small{margin:4px 0;display:block}
+.trace .dose{background:#fffaf0}.basis{font-size:15px;font-weight:bold;padding:10px 0;color:#125837}.caution{color:#8b4112}
+@media print{#doseInputs{display:none}.dose{border:1px solid #ddd}.event{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -45,6 +51,13 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:bold;color:#15583e}#n
 <div class="row"><h2 data-t="તમારો પાક પસંદ કરો|अपनी फसल चुनें"></h2><small id="count"></small></div>
 <div class="pair"><label><span data-t="પાકનો પ્રકાર|फसल का वर्ग"></span><select id="group"></select></label><label><span data-t="નામથી શોધો|नाम से खोजें"></span><input type="search" id="searchCrop" placeholder="કપાસ / कपास / cotton"/></label></div>
 <div class="pair"><label><span data-t="પાક અને પદ્ધતિ|फसल और विधि"></span><select id="crop"></select></label><label id="datebox"><span id="dateTitle"></span><input type="date" id="start" min="1900-01-01" max="2100-12-31"/></label></div>
+<div id="doseInputs">
+<div id="areaInputs" class="pair"><label><span data-t="ખેતરનું ક્ષેત્રફળ|खेत का क्षेत्रफल"></span><input id="plot" value="1" inputmode="decimal"/></label><label><span data-t="માપનું એકમ|क्षेत्रफल की इकाई"></span><select id="plotUnit"></select></label></div>
+<label id="vighaBox" hidden="hidden"><span data-t="તમારા ગામમાં 1 વીઘાના ગુંઠા (16 માત્ર ઉદાહરણ)|आपके गाँव में 1 बीघा कितने गुंठे (16 सिर्फ उदाहरण)"></span><input id="vigha" value="16" inputmode="decimal"/></label>
+<label id="plantBox" hidden="hidden"><span id="plantName"></span><input id="plants" value="1" inputmode="numeric"/></label>
+<label id="dateRateBox" hidden="hidden"><span data-t="ખારેક • આ મહિને પ્રતિ છોડ ખાતર (ગ્રામ), સ્થાનિક ભલામણ મુજબ|खजूर • इस महीने प्रति पौधा खाद (ग्राम), स्थानीय सलाह से"></span><input id="dateRate" inputmode="decimal"/></label>
+<label id="waterBox" hidden="hidden"><span data-t="સ્પ્રે ટાંકીમાં તૈયાર દ્રાવણ (લિટર)|स्प्रे टंकी में तैयार घोल (लीटर)"></span><input id="litres" value="15" inputmode="decimal"/></label>
+</div>
 <div id="plan" aria-live="polite"></div>
 <details id="extra"><summary data-t="સ્થાનિક નિષ્ણાતની સલાહ ઉમેરો|स्थानीय विशेषज्ञ की सलाह जोड़ें"></summary>
 <p data-t="આ નોંધ આ જ પાનાં પર રહેશે. પાનું બંધ કરતાં પહેલાં PDF સાચવો.|यह नोट इसी पेज पर रहेगा। पेज बंद करने से पहले PDF सेव करें।"></p>
@@ -85,7 +98,7 @@ function options(id,items){
  el.selectedIndex=Math.max(idx,0)
 }
 function language(){
- options('group',[t('બધા વિભાગ|सभी वर्ग'),...groups.map(t)]);filterCrops()
+ options('plotUnit',units());options('group',[t('બધા વિભાગ|सभी वर्ग'),...groups.map(t)]);filterCrops()
  document.documentElement.lang=hi?'hi':'gu'
  $('lang').textContent=hi?'ગુજરાતી':'हिन्दी'
  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t))
@@ -130,7 +143,7 @@ $('lang').onclick=()=>{hi=1-hi;language()}
 $('see').onclick=()=>{$('result').focus();$('result').scrollIntoView({block:'start',behavior:'smooth'})}
 $('print').onclick=()=>window.print()
 $('reset').onclick=()=>{document.querySelectorAll('#calculator input').forEach(el=>{if(el.id!=='local')el.value=el.defaultValue});document.querySelectorAll('#calculator select').forEach(el=>el.selectedIndex=0);mode(false);$('size').focus()}
-const src={"pdf": "https://agritech.tnau.ac.in/horticulture/FERTILIZER%20SCHEDULE%20FOR%20VEGETABLES.pdf", "fr": "https://agritech.tnau.ac.in/horticulture/FERTILIZER%20SCHEDULE%20FOR%20FRUIT%20CROPS.pdf", "spice": "https://agritech.tnau.ac.in/horticulture/FERTILIZER%20SCHEDULE%20FOR%20SPICES.pdf#page=1", "fl": "https://agritech.tnau.ac.in/horticulture/FERTILIZER%20SCHEDULE%20FOR%20FLOWER%20CROPS.pdf", "cot": "https://new.jau.in/storage/document/dynamic_document/research_accomplishments_and_recommendations_2023_20251219_764.pdf#page=13", "je": "https://www.jau.in/storage/document/dynamic_document/17th_agresco_proceeding_20251226_772.pdf#page=70", "ma": "https://aau.in/sites/default/files/17%20TECHNOLOGIES%20ARE%20DEVELOPED_0.pdf#page=1", "jo": "https://agritech.tnau.ac.in/govt_schemes_services/pdf/NADP/13.%20Namakkal%20DAP%20Final%20Report%202017-18.pdf#page=53", "ok": "https://www.aau.in/sites/default/files/circular/agr_prc_dro_june_16.pdf#page=28", "micro": "https://www.aau.in/sites/default/files/circular/agr_prc_dro_june_16.pdf#page=29", "mi": "https://new.jau.in/storage/document/dynamic_document/20th_agresco_proceeding_20251226_775.pdf#page=196", "micro3": "https://www.aau.in/sites/default/files/Proceeding%20of%2020th_combined_agresco_meeting_saus_circular%2026-07-2024.pdf#page=198", "on": "https://www.jau.in/storage/document/dynamic_document/css_recommendations_20260511_1536.pdf#page=1", "wheat": "https://aau.in/sites/default/files/Proceeding%20of%2020th_combined_agresco_meeting_saus_circular%2026-07-2024.pdf#page=91", "cast": "https://aau.in/sites/default/files/Technology%20developed%20and%20recommended_3.pdf#page=1", "rice": "https://agritech.tnau.ac.in/agriculture/agri_cropproduction_cereal_rice_wetseededpudled_fertilizer.html", "gr": "https://agritech.tnau.ac.in/agriculture/crop_prot_crop_grounnut_nutrient%20mgmt.html", "must": "https://agritech.tnau.ac.in/agriculture/agri_nutrientmgt_sunflower.html", "pearl": "https://agritech.tnau.ac.in/agriculture/agri_nutrientmgt_cumbu.html", "ca": "https://agritech.tnau.ac.in/expert_system/sugar/nutrientmanagement.html", "field": "https://agritech.tnau.ac.in/agriculture/CropProduction/Pulses/crop_prot_crop_irrigated_Nutrient%20Mgmt.html", "puls": "https://agritech.tnau.ac.in/agriculture/CropProduction/Pulses/BlackgramIrrigated%20nutrient%20managament.html", "pigeon": "https://www.icar.gov.in/sites/default/files/2025-10/ICAR-En-Kharif-Agro-Advisories-for-Farmers-2025.pdf#page=26", "isab": "https://www.jau.in/storage/document/dynamic_document/14th_agresco_proceeding_20251226_769.pdf#page=45", "ragi": "https://agritech.tnau.ac.in/expert_system/ragi/cultivationsystem.html", "po": "https://www.nhb.gov.in/pdf/fruits/pomegranate/pom007.pdf#page=1", "dr": "https://www.icar.gov.in/sites/default/files/2025-12/August_2025%20Indian%20Farming.pdf#page=60", "coco": "https://www.agritech.tnau.ac.in/expert_system/coconut/coconut/coconut_nutrient_management.html", "broc": "https://www.uasbangalore.edu.in/wp-content/uploads/2026/08/technologies-developed-2000-2025.pdf#page=106", "tob": "https://www.aau.in/sites/default/files/circular/revised_proceeding_20th_combined_agresco_sau_rega_circular_dor_aug_2024.pdf#page=73", "ses": "https://www.agritech.tnau.ac.in/agriculture/oilseeds_cropproduction_nutrient_mgmt.html", "soil": "https://soilhealth.dac.gov.in/files/Manual/140723_ManualClass11_12.pdf#page=5", "date": "https://www.sdau.edu.in/technologies-develop/92/2", "soy": "https://agritech.tnau.ac.in/agriculture/agri_nutrientmgt_soybean.html", "luc": "https://www.agritech.tnau.ac.in/agriculture/foragecrops_fodder_lucerne_crop%20production.html", "spon": "https://diragri.assam.gov.in/sites/default/files/swf_utility_folder/departments/diragri_medhassu_in_oid_4/portlet/level_2/11%28A%29.1.pdf#page=76", "mustard": "https://icar.gov.in/sites/default/files/inline-files/Strategies-and-technologies.pdf#page=3", "chil": "https://agritech.tnau.ac.in/horticulture/horti_vegetables_chilli_physiological_improvement.html", "cab": "https://agritech.tnau.ac.in/agriculture/plant_nutri/cauliflower_boron.html", "cuz": "https://new.jau.in/storage/document/dynamic_document/20th_agresco_proceeding_20251226_775.pdf#page=80", "zm": "https://www.aau.in/sites/default/files/ANNEXURE-II_0.pdf#page=4", "jz": "https://www.agritech.tnau.ac.in/pdf/AGRICULTURE.pdf#page=83", "cabb": "https://agritech.tnau.ac.in/ta/pdf/HORTICULTURE.pdf#page=134"},data="#શાકભાજી|सब्जियाँ\nરીંગણ|बैंगन|brinjal baingan ringan|T|0:F+NPK 30:N|pdf||br\nભીંડા|भिंडी|okra bhindi bhinda|S|0:F+NPK 30:N|pdf||ok\nકાકડી (ખીરા)|खीरा (ककड़ी)|khira kheera kakdi cucumber|S|0:F 30:N|pdf\nમરચાં|मिर्च|chilli mirch marcha|T|0:F+NPK 30,60,90:N|pdf||chil\nકોબીજ|पत्तागोभी|cabbage gobhi kobi|T|0:F+NPK m1:N|pdf|plain|cabb\nટામેટાં|टमाटर|tomato tamatar|T|0:F+NPK 30:N|pdf||tom\nફૂલકોબી|फूलगोभी|cauliflower gobi|T|0:F+NPK 45:N|pdf|plain|cab\nકેપ્સિકમ|शिमला मिर्च|capsicum shimla|T|0:F+NPK 30,60,90:N|pdf\nબ્રોકોલી|ब्रोकली|broccoli|T|0:H+PK 30:H|broc|oct\nદૂધી|लौकी|bottle gourd dudhi lauki|S|0:F+NPK 30:N|pdf\nકારેલાં|करेला|bitter gourd karela|S|0:F+NPK 30:N|pdf\nતૂરિયા|तुरई|ridge gourd turai turiya|S|0:F+NPK 30:N|pdf\nગલકાં|घीया तोरई|sponge gourd galka|S|0:F+NPK 30:N|pdf|ridge\nકોળું|कद्दू|pumpkin kaddu|S|0:F+NPK 30:N|pdf\nપેઠું|पेठा|ash gourd petha|S|0:F+NPK 30:N|pdf\nપડવળ|चिचिंडा|snake gourd|S|0:F+NPK 30:N|pdf\nટીંડા|टिंडा|tinda|S|0:F+N 30:N|pdf\nટીંડોળા|कुंदरू|ivy gourd tindora|P|plan:F+NPK|pdf|partial\nઘેરકિન|छोटा खीरा|gherkin|S|0,21,35:NPK|pdf\nતરબૂચ|तरबूज|watermelon tarbuj|S|0:F+PK 30:N|pdf\nશક્કરટેટી|खरबूजा|muskmelon kharbuja|S|0:F+NPK 30:N|pdf\nગુવાર|ग्वार|guvar guar cluster beans|S|0:F+NPK 30:N|pdf\nવટાણા|मटर|peas matar vatana|S|0:F+NPK 30:N|pdf\nચોળી|लोबिया|cowpea choli lobia|S|0:F+NP|pdf\nવાલ પાપડી|सेम|lablab val papdi|S|0:F+NP|pdf|bush\nફણસી|फ्रेंच बीन्स|french beans fansi|S|0:F+NP|pdf\nબ્રોડ બીન|बाकला|broad bean|S|0:F+PK 20-25:NK 40-45:N|pdf\nસરગવો (વાર્ષિક)|सहजन (वार्षिक)|drumstick moringa saragvo|S|m3:NPK m6:N|pdf|bearing\nબટાટા|आलू|potato aloo batata|P|0,30:NPK|pdf\nશક્કરિયાં|शकरकंद|sweet potato|P|0:F+NPK 30:NPK|pdf\nડુંગળી|प्याज|onion dungli pyaj|T|0:F+NPK 30:N|pdf||onion\nનાની ડુંગળી|छोटा प्याज|shallot|S|0:F+NPK 30:N|pdf\nલસણ|लहसुन|garlic lasan|P|0:F+NPK 45:N|pdf\nગાજર|गाजर|carrot gajar|S|0:F+NPK 45:NPK|pdf||zn\nમૂળા|मूली|radish muli|S|0:F+NPK 30:N|pdf\nબીટ|चुकंदर|beetroot|S|0:F+NPK 30:N|pdf\nશલગમ|शलजम|turnip|S|0:F+NPK top:N|pdf\nસૂરણ|जिमीकंद|elephant yam suran|P|0:F m2:NPK|pdf\nઅળવી|अरबी|colocasia arbi|P|0:F+NPK 45:NPK|pdf\nરતાળુ|रतालू|dioscorea yam|P|0:F+NPK 90:NK|pdf\nબેબી કોર્ન|बेबी कॉर्न|baby corn|S|0:F+NPK 25:NK|pdf\nપાલક|पालक|spinach palak|S|plan:F+NPK|pdf|partial\nતાંદળજો|चौलाई|amaranth|S|0:F+NK|pdf\nબથુઆ|बथुआ|bathua|S|0:F+NPK|pdf\nમલબાર પાલક|पोई|basella malabar|P|0:F|pdf\nલેટ્યુસ|लेट्यूस|lettuce|T|0:F+NPK top:NPK|pdf\nચાઇનીઝ કોબી|चीनी गोभी|chinese cabbage|T|0:F+NPK top:N|pdf\nમીઠો લીમડો|करी पत्ता|curry leaf|A|cut:F|pdf\nશતાવરી|शतावरी|asparagus|P|0:NPK|pdf\n#અનાજ અને રોકડિયા પાક|अनाज और नकदी फसलें\nબીટી કપાસ|बीटी कपास|kapas cotton|S|0:Q 35-40:H 60-65:Q|cot|north\nબીટી કપાસ (દક્ષિણ સૌરાષ્ટ્ર)|बीटी कपास (दक्षिण सौराष्ट्र)|cotton kapas|S|plan:NPK|micro|south|cot\nમકાઈ|मक्का|maize makka makai|S|0:F+Q+P leaf4,leaf8,tassel:Q|ma|maize\nજુવાર|ज्वार|jowar javar sorghum|S|0:H+PK 15,30:Q|jo|irr|jz\nબાજરી|बाजरा|bajra pearl millet|S|0:NPK 15,30:N|pearl\nઘઉં|गेहूँ|wheat gehu|S|0:P 18-21,35-40:H|wheat|late\nડાંગર|धान|rice paddy dangar|S|0:P 21,tiller,panicle,head:NK|rice|wet\nડાંગર (ઓરણી)|धान (ड्रिल बुवाई)|rice paddy dangar|S|0:H+P 30:H|cuz|mid|cuz\nનાગલી|रागी|ragi finger millet|S|0:H 25-30,40-45:Q|ragi|rain\nશેરડી|गन्ना|sugarcane ganna|P|0:F 30-45,60-75,90-105,120-135:NK|ca\nબીડી તમાકુ|बीड़ी तंबाकू|tobacco|T|0:F+AS 30,60,90:U|tob|gt\n#તેલીબિયાં અને કઠોળ|तिलहन और दलहन\nમગફળી|मूंगफली|groundnut peanut magfali|S|0:NPK 45:G|gr|lime|ground\nતલ|तिल|sesame til|S|0:F+NPK|ses\nસોયાબીન|सोयाबीन|soybean|S|0:NPKS|soy\nએરંડા|अरंडी|castor eranda|S|0:F+Q 30,60,90:Q|cast|cast\nસૂર્યમુખી|सूरजमुखी|sunflower|S|0:NPK|must||sun\nરાઈ|सरसों|mustard rai sarson|S|0:H+PK 30-45:H|mustard|first\nચણા|चना|chickpea chana|S|0:NP|on|south|chana\nતુવેર|अरहर|tur pigeonpea tuver|S|0:NPK|pigeon\nમગ|मूंग|moong greengram|S|0:NPKS|field|irr|pulse\nઅડદ|उड़द|blackgram urad|S|0:NPKS|puls|irr|pulse\n#મસાલા અને ઔષધીય પાક|मसाले और औषधीय फसलें\nજીરું|जीरा|jeera cumin jiru|S|0:J+P 30,45,60:D|je|drip\nવરિયાળી|सौंफ|fennel saunf|S|0:F+NP flower:N|spice\nધાણા|धनिया|coriander dhaniya kothmir|S|0:F+NPK 30:N|spice|irr\nમેથી|मेथी|fenugreek methi|S|0:F+NPK 30:N|spice\nહળદર|हल्दी|turmeric haldi|P|0:F+NPK 30,60,90,120,150:NK|spice||tur\nઆદુ|अदरक|ginger adrak|P|0:F+PK 45,90:NK|spice\nઇસબગુલ|इसबगोल|isabgol|S|0:NP 30,50:N|isab|isab\n#ફળ અને બાગાયત|फल और बागवानी\nઆંબો|आम|mango keri aam|A|sep:F+NPK|fr\nકેળાં|केला|banana kela|P|m3:NPK m5,m7:NK|fr|banana\nપપૈયું|पपीता|papaya papita|P|0:F m3,m5,m7,m9,m11:NPK|fr|papaya\nદાડમ|अनार|pomegranate dadam anar|B|0:H+PK 30-45:H|po|bearing\nલીંબુ|नींबू|lime lemon limbu|A|march:N october:F+NPK|fr||lime\nમોસંબી|मौसंबी|sweet orange mosambi|A|march:N october:F+NPK|fr||sweet\nજામફળ|अमरूद|guava jamfal amrud|A|march,october:F+NPK|fr||guava\nચીકુ|चीकू|sapota chikoo|A|sep:F+NPK|fr\nદ્રાક્ષ|अंगूर|grape grapes|R|0,60:K|fr|grape|grape\nઆમળા|आंवला|amla|R|0:F+NPK|fr|bearing\nબોર|बेर|ber|R|0:F+NPK|fr\nજેકફ્રૂટ|कटहल|jackfruit|A|may,sep:F+NPK|fr\nઅનાનસ|अनानास|pineapple|P|m6,m12:F+NPK|fr||pine\nડ્રેગન ફ્રૂટ|ड्रैगन फ्रूट|dragon fruit kamalam|P|0:F m1,m6,m12,m15,m18,m21,m24,m27,m30,m33,m36:X|dr\nખારેક|खजूर|date palm kharek|A|octmay:monthly|date|date\nનારિયેળ|नारियल|coconut|A|monsoon:third sep:rest|coco|coco\nસ્ટ્રોબેરી|स्ट्रॉबेरी|strawberry|A|october,feb:F+NPK|fr\nલીચી|लीची|litchi|A|feb,apr:N dec:F+PK|fr|ten\n#ફૂલ|फूल\nગલગોટા|गेंदा|marigold genda|T|0:F+NPK 45:N|fl|africa\nગુલાબ|गुलाब|rose gulab|A|july,prune:F+NPK|fl\nસેવંતી|गुलदाउदी|chrysanthemum|P|0:F+H+PK 30:H|fl\nમોગરો|मोगरा|jasmine mogra|A|pruned,june:F+NPK|fl\nગ્લેડિયોલસ|ग्लैडियोलस|gladiolus|P|0:NPK leaf4:foliar bud:N|fl\nએસ્ટર|एस्टर|aster|P|0:F+NPK|fl\nગોલ્ડન રોડ|गोल्डन रॉड|golden rod|P|0:F+NPK cut:NPK|fl\n#ઘાસચારો|चारा\nરજકો|रिजका|lucerne alfalfa rajko|S|0:F+NPK|luc\nચારા મકાઈ|चारा मक्का|maize makka fodder|S|0:H+P 30:H|zm|forage|zm\n",groups=[],crops=[]
+const src={"pdf": "https://agritech.tnau.ac.in/horticulture/FERTILIZER%20SCHEDULE%20FOR%20VEGETABLES.pdf", "fr": "https://agritech.tnau.ac.in/horticulture/FERTILIZER%20SCHEDULE%20FOR%20FRUIT%20CROPS.pdf", "spice": "https://agritech.tnau.ac.in/horticulture/FERTILIZER%20SCHEDULE%20FOR%20SPICES.pdf#page=1", "fl": "https://agritech.tnau.ac.in/horticulture/FERTILIZER%20SCHEDULE%20FOR%20FLOWER%20CROPS.pdf", "cot": "https://new.jau.in/storage/document/dynamic_document/research_accomplishments_and_recommendations_2023_20251219_764.pdf#page=13", "je": "https://www.jau.in/storage/document/dynamic_document/17th_agresco_proceeding_20251226_772.pdf#page=70", "ma": "https://aau.in/sites/default/files/17%20TECHNOLOGIES%20ARE%20DEVELOPED_0.pdf#page=1", "jo": "https://www.agritech.tnau.ac.in/agriculture/millets_sorghum.html", "ok": "https://www.aau.in/sites/default/files/circular/agr_prc_dro_june_16.pdf#page=28", "micro": "https://www.aau.in/sites/default/files/circular/agr_prc_dro_june_16.pdf#page=29", "mi": "https://new.jau.in/storage/document/dynamic_document/20th_agresco_proceeding_20251226_775.pdf#page=196", "micro3": "https://www.aau.in/sites/default/files/Proceeding%20of%2020th_combined_agresco_meeting_saus_circular%2026-07-2024.pdf#page=198", "on": "https://www.jau.in/storage/document/dynamic_document/css_recommendations_20260511_1536.pdf#page=1", "wheat": "https://aau.in/sites/default/files/Proceeding%20of%2020th_combined_agresco_meeting_saus_circular%2026-07-2024.pdf#page=91", "cast": "https://aau.in/sites/default/files/Technology%20developed%20and%20recommended_3.pdf#page=1", "rice": "https://agritech.tnau.ac.in/agriculture/agri_cropproduction_cereal_rice_wetseededpudled_fertilizer.html", "gr": "https://agritech.tnau.ac.in/agriculture/crop_prot_crop_grounnut_nutrient%20mgmt.html", "must": "https://agritech.tnau.ac.in/agriculture/agri_nutrientmgt_sunflower.html", "pearl": "https://agritech.tnau.ac.in/agriculture/agri_nutrientmgt_cumbu.html", "ca": "https://agritech.tnau.ac.in/expert_system/sugar/nutrientmanagement.html", "field": "https://agritech.tnau.ac.in/agriculture/CropProduction/Pulses/crop_prot_crop_irrigated_Nutrient%20Mgmt.html", "puls": "https://agritech.tnau.ac.in/agriculture/CropProduction/Pulses/BlackgramIrrigated%20nutrient%20managament.html", "pigeon": "https://www.icar.gov.in/sites/default/files/2025-10/ICAR-En-Kharif-Agro-Advisories-for-Farmers-2025.pdf#page=26", "isab": "https://www.jau.in/storage/document/dynamic_document/14th_agresco_proceeding_20251226_769.pdf#page=45", "ragi": "https://agritech.tnau.ac.in/agriculture/agri_nutrientmgt_ragi.html", "po": "https://www.nhb.gov.in/pdf/fruits/pomegranate/pom007.pdf#page=1", "dr": "https://www.icar.gov.in/sites/default/files/2025-12/August_2025%20Indian%20Farming.pdf#page=60", "coco": "https://agritech.tnau.ac.in/ta/pdf/HORTICULTURE.pdf#page=228", "broc": "https://www.uasbangalore.edu.in/wp-content/uploads/2026/08/technologies-developed-2000-2025.pdf#page=106", "tob": "https://www.aau.in/sites/default/files/circular/revised_proceeding_20th_combined_agresco_sau_rega_circular_dor_aug_2024.pdf#page=73", "ses": "https://www.agritech.tnau.ac.in/agriculture/oilseeds_cropproduction_nutrient_mgmt.html", "soil": "https://soilhealth.dac.gov.in/files/Manual/140723_ManualClass11_12.pdf#page=5", "date": "https://www.sdau.edu.in/technologies-develop/92/2", "soy": "https://agritech.tnau.ac.in/agriculture/agri_nutrientmgt_soybean.html", "luc": "https://www.agritech.tnau.ac.in/agriculture/foragecrops_fodder_lucerne_crop%20production.html", "spon": "https://diragri.assam.gov.in/sites/default/files/swf_utility_folder/departments/diragri_medhassu_in_oid_4/portlet/level_2/11%28A%29.1.pdf#page=76", "mustard": "https://icar.gov.in/sites/default/files/inline-files/Strategies-and-technologies.pdf#page=3", "chil": "https://agritech.tnau.ac.in/horticulture/horti_vegetables_chilli_physiological_improvement.html", "cab": "https://agritech.tnau.ac.in/agriculture/plant_nutri/cauliflower_boron.html", "cuz": "https://new.jau.in/storage/document/dynamic_document/20th_agresco_proceeding_20251226_775.pdf#page=80", "zm": "https://www.aau.in/sites/default/files/ANNEXURE-II_0.pdf#page=4", "jz": "https://www.agritech.tnau.ac.in/pdf/AGRICULTURE.pdf#page=83", "cabb": "https://agritech.tnau.ac.in/ta/pdf/HORTICULTURE.pdf#page=134", "brinj": "https://agritech.tnau.ac.in/horticulture/horti_vegetables_brinjal_manuring.html"},data="#શાકભાજી|सब्जियाँ\nરીંગણ|बैंगन|brinjal baingan ringan|T|0:F+NPK 30:N|brinj||br\nભીંડા|भिंडी|okra bhindi bhinda|S|0:F+NPK 30:N|pdf||ok\nકાકડી (ખીરા)|खीरा (ककड़ी)|khira kheera kakdi cucumber|S|0:F 30:N|pdf\nમરચાં|मिर्च|chilli mirch marcha|T|0:F+NPK 30,60,90:N|pdf||chil\nકોબીજ|पत्तागोभी|cabbage gobhi kobi|T|0:F+NPK m1:N|pdf|plain|cabb\nટામેટાં|टमाटर|tomato tamatar|T|0:F+NPK 30:N|pdf||tom\nફૂલકોબી|फूलगोभी|cauliflower gobi|T|0:F+NPK 45:N|pdf|plain|cab\nકેપ્સિકમ|शिमला मिर्च|capsicum shimla|T|0:F+NPK 30,60,90:N|pdf\nબ્રોકોલી|ब्रोकली|broccoli|T|0:H+PK 30:H|broc|oct\nદૂધી|लौकी|bottle gourd dudhi lauki|S|0:F+NPK 30:N|pdf\nકારેલાં|करेला|bitter gourd karela|S|0:F+NPK 30:N|pdf\nતૂરિયા|तुरई|ridge gourd turai turiya|S|0:F+NPK 30:N|pdf\nગલકાં|घीया तोरई|sponge gourd galka|S|0:F+NPK 30:N|pdf|ridge\nકોળું|कद्दू|pumpkin kaddu|S|0:F+NPK 30:N|pdf\nપેઠું|पेठा|ash gourd petha|S|0:F+NPK 30:N|pdf\nપડવળ|चिचिंडा|snake gourd|S|0:F+NPK 30:N|pdf\nટીંડા|टिंडा|tinda|S|0:F+N 30:N|pdf\nટીંડોળા|कुंदरू|ivy gourd tindora|P|plan:F+NPK|pdf|partial\nઘેરકિન|छोटा खीरा|gherkin|S|0,21,35:NPK|pdf\nતરબૂચ|तरबूज|watermelon tarbuj|S|0:F+PK 30:N|pdf\nશક્કરટેટી|खरबूजा|muskmelon kharbuja|S|0:F+NPK 30:N|pdf\nગુવાર|ग्वार|guvar guar cluster beans|S|0:F+NPK 30:N|pdf\nવટાણા|मटर|peas matar vatana|S|0:F+NPK 30:N|pdf\nચોળી|लोबिया|cowpea choli lobia|S|0:F+NP|pdf\nવાલ પાપડી|सेम|lablab val papdi|S|0:F+NP|pdf|bush\nફણસી|फ्रेंच बीन्स|french beans fansi|S|0:F+NP|pdf\nબ્રોડ બીન|बाकला|broad bean|S|0:F+PK 20-25:NK 40-45:N|pdf\nસરગવો (વાર્ષિક)|सहजन (वार्षिक)|drumstick moringa saragvo|S|m3:NPK m6:N|pdf|bearing\nબટાટા|आलू|potato aloo batata|P|0,30:NPK|pdf\nશક્કરિયાં|शकरकंद|sweet potato|P|0:F+NPK 30:NPK|pdf\nડુંગળી|प्याज|onion dungli pyaj|T|0:F+NPK 30:N|pdf||onion\nનાની ડુંગળી|छोटा प्याज|shallot|S|0:F+NPK 30:N|pdf\nલસણ|लहसुन|garlic lasan|P|0:F+NPK 45:N|pdf\nગાજર|गाजर|carrot gajar|S|0:F+NPK 45:NPK|pdf||zn\nમૂળા|मूली|radish muli|S|0:F+NPK 30:N|pdf\nબીટ|चुकंदर|beetroot|S|0:F+NPK 30:N|pdf\nશલગમ|शलजम|turnip|S|0:F+NPK top:N|pdf\nસૂરણ|जिमीकंद|elephant yam suran|P|0:F m2:NPK|pdf\nઅળવી|अरबी|colocasia arbi|P|0:F+NPK 45:NPK|pdf\nરતાળુ|रतालू|dioscorea yam|P|0:F+NPK 90:NK|pdf\nબેબી કોર્ન|बेबी कॉर्न|baby corn|S|0:F+NPK 25:NK|pdf\nપાલક|पालक|spinach palak|S|plan:F+NPK|pdf|partial\nતાંદળજો|चौलाई|amaranth|S|0:F+NK|pdf\nબથુઆ|बथुआ|bathua|S|0:F+NPK|pdf\nમલબાર પાલક|पोई|basella malabar|P|0:F|pdf\nલેટ્યુસ|लेट्यूस|lettuce|T|0:F+NPK top:NPK|pdf\nચાઇનીઝ કોબી|चीनी गोभी|chinese cabbage|T|0:F+NPK top:N|pdf\nમીઠો લીમડો|करी पत्ता|curry leaf|A|cut:F|pdf\nશતાવરી|शतावरी|asparagus|P|0:NPK|pdf\n#અનાજ અને રોકડિયા પાક|अनाज और नकदी फसलें\nબીટી કપાસ|बीटी कपास|kapas cotton|S|0:Q 35-40:H 60-65:Q|cot|north\nબીટી કપાસ (દક્ષિણ સૌરાષ્ટ્ર)|बीटी कपास (दक्षिण सौराष्ट्र)|cotton kapas|S|plan:NPK|micro|south|cot\nમકાઈ|मक्का|maize makka makai|S|0:F+Q+P leaf4,leaf8,tassel:Q|ma|maize\nજુવાર|ज्वार|jowar javar sorghum|S|0:H+PK 15,30:Q|jo|irr|jz\nબાજરી|बाजरा|bajra pearl millet|S|0:NPK 15:N 30:N|pearl\nઘઉં|गेहूँ|wheat gehu|S|0:P 18-21,35-40:H|wheat|late\nડાંગર|धान|rice paddy dangar|S|0:P 21,tiller,panicle,head:NK|rice|wet\nડાંગર (ઓરણી)|धान (ड्रिल बुवाई)|rice paddy dangar|S|0:H+P 30:H|cuz|mid|cuz\nનાગલી|रागी|ragi finger millet|S|0:H+PK 25-30,40-45:Q|ragi|rain\nશેરડી|गन्ना|sugarcane ganna|P|0:F 30,60,90:NK|ca\nબીડી તમાકુ|बीड़ी तंबाकू|tobacco|T|0:F+AS 30,60,90:U|tob|gt\n#તેલીબિયાં અને કઠોળ|तिलहन और दलहन\nમગફળી|मूंगफली|groundnut peanut magfali|S|0:NPK 45:G|gr|lime|ground\nતલ|तिल|sesame til|S|0:F+NPK|ses\nસોયાબીન|सोयाबीन|soybean|S|0:NPKS|soy\nએરંડા|अरंडी|castor eranda|S|0:Q 30,60,90:Q|cast|cast\nસૂર્યમુખી|सूरजमुखी|sunflower|S|0:NPK|must||sun\nરાઈ|सरसों|mustard rai sarson|S|0:H+PK 30-45:H|mustard|first\nચણા|चना|chickpea chana|S|0:NP|on|south|chana\nતુવેર|अरहर|tur pigeonpea tuver|S|0:NPK|pigeon\nમગ|मूंग|moong greengram|S|0:NPKS|field|irr|pulse\nઅડદ|उड़द|blackgram urad|S|0:NPKS|puls|irr|pulse\n#મસાલા અને ઔષધીય પાક|मसाले और औषधीय फसलें\nજીરું|जीरा|jeera cumin jiru|S|0:J+P 30,45,60:D|je|drip\nવરિયાળી|सौंफ|fennel saunf|S|0:F+NP flower:N|spice\nધાણા|धनिया|coriander dhaniya kothmir|S|0:F+NPK 30:N|spice|irr\nમેથી|मेथी|fenugreek methi|S|0:F+NPK 30:N|spice\nહળદર|हल्दी|turmeric haldi|P|0:F+NPK 30,60,90,120,150:NK|spice||tur\nઆદુ|अदरक|ginger adrak|P|0:F+PK 45,90:NK|spice\nઇસબગુલ|इसबगोल|isabgol|S|0:NP 30,50:N|isab|isab\n#ફળ અને બાગાયત|फल और बागवानी\nઆંબો|आम|mango keri aam|A|sep:F+NPK|fr\nકેળાં|केला|banana kela|P|m3:NPK m5,m7:NK|fr|banana\nપપૈયું|पपीता|papaya papita|P|0:F m3,m5,m7,m9,m11:NPK|fr|papaya\nદાડમ|अनार|pomegranate dadam anar|B|0:H+PK 30-45:H|po|bearing\nલીંબુ|नींबू|lime lemon limbu|A|march:N october:F+NPK|fr||lime\nમોસંબી|मौसंबी|sweet orange mosambi|A|march:N october:F+NPK|fr||sweet\nજામફળ|अमरूद|guava jamfal amrud|A|march,october:F+NPK|fr||guava\nચીકુ|चीकू|sapota chikoo|A|sep:F+NPK|fr\nદ્રાક્ષ|अंगूर|grape grapes|R|0,60:K|fr|grape|grape\nઆમળા|आंवला|amla|R|0:F+NPK|fr|bearing\nબોર|बेर|ber|R|0:F+NPK|fr\nજેકફ્રૂટ|कटहल|jackfruit|A|may,sep:F+NPK|fr\nઅનાનસ|अनानास|pineapple|P|m6,m12:NPK|fr||pine\nડ્રેગન ફ્રૂટ|ड्रैगन फ्रूट|dragon fruit kamalam|P|0:F m1,m6,m12,m15,m18,m21,m24,m27,m30,m33,m36:X|dr\nખારેક|खजूर|date palm kharek|A|octmay:monthly|date|date\nનારિયેળ|नारियल|coconut|A|june,winter:F+NPK|coco|\nસ્ટ્રોબેરી|स्ट्रॉबेरी|strawberry|A|october,feb:NPK|fr\nલીચી|लीची|litchi|A|feb,apr:N dec:F+PK|fr|ten\n#ફૂલ|फूल\nગલગોટા|गेंदा|marigold genda|T|0:F+NPK 45:N|fl|africa\nગુલાબ|गुलाब|rose gulab|A|july,prune:F+NPK|fl\nસેવંતી|गुलदाउदी|chrysanthemum|P|0:F+H+PK 30:H|fl\nમોગરો|मोगरा|jasmine mogra|A|pruned,june:F+NPK|fl\nગ્લેડિયોલસ|ग्लैडियोलस|gladiolus|P|0:NPK leaf4:foliar bud:N|fl\nએસ્ટર|एस्टर|aster|P|0:F+NPK|fl\nગોલ્ડન રોડ|गोल्डन रॉड|golden rod|P|0:F+NPK cut:NPK|fl\n#ઘાસચારો|चारा\nરજકો|रिजका|lucerne alfalfa rajko|S|0:F+NPK|luc\nચારા મકાઈ|चारा मक्का|maize makka fodder|S|0:H+P 30:H|zm|forage|zm",groups=[],crops=[]
 for(const row of data.trim().split('\n')){
  if(row[0]==='#')groups.push(row.slice(1))
  else{const [gu,hindi,key,mode,events,ref,scope,micro]=row.trim().split('|')
@@ -173,7 +186,180 @@ Object.assign(micros,{
 })
 const nameOf=c=>hi?c.hindi:c.gu
 const link=k=>'<a rel="noopener noreferrer" target="_blank" href="'+src[k]+'">'+new URL(src[k]).hostname.replace(/^www\./,'')+' ↗</a>'
+const doses={}
+for(const line of `0 F25N50P50K30 N50
+1 F25N20P50K30 N20
+2 F40 N35
+3 F25N30P60K30 N30
+4 F20N50P125K25 N50
+5 F25N75P100K50 N75
+6 F15N50P100K50 N50
+7 F25N40P60K30 N40
+8 N75P100K75 N75
+9,10,11,12,13,14,15 @F10M100 N10
+16 F10N20 N20
+17 F10N75P40K75
+18 N50P25K100/3
+19 F20P55K55 N55
+20 F20N40P60K30 N40
+21 F25N25P50K25 N25
+22 F20N60P80K70 N60
+23 F25N25P50
+24 F12.5N25P50
+25 F25N90P125
+26 F25P50K25 N25K25 N25
+27 @N45P15K30 N45
+28 F15N60P120K60 N60P120K60
+29 F25N20P40K60 N20P40K60
+30 F25N50P150K75 N50
+31 F25N30P60K30 N30
+32 F50N40P75K75 N35
+33 F30N90P90K90 N45P45K45
+34 F25N25P100K50 N25
+35 F20N60P160K100 N60
+36 F30N90P125K100 N90
+37 F25 N80P60K100
+38 F25N20P30K60 N20P30K60
+39 F25N40P60K120 N50K120
+40 F12.5N75P60K20 N75K20
+41 F25N60P60K60
+42 F25N75K25
+43 F25N25P25K25
+44 @F10
+45 F30N50P30K30 N50P30K30
+46 F10N90P125K100 N90
+47 @F20
+48 N50P10K75
+49 F10C500N30 N60 N30
+50 N240P50K150
+51 F5N40P20 N40
+52 N45P45K45 N22.5
+53 N17.5P35K35 N35 N17.5
+54 P50 N50
+55 P50 N31.25K12.5
+56 N25P25 N25
+57 N20P20K20 N10
+58 F12.5 N275/3K37.5
+59 F10N45 N45
+60 N25P50K75 G400
+61 F12.5N23P13K13
+62 N20P80K40S40
+63 N30 N30
+64 N40P50K40
+65 N40P40K40 N40
+66 N20P40
+67 N25-30P40-50K30
+68,69 N25P50K25S40
+70 N6P15 N14/3
+71 F10N25P10 N25
+72 F10N10P40K20 N10
+73 F25N30P25K40 N20
+74 F10N25P60K18 N25K18
+75 F40P50K25 N37.5K12.5
+76 N30P30 N15
+77,84 @F50N1000P1000K1500
+78 @N110/3P35K110 N110/3K110
+79 @F10 N50P50K50
+80 @N312.5P250K250 N312.5
+81,82 @N300 F30N300P200K300
+83 @F25N500P500K500
+85 @K30
+86 @F10N200P500K200
+87 @F50N500P200K500
+88 @F25N375P200K250
+89 @N8P2K6
+90 @- U13B12.5L5 U26B25L10 U40B38L15 U52B50L20 U65B63L24 U78B75L27 U92B88L32 U105B100L37 U117B113L42 U130B125L47 U143B138L52
+91 @-
+92 @F25N280P160K600
+93 @N8P8K8
+94 @N50 F60P40K400
+95 F25N45P90K75 N45
+96 @F10N6P12K12
+97 F25N62.5P120K25 N62.5
+98 @F10N60P120K120
+99 N60P150K150 N30 N30
+100 F5N70P175K75
+101 F5N140P175K150 F2.5N70P87.5K75
+102 F25N25P120K40
+103 N40P40 N40
+`.trim().split('\n')){
+ const [ids,...values]=line.split(' ')
+ for(const i of ids.split(',')) doses[i]={plant:values[0][0]==='@',values:values.map(x=>x.replace('@',''))}
+}
+const special={
+12:'તૂરિયાની માત્રાનો અંદાજ છે, સ્થાનિક પુષ્ટિ વિના અમલ ન કરો.|तुरई की मात्रा का अनुमान है, स्थानीय पुष्टि के बिना इस्तेमाल न करें।',
+50:'આ આખી સિઝનનું કુલ છે, એક હપ્તો નથી.|यह पूरे मौसम का कुल है, एक किस्त नहीं।',
+63:'મૂળ ભલામણમાં છાણિયું ખાતર અને એઝોટોબેક્ટરનો પણ ઉલ્લેખ છે.|मूल विधि में गोबर खाद और एजोटोबैक्टर भी हैं।',
+90:'આ કોષ્ટકમાં રાસાયણિક ખાતરની માત્રા છે. વર્મીકમ્પોસ્ટ અને છાણિયું ખાતર માટે મૂળ કોષ્ટક જુઓ.|यहाँ रासायनिक खाद की मात्रा है। वर्मीकम्पोस्ट और गोबर खाद के लिए मूल तालिका देखें।',
+
+23:'પિયત|सिंचित',24:'પિયત|सिंचित',53:'સામાન્ય જાત, હાઇબ્રિડ નહીં|सामान्य किस्म, हाइब्रिड पर लागू नहीं',55:'કાવેરી ડેલ્ટાનું ઉદાહરણ, ગુજરાતની માત્રા માટે સ્થાનિક સલાહ લો.|कावेरी डेल्टा का उदाहरण, गुजरात के लिए स्थानीय मात्रा लें।',58:'દરિયાકાંઠો અથવા ખાતરીવાળી વહેતી સિંચાઈ • જમીન દ્વારા ત્રણ હપ્તા|तटीय या सुनिश्चित प्रवाह सिंचाई • मिट्टी में तीन किस्तें',61:'વરસાદ આધારિત, જૈવિક કલ્ચર વિના|वर्षा आधारित, जैव उर्वरक उपचार के बिना',62:'પિયત પદ્ધતિ|सिंचित विधि',64:'વરસાદ આધારિત|वर्षा आधारित',65:'સમયસર વાવણી|समय पर बुवाई',73:'સંદર્ભમાં છાણિયું ખાતર 20–25 ટન/હે. છે.|स्रोत में गोबर खाद 20–25 टन/हेक्टेयर है।',
+77:'છઠ્ઠા વર્ષથી|छठे वर्ष से',78:'બગીચાની જમીન • નેન્દ્રન સિવાય • N અને K ત્રણ સરખા ભાગમાં ગણીને|बाग की भूमि • नेन्द्रन को छोड़कर • N और K तीन बराबर हिस्सों में मानकर',80:'5 વર્ષથી વધુ ઉંમર|5 वर्ष से अधिक उम्र',81:'છઠ્ઠા વર્ષથી|छठे वर्ष से',82:'છઠ્ઠા વર્ષથી|छठे वर्ष से',84:'છઠ્ઠા વર્ષથી|छठे वर्ष से',85:'મસ્કત • ત્રીજું વર્ષ • માત્ર પોટાશ|मस्कट • तीसरा वर्ष • केवल पोटाश',87:'બીજા વર્ષથી|दूसरे वर्ष से',88:'છઠ્ઠા વર્ષથી, બે સમાન ભાગનો અંદાજ|छठे वर्ष से, दो बराबर भागों का अनुमान',89:'છાણિયું ખાતર વાવેતરની ઘનતા મુજબ અલગ ગણો.|गोबर खाद रोपण घनत्व के अनुसार अलग गिनें।',92:'પાંચમા વર્ષથી, બે સમાન હપ્તા|पाँचवें वर्ष से, दो बराबर किस्तें',93:'પ્રતિ છોડ સંદર્ભ, અરજી પહેલાં સ્થાનિક હપ્તો ચકાસો.|प्रति पौधा संदर्भ, देने से पहले स्थानीय किस्त जाँचें।'
+}
+const sprays={chil:{Zn:[5,'g']},sun:{Zn:[5,'g']},cabb:{Zn:[5,'g']},ok:{IV:[1,'%']},cot:{IV:[1,'%']},br:{Novel:[15,'ml'],IV:[10,'ml']},tom:{Novel:[15,'ml'],IV:[10,'ml']},cuz:{II:[10,'g']},zm:{I:[1,'%']}}
+function scaleFor(c){
+ const plant=doses[c.id].plant,pit=(c.id>=9&&c.id<=15)||[27,44].includes(c.id)
+ const count=num('plants'),index=$('plotUnit').selectedIndex
+ const scale=plant?(Number.isInteger(count)?count:NaN):num('plot')*[0.40468564224,0.40468564224*num('vigha')/40,0.40468564224/40,1,.0001,.000009290304][index]
+ const ref=plant?(pit?t('ખાડો|गड्ढा'):t('છોડ|पौधा')):units()[3]
+ const title=plant?fmt(count)+' '+(pit?t('ખાડા|गड्ढे'):t('છોડ|पौधे')):fmt(num('plot'))+' '+units()[index]+(index===1?' (1 '+units()[1]+' = '+fmt(num('vigha'))+' '+units()[2]+')':'')
+ return {plant,pit,scale,ref,title}
+}
+const kgLabel=()=>t(' કિગ્રા| किलो')
+function mass(kg){
+ if(kg<1)return fmt(kg*1000,2)+t(' ગ્રામ| ग्राम')
+ return fmt(kg,3)+kgLabel()
+}
+function doseText(c,position,kind,main){
+ if(kind==='custom')return ''
+ const {plant,scale,ref}=scaleFor(c)
+ if(!main){
+ const sp=sprays[c.micro]?.[kind]
+ if(!sp){
+ if(!scale||plant||!['zn','chana'].includes(c.micro))return ''
+ const value=c.micro==='chana'?40:25
+ return '<span class="dose">'+mass(value*scale)+' · '+mass(value)+' / '+ref+'</span>'
+ }
+ const [rate,unit]=sp
+ if(unit==='%')return '<span class="dose">1% · '+t('ગ્રેડ અને ઉત્પાદનના લેબલ પરથી વજન કે વોલ્યુમ ચકાસો.|ग्रेड और उत्पाद लेबल से वजन या आयतन की पुष्टि करें।')+'</span>'
+ const water=num('litres')
+ const name=unit==='ml'?t(' મિલી| मिली'):t(' ગ્રામ| ग्राम')
+ const prep=(r)=>fmt(r)+name+' / 1 L'+(water?' → '+fmt(water*r)+name+' / '+fmt(water)+' L':'')
+ return '<span class="dose">'+(kind==='II'?'Grade II '+prep(10)+t(' અથવા FeSO₄ | या FeSO₄ ')+prep(5):prep(rate))+(water?'':' · '+t('લિટર તપાસો|लीटर जाँचें'))+'</span>'
+ }
+ const raw=doses[c.id].values[position]
+ if(c.id===91){
+ const input=num('dateRate')
+ return input&&scale?'<span class="dose">'+t('તમારા દર મુજબ આ હપ્તો • |आपकी दर से यह किस्त • ')+mass(input*scale/1000)+'</span>':'<small>'+t('દર મહિને મૂળ કોષ્ટકમાં દર્શાવેલો દર ભરો.|हर महीने का दर मूल तालिका से भरें।')+'</small>'
+ }
+ if(raw==='-')return '<small>'+t('ચોક્કસ માત્રા માટે મૂળ કોષ્ટક અથવા સ્થાનિક સલાહ લો.|सटीक मात्रा मूल तालिका या स्थानीय सलाह से लें।')+'</small>'
+ if(!scale)return ''
+ const products={F:tr('F'),M:'NPK 6:12:12',G:t('જિપ્સમ|जिप्सम'),C:t('દિવેલીનો ખોળ|अरंडी खली'),U:t('યુરિયા|यूरिया'),B:'SSP',L:'MOP'}
+ const whole=[],per=[]
+ let equivalent=''
+ for(const [,key,n] of raw.matchAll(/([A-Z])([0-9.\/-]+)/g)){
+ const label=products[key]||key
+ const values=n.split('-').map(part=>{const [a,b]=part.split('/');return +a/(+b||1)*(key==='F'?(plant?1:1000):(plant?.001:1))})
+ const amount=x=>label+' '+values.map(v=>mass(x*v)).join(' – ')
+ whole.push(amount(scale));per.push(amount(1))
+ if(key==='N'&&/^N[\d./]+$/.test(raw)&&kind!=='foliar'&&![59,85,94].includes(c.id))equivalent='<small>'+t('ફક્ત 46% યુરિયા વડે આ N આપવો હોય તો |यदि यह N केवल 46% यूरिया से देना हो तो ')+mass(values[0]*scale/.46)+t(' યુરિયા. વધારાનું નહીં.| यूरिया। अतिरिक्त नहीं।')+'</small>'
+ }
+ return '<span class="dose"><strong>'+whole.join(' · ')+'</strong>'+equivalent+(Math.abs(scale-1)>.00000001?'<em>'+t('પ્રતિ |प्रति ')+ref+' · '+per.join(' · ')+'</em>':'')+'</span>'
+}
+function qtyHeader(c){
+ const {plant,pit,scale,title}=scaleFor(c)
+ $('dateRateBox').hidden=c.id!==91;$('areaInputs').hidden=plant;$('plantBox').hidden=!plant
+ $('plantName').textContent=pit?t('કુલ ખાડા|कुल गड्ढे'):t('કુલ છોડ|कुल पौधे')
+ $('vighaBox').hidden=plant||$('plotUnit').selectedIndex!==1
+ $('waterBox').hidden=!Object.values(sprays[c.micro]||{}).some(x=>x[1]!=='%')
+ return '<div class="basis">'+(scale?t('આ હિસાબ • |इस हिसाब का आधार • ')+title:'<span class="caution">'+t('માન્ય ક્ષેત્રફળ અથવા છોડની પૂર્ણ સંખ્યા ભરો.|सही क्षेत्रफल या पौधों की पूरी संख्या भरें।')+'</span>')+'</div>'+(special[c.id]?'<b>'+t(special[c.id])+'</b><br/>':'')+t('તારીખની રેન્જમાં એક જ હપ્તો. N, P, K, S પોષક તત્ત્વો છે, થેલીનું વજન નથી. DAP કે મિશ્ર ખાતરમાં મળતું N બાદ કરો. |तारीख की रेंज में एक ही किस्त दें। N, P, K, S पोषक तत्व हैं, बोरी का वजन नहीं। DAP या मिश्रित खाद से मिलने वाला N घटाएँ। ')+ '<a href="https://www.iffco.in/en/urea-fertilizer" target="_blank" rel="noopener">IFFCO · 46% N ↗</a>'
+}
+for(const id of ['plot','plotUnit','vigha','plants','litres','dateRate'])$(id).oninput=$(id).onchange=showPlan
+
+words.winter='ડિસેમ્બર–જાન્યુઆરી|दिसंबर–जनवरी'
 function events(list,c,start){
+ let doseIndex=0
+ const main=list===c.events
+
  const rows=[]
  for(const item of list.split(' ')){
  const [times,nutrients]=item.split(':')
@@ -190,8 +376,10 @@ function events(list,c,start){
  return [String(d.getDate()).padStart(2,'0'),String(d.getMonth()+1).padStart(2,'0'),d.getFullYear()].join('/')
  }).join(' – ')
  }
+ const amount=doseText(c,doseIndex,nutrients,main)
+ if(main&&(c.id===90||times.split(',').at(-1)===when))doseIndex++
  const info=nutrients.split('+').map(k=>tr(k==='P'?'Pnut':k)).join(' + ')
- rows.push({order:day?parseInt(when):999,html:'<div class="event"><b>'+label+'<small>'+date+'</small></b><span>'+info+'</span></div>'})
+ rows.push({order:day?parseInt(when):999,html:'<div class="event"><b>'+label+'<small>'+date+'</small></b><span>'+info+amount+'</span></div>'})
  }}
  return rows.sort((a,b)=>a.order-b.order).map(r=>r.html).join('')
 }
@@ -201,6 +389,7 @@ function showPlan(){
  const c=crops[$('crop').value],out=$('plan')
  $('printPlan').disabled=!c
  $('datebox').hidden=!c||c.mode==='A'||!c.events.match(/(?:^| )m?\d/)&&!micros[c.micro]?.[2]
+ $('doseInputs').hidden=!c
  if(!c){out.textContent=t('પાક મળ્યો નથી. શોધ બદલો અથવા બધા વિભાગ પસંદ કરો.|फसल नहीं मिली। खोज बदलें या सभी वर्ग चुनें।');return}
  $('dateTitle').textContent=tr(c.mode)+t('ની તારીખ (વૈકલ્પિક)| की तारीख (वैकल्पिक)')
  const start=$('datebox').hidden?'':$('start').value
@@ -208,7 +397,7 @@ function showPlan(){
  const m=micros[c.micro]
  const zone=/jau\.in|aau\.in|sdau\.edu/.test(src[c.ref])
  const tag=zone?t('ગુજરાત • વિસ્તાર મુજબ|गुजरात • क्षेत्र विशेष'):t('સંદર્ભ સમયપત્રક • ગુજરાતમાં સ્થાનિક પુષ્ટિ જરૂરી|संदर्भ समय • गुजरात में स्थानीय पुष्टि ज़रूरी')
- out.innerHTML='<h2>'+nameOf(c)+'</h2><span class="tag">'+tag+'</span><div class="note">'+(c.scope?'<b>'+tr(c.scope)+'</b><br/>':'')+t('માટી પરીક્ષણ, જાત, સિંચાઈ અને ઉંમર પ્રમાણે માત્રા નક્કી કરો. આ યાદી સમય માટે છે. દરેક હપ્તે આખી માત્રા ન આપો.|मिट्टी जाँच, किस्म, सिंचाई और उम्र के अनुसार मात्रा तय करें। यह सूची समय बताती है। हर किस्त में पूरी मात्रा न दें।')+'</div><h3>'+t('મુખ્ય ખાતર|मुख्य खाद')+'</h3><p>'+t('N નાઇટ્રોજન · P ફોસ્ફરસ · K પોટાશ · S ગંધક|N नाइट्रोजन · P फॉस्फोरस · K पोटाश · S गंधक')+'</p>'+events(c.events,c,start)+'<p>'+t('મૂળ ભલામણ|मूल सिफारिश')+' · '+link(c.ref)+(c.scope==='ridge'?' · '+link('spon'):'')+'</p><div class="trace"><h3>'+t('સૂક્ષ્મ પોષક તત્ત્વો|सूक्ष्म पोषक तत्व')+'</h3>'+(m?t(m[1])+(m[2]?events(m[2],c,start):'')+'<p>'+link(m[0]||c.ref)+'</p>':t('આ પદ્ધતિ માટે નિશ્ચિત છંટકાવનો સમય મળ્યો નથી. વાવણી પહેલાં માટી અને પાકમાં લક્ષણ દેખાય ત્યારે પાનની તપાસ કરાવો.|इस विधि के लिए निश्चित छिड़काव का समय नहीं मिला। बुवाई से पहले मिट्टी और फसल में लक्षण दिखने पर पत्तियों की जाँच करवाएँ।'))+'<p>'+t('ઉણપ અથવા સ્થાનિક કૃષિ નિષ્ણાતની પુષ્ટિ વિના ન આપો. અલગ પ્રદેશની યોજનાઓ ભેગી ન કરો. માત્રા માટે ઉત્પાદનનું લેબલ અને સ્થાનિક સલાહ અનુસરો.|कमी या स्थानीय कृषि विशेषज्ञ की पुष्टि के बिना न दें। अलग क्षेत्रों की योजनाएँ न जोड़ें। मात्रा के लिए उत्पाद का लेबल और स्थानीय सलाह मानें।')+'</p></div>'
+ out.innerHTML='<h2>'+nameOf(c)+'</h2><span class="tag">'+tag+'</span><div class="note">'+(c.scope?'<b>'+tr(c.scope)+'</b><br/>':'')+t('માટી પરીક્ષણ, જાત, સિંચાઈ અને ઉંમર પ્રમાણે માત્રા નક્કી કરો. દરેક હપ્તે આખી માત્રા ન આપો.|मिट्टी जाँच, किस्म, सिंचाई और उम्र के अनुसार मात्रा तय करें। हर किस्त में पूरी मात्रा न दें।')+qtyHeader(c)+'</div><h3>'+t('મુખ્ય ખાતર|मुख्य खाद')+'</h3><p>'+t('N નાઇટ્રોજન · P ફોસ્ફરસ · K પોટાશ · S ગંધક|N नाइट्रोजन · P फॉस्फोरस · K पोटाश · S गंधक')+'</p>'+events(c.events,c,start)+'<p>'+t('મૂળ ભલામણ|मूल सिफारिश')+' · '+link(c.ref)+(c.scope==='ridge'?' · '+link('spon'):'')+'</p><div class="trace"><h3>'+t('સૂક્ષ્મ પોષક તત્ત્વો|सूक्ष्म पोषक तत्व')+'</h3>'+(m?t(m[1])+(m[2]?events(m[2],c,start):'')+'<p>'+link(m[0]||c.ref)+'</p>':t('આ પદ્ધતિ માટે નિશ્ચિત છંટકાવનો સમય મળ્યો નથી. વાવણી પહેલાં માટી અને પાકમાં લક્ષણ દેખાય ત્યારે પાનની તપાસ કરાવો.|इस विधि के लिए निश्चित छिड़काव का समय नहीं मिला। बुवाई से पहले मिट्टी और फसल में लक्षण दिखने पर पत्तियों की जाँच करवाएँ।'))+'<p>'+t('ઉણપ અથવા સ્થાનિક કૃષિ નિષ્ણાતની પુષ્ટિ વિના ન આપો. અલગ પ્રદેશની યોજનાઓ ભેગી ન કરો. માત્રા માટે ઉત્પાદનનું લેબલ અને સ્થાનિક સલાહ અનુસરો.|कमी या स्थानीय कृषि विशेषज्ञ की पुष्टि के बिना न दें। अलग क्षेत्रों की योजनाएँ न जोड़ें। मात्रा के लिए उत्पाद का लेबल और स्थानीय सलाह मानें।')+'</p></div>'
 }
 function filterCrops(){
  const old=$('crop').value,g=$('group').selectedIndex,q=$('searchCrop').value.trim().toLowerCase()
@@ -224,7 +413,15 @@ function view(v){
 }
 $('schedule').onclick=()=>view(true)
 $('calc').onclick=()=>view(false)
-$('goCalc').onclick=()=>{view(false);$('size').focus()}
+$('goCalc').onclick=()=>{
+ const c=crops[$('crop').value]
+ if(c&&!doses[c.id].plant){
+ $('size').value=$('plot').value;$('unit').selectedIndex=$('plotUnit').selectedIndex
+ if($('unit').selectedIndex===1)$('local').value=$('vigha').value
+ $('rate').value='';mode(false)
+ }
+ view(false);$('size').focus()
+}
 $('printPlan').onclick=()=>window.print()
 $('searchCrop').oninput=filterCrops
 $('searchCrop').onchange=filterCrops
