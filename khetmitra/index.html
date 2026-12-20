@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MTD KhetMitra | જમીન માપણી અને ખાતર ગણતરી</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f7ef;color:#183e30;margin:0;font:15px/1.55 Arial,"Noto Sans Gujarati",sans-serif}header{background:white;border-bottom:1px solid #e2e7dc}nav,main{width:min(1050px,93%);margin:auto}nav,.row,h2,.brand{display:flex;align-items:center;justify-content:space-between;gap:10px}nav{height:72px}.brand{font:bold 22px Arial;letter-spacing:-.8px}.brand span{color:#539136}button,input,select{font:inherit;color:inherit;border:1px solid #cbd7cc;border-radius:10px;background:white;padding:11px;min-width:0}button,select{cursor:pointer}button:hover,select:hover{border-color:#238256}input,select{display:block;width:100%;margin-top:6px;height:48px;font-size:16px}input:focus,select:focus,button:focus-visible{outline:3px solid #a5d38e}nav button{padding:7px 14px;font-weight:bold}.hero{background:#143f32;position:relative;overflow:hidden;border-radius:22px;color:white;margin:24px 0;padding:36px}.hero svg{position:absolute;right:0;bottom:0;height:100%;width:55%}.hero div{position:relative;width:54%}h1{font-size:clamp(24px,3vw,35px);line-height:1.4;margin:0 0 8px}.hero p{margin:0;color:#e1f1dc}.grid,.pair{display:grid;grid-template-columns:1.18fr 1fr;gap:22px;align-items:start}.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}section,aside{background:white;border:1px solid #dfe6da;border-radius:20px;padding:25px;box-shadow:0 5px 16px #183e3006;min-width:0}h2{justify-content:flex-start;margin:0 0 16px;font-size:20px}i{font:700 15px Arial;border-radius:11px;background:#e3f2d8;color:#306827;padding:10px}.tabs{background:#eff3ec;padding:4px;display:flex;border-radius:12px}.tabs button{border:0;background:none;width:50%;font-weight:bold;font-size:14px}.tabs [aria-pressed=true]{background:#1b6548;color:white}label{font-weight:bold;font-size:14px;min-width:0}small,p,footer{color:#576e60;font-size:14px}hr{border:0;border-top:1px solid #e1e8de;margin:22px 0}.summary{background:#eef6df;border-radius:14px;padding:18px 20px}.summary strong{font-size:30px;display:block;overflow-wrap:anywhere}.row{padding:10px 0;border-bottom:1px dashed #d9e2d7}.row b{text-align:right;overflow-wrap:anywhere}.area{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.area div{background:#f6f8f4;border-radius:10px;padding:10px 14px;overflow-wrap:anywhere}.area b{display:block;font-size:18px}.primary{background:#196245;color:white;font-weight:bold;width:100%;border:0}.primary:hover{background:#114232}footer{text-align:center;padding:20px}#reset{border:none;font-weight:bold;color:#286949;width:100%;margin-top:6px}#warning{color:#a23f17} [hidden]{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:14px}section,aside{padding:17px}.hero{padding:22px 18px 112px;margin:14px 0}.hero div{width:100%}.hero svg{width:100%;height:110px}.brand{font-size:19px}nav{height:60px}.pair{gap:9px}input,select{padding:8px}.tabs button{padding:10px 3px}}
+@media print{button,svg,footer{display:none}body,.hero,.hero p{color:black;background:white}.hero{padding:0}.hero div{width:100%}.grid{display:grid;grid-template-columns:1fr 1fr}section,aside{padding:10px}}
+</style>
+</head>
+<body>
+<header><nav><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="12" fill="#175b40"/><path fill="#c7e976" d="M18 27Q16 9 33 8Q34 24 18 27"/><path fill="white" d="M17 26Q5 25 6 14Q17 14 17 26M6 32Q17 23 34 31Q17 29 6 34"/></svg><div>MTD <span>KhetMitra</span></div></div><button id="lang">हिन्दी</button></nav></header>
+<main>
+<div class="hero">
+<svg viewBox="0 0 520 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#87c2a7"/><stop offset="1" stop-color="#ffe497"/></linearGradient><linearGradient id="fade"><stop stop-color="#143f32"/><stop offset="1" stop-color="#143f32" stop-opacity="0"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H520V180H0Z"/><circle cx="364" cy="67" r="40" fill="#ffed9f"/>
+<path d="M230 48q7 -5 14 3q5 -9 14 -7M274 29q6 -3 10 3q5 -7 11 -5" stroke="#275341" stroke-width="2" fill="none"/>
+<path fill="#699763" d="M0 70Q130 5 300 99Q460 36 520 65V180H0"/>
+<path fill="#38774c" d="M0 80Q130 44 370 112Q470 66 520 75V180H0"/>
+<path fill="#d6d768" d="M0 115Q300 81 520 116V180H0"/>
+<path fill="#91af42" d="M0 128Q280 87 520 140V180H0"/>
+<path fill="#427c36" d="M60 180Q175 115 319 113Q189 126 142 180M182 180Q239 121 340 114Q263 130 253 180M301 180Q307 132 359 115L390 180M434 180L377 116L520 174V180"/>
+<g fill="#174833"><path d="M466 108l4 -49 5 49M489 111l3 -39 5 39"/><ellipse cx="470" cy="58" rx="12" ry="34"/><ellipse cx="493" cy="68" rx="9" ry="27"/></g>
+<g transform="translate(281 66)"><path d="M3 28H73V42H3ZM9 7H40V32H9Z" fill="#f6ad39"/><path fill="#204637" d="M5 4H43V9H5ZM14 10H35V26H14ZM59 15H63V30H59Z"/><circle cx="17" cy="39" r="17" fill="#183e30"/><circle cx="17" cy="39" r="8" fill="#f2d88a"/><circle cx="64" cy="43" r="11" fill="#183e30"/><circle cx="64" cy="43" r="5" fill="#f2d88a"/></g>
+<path fill="url(#fade)" d="M0 0H230V180H0Z"/></svg>
+<div><h1 data-t="જમીન માપણી અને ખાતર ગણતરી|जमीन की माप और खाद की गणना"></h1><p data-t="ખેતરનું માપ દાખલ કરો અને ખાતરનો જથ્થો, થેલી અને ખર્ચ જાણો.|खेत का माप डालें और खाद की मात्रा, बोरियों की संख्या और खर्च जानें।"></p></div></div>
+<div class="grid"><section>
+<h2><i>01</i><span data-t="ખેતરનું માપ|खेत का माप"></span></h2>
+<div class="tabs"><button id="direct" data-t="કુલ વિસ્તાર|कुल क्षेत्रफल"></button><button id="rect" data-t="લંબાઈ × પહોળાઈ|लंबाई × चौड़ाई"></button></div>
+<div class="pair" id="known"><label><span data-t="વિસ્તાર|क्षेत्रफल"></span><input id="size" value="1"/></label><label><span data-t="એકમ|इकाई"></span><select id="unit"></select></label></div>
+<div id="dims" hidden="hidden"><div class="pair"><label><span data-t="લંબાઈ|लंबाई"></span><input id="length"/></label><label><span data-t="પહોળાઈ|चौड़ाई"></span><input id="width"/></label></div><label><span data-t="લંબચોરસ ખેતરનું એકમ|आयताकार खेत की इकाई"></span><select id="linear"></select></label></div>
+<div class="pair"><label><span data-t="૧ વીઘા = કેટલા ગુંઠા?|1 बीघा = कितने गुंठे?"></span><input id="local" value="16"/></label><small data-t="16 માત્ર ઉદાહરણ છે. તમારા ગામનું સાચું માપ ભરો.|16 केवल उदाहरण है। अपने गाँव का सही माप भरें।"></small></div>
+<hr/>
+<h2><i>02</i><span data-t="ખાતરની વિગતો|खाद की जानकारी"></span></h2>
+<label><span data-t="ખાતરનો પ્રકાર|खाद का प्रकार"></span><select id="kind"></select></label>
+<div class="pair"><label><span data-t="ખાતરનો દર (કિગ્રા)|खाद की मात्रा (किलो)"></span><input id="rate" placeholder="0"/></label><label><span data-t="પ્રતિ એકમ|प्रति इकाई"></span><select id="per"></select></label></div>
+<small data-t="કૃષિ નિષ્ણાતે જણાવેલ તૈયાર ખાતરનો દર ભરો. પોષક તત્ત્વનો દર ન ભરો.|कृषि विशेषज्ञ की बताई तैयार खाद की मात्रा भरें। पोषक तत्व की मात्रा न भरें।"></small>
+<div class="pair"><label><span data-t="થેલીનું વજન (કિગ્રા)|बोरी का वजन (किलो)"></span><input id="bag" placeholder="0"/></label><label><span data-t="થેલીનો ભાવ (₹)|प्रति बोरी भाव (₹)"></span><input id="price" placeholder="₹"/></label></div>
+<button class="primary" id="see" data-t="ગણતરી જુઓ ↓|हिसाब देखें ↓"></button>
+</section>
+<aside id="result" tabindex="-1"><h2 data-t="તમારા ખેતરનો હિસાબ|आपके खेत का हिसाब"></h2>
+<div id="output" aria-live="polite"></div>
+<button class="primary" id="print" data-t="પ્રિન્ટ / PDF સાચવો|प्रिंट / PDF सेव करें"></button>
+<button id="reset" data-t="ફરીથી શરૂ કરો|फिर से शुरू करें"></button></aside></div>
+<footer>MTD KhetMitra · <span data-t="માપ અને ખર્ચ અંદાજિત છે.|माप और खर्च अनुमानित हैं।"></span></footer>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id)
+let hi=0,rectangle=false
+const t=s=>s.split('|')[hi],units=()=>t('એકર,વીઘા,ગુંઠા,હેક્ટર,ચો. મીટર,ચો. ફૂટ|एकड़,बीघा,गुंठा,हेक्टेयर,वर्ग मीटर,वर्ग फुट').split(',')
+function options(id,items){
+ const el=$(id),idx=el.selectedIndex
+ el.replaceChildren(...items.map(s=>new Option(s,s)))
+ el.selectedIndex=Math.max(idx,0)
+}
+function language(){
+ document.documentElement.lang=hi?'hi':'gu'
+ $('lang').textContent=hi?'ગુજરાતી':'हिन्दी'
+ document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t))
+ options('unit',units());options('per',units().slice(0,4))
+ options('linear',t('ફૂટ,મીટર,વાર|फुट,मीटर,गज').split(','))
+ options('kind',t('યુરિયા,DAP,NPK,MOP,છાણિયું ખાતર,અન્ય|यूरिया,DAP,NPK,MOP,गोबर की खाद,अन्य').split(','))
+ render()
+}
+const num=id=>{
+ let s=$(id).value.trim().replace(/[૦-૯०-९]/g,c=>String(c.charCodeAt(0)-(c>='૦'?2790:2406)))
+ return /^(?:\d+\.?\d*|\.\d+)$/.test(s)&&+s>=0.000001&&+s<=1e10?+s:NaN
+}
+const fmt=(n,d=4)=>n>0&&n<10**(-d)?n.toPrecision(3):n.toLocaleString('en-IN',{maximumFractionDigits:d})
+function render(){
+ const acre=43560*0.3048**2,local=num('local'),f=[acre,acre*local/40,acre/40,10000,1,0.3048**2],u=units()
+ const a=rectangle?num('length')*num('width')*[0.3048,1,0.9144][$('linear').selectedIndex]**2:num('size')*f[$('unit').selectedIndex]
+ const out=$('output'),kg=t(' કિગ્રા| किलो'),row=(x,y)=>'<div class="row"><span>'+x+'</span><b>'+y+'</b></div>'
+ const warn=s=>'<p id="warning">'+s+'</p>'
+ if(!a||!local){out.innerHTML=warn(t('જમીન અને વીઘાનાં સાચાં ધન માપ ભરો.|जमीन और बीघा के सही धनात्मक माप भरें।'));return}
+ let html='<div class="summary">'+t('કુલ વિસ્તાર|कुल क्षेत्रफल')+'<strong>'+fmt(a/acre)+' '+u[0]+'</strong>'+fmt(a,2)+' '+u[4]+'</div><div class="area">'+[1,2,3,5].map(i=>'<div><small>'+u[i]+'</small><b>'+fmt(a/f[i])+'</b></div>').join('')+'</div>'
+ html+='<small>1 '+u[1]+' = '+fmt(local)+' '+u[2]+'</small><hr/><h2>'+$('kind').value+'</h2>'
+ const idx=$('per').selectedIndex,q=a/f[idx]*num('rate'),b=num('bag'),p=num('price')
+ if(!q)html+=warn(t('ખાતરનું પ્રમાણ જાણવા દર ભરો.|खाद की कुल मात्रा जानने के लिए दर भरें।'))
+ else{
+ html+=row(t('કુલ ખાતર|कुल खाद'),fmt(q,3)+kg)
+ if(b){
+ const n=Math.ceil(Number((q/b).toPrecision(14)))
+ html+=row(t('ખરીદવાની પૂરી થેલીઓ|खरीदने की पूरी बोरियाँ'),fmt(n))+row(t('બાકી વધશે|बची हुई खाद'),fmt(Math.max(0,+(n*b-q).toFixed(9)),3)+kg)
+ if(p)html+=row(t('પૂરી થેલીઓનો ખર્ચ|पूरी बोरियों का खर्च'),'₹'+fmt(n*p,2))
+ else html+=warn(t('ખર્ચ માટે થેલીનો ભાવ ભરો.|खर्च के लिए बोरी का भाव भरें।'))
+ }else html+=warn(t('થેલીનું સાચું વજન ભરો.|बोरी का सही वजन भरें।'))
+ }
+ out.innerHTML=html+'<p></p>'
+}
+function mode(v){
+ rectangle=v;$('known').hidden=v;$('dims').hidden=!v
+ $('direct').setAttribute('aria-pressed',!v);$('rect').setAttribute('aria-pressed',v);render()
+}
+document.querySelectorAll('input,select').forEach(el=>{el.inputMode='decimal';el.oninput=render;el.onchange=render})
+$('direct').onclick=()=>mode(false);$('rect').onclick=()=>mode(true)
+$('lang').onclick=()=>{hi=1-hi;language()}
+$('see').onclick=()=>{$('result').focus();$('result').scrollIntoView({block:'start',behavior:'smooth'})}
+$('print').onclick=()=>window.print()
+$('reset').onclick=()=>{document.querySelectorAll('input').forEach(el=>{if(el.id!=='local')el.value=el.defaultValue});document.querySelectorAll('select').forEach(el=>el.selectedIndex=0);mode(false);$('size').focus()}
+language();mode(false)
+})()
+</script>
+</body>
+</html>
