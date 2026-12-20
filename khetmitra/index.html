@@ -383,6 +383,32 @@ function events(list,c,start){
  }}
  return rows.sort((a,b)=>a.order-b.order).map(r=>r.html).join('')
 }
+const winterRows=[[["Trichoderma",1,"kg"],["Pseudomonas",1,"kg"]],[["Synergy ZN",500,"g"],["Hicon 60",500,"ml"],["Actra / Actara?",100,"g"]],[["Nobel 14-48-00",2.5,"kg"],["00-60-20",2.5,"kg"],["Sequal MN",250,"g"]],[["Nobel 10-00-20-07 CA",3,"kg"],["Sequal FE",250,"g"],["13-00-45",3,"kg"]],[["Nobel 10-54-10",2.5,"kg"],["Microbor",250,"g"],["Sequal MG",250,"g"]],[["Nobel 00-32-42-2.8 FE",2.5,"kg"],["Driffer K",500,"g"],["Sequal Sem 2",250,"g"]],[["17-44-00",2.5,"kg"],["PMS",3,"kg"],["Sequal MN",250,"g"]],[["Nobel 10-00-20-07 CA",4,"kg"],["Sequal FE",250,"g"],["13-00-45",3,"kg"]],[["Nobel 00-42-47-2.8 FE",2.5,"kg"],["Synergy ZN",250,"g"],["Sequal MG",250,"g"]],[["00-60-20",4,"kg"],["Sequal CA",250,"g"],["Microbor",250,"g"]],[["GYPSOL",2.5,"L"]]]
+const winterCrop={gu:'કાકડી (ખીરા) • શિયાળો · નેટ હાઉસ',hindi:'खीरा • सर्दी · नेट हाउस',key:'winter khira kheera cucumber kakdi net house nethouse sardi શિયાળુ शीतकाल खीरे',group:1,id:crops.length,mode:'T',events:'5:F 9:F 15-110:F'}
+crops.push(winterCrop)
+doses[winterCrop.id]={plant:false,values:[]}
+function winterPlan(c,start){
+ $('dateTitle').textContent=t('શરૂઆતની તારીખ (દિવસ 0)|शुरुआत की तारीख (दिन 0)')
+ const acres=scaleFor(c).scale/0.40468564224
+ const date=n=>{
+ if(!start)return ''
+ const d=new Date(start+'T12:00:00')
+ d.setDate(d.getDate()+n)
+ return d.toLocaleDateString('en-GB')
+ }
+ const amount=(v,u)=>u==='kg'||u==='g'?mass(u==='g'?v/1000:v):fmt(v,3)+' '+u
+ const block=(i,title,when='')=>'<div class="event"><b>'+title+'<small>'+when+'</small></b><div>'+winterRows[i].map(([p,v,u])=>'<div class="dose"><strong>'+p+'</strong><em>'+t('પ્રતિ એકર · |प्रति एकड़ · ')+amount(v,u)+'</em>'+(acres&&i!==1?'<b>'+t('તમારા વિસ્તાર માટે · |आपके क्षेत्र के लिए · ')+amount(v*acres,u)+'</b>':'')+'</div>').join('')+'</div></div>'
+ let h='<h2>'+nameOf(c)+'</h2><span class="tag">'+t('ફોટો આધારિત • સ્થાનિક પુષ્ટિ બાકી|फोटो पर आधारित • स्थानीय पुष्टि बाकी')+'</span><div class="note">'+t('દરેક માત્રા એક વખત માટે છે. નામ અને ગ્રેડ પેકેટ સાથે ચકાસો. એક જ દિવસે દર્શાવેલી વસ્તુઓને ભેળવવાની સૂચના નથી. ઉપયોગ પહેલાં કૃષિ નિષ્ણાતની સલાહ લો.|हर मात्रा एक बार के लिए है। नाम और ग्रेड पैकेट से मिलाएँ। एक दिन में सूचीबद्ध उत्पादों को मिलाने का निर्देश नहीं है। उपयोग से पहले कृषि विशेषज्ञ से पुष्टि करें।')+qtyHeader(c)+'</div>'
+ h+='<h3>'+t('મૂળનો વિકાસ • ડ્રેન્ચિંગ|जड़ विकास • ड्रेंचिंग')+'</h3>'+block(0,t('દિવસ 5|दिन 5'),date(5))
+ h+='<div class="trace">'+t('દિવસ 9 • ફક્ત ફોટાની નોંધ. દવાનું નામ, કાકડી માટે મંજૂરી, પદ્ધતિ અને તોડણી પહેલાંનો સમય લેબલ પર ચકાસ્યા વિના ઉપયોગ ન કરો.|दिन 9 • केवल फोटो का रिकॉर्ड। दवा का नाम, खीरे पर मंजूरी, विधि और तुड़ाई से पहले का अंतराल लेबल पर जाँचे बिना उपयोग न करें।')+block(1,t('પુષ્ટિ બાકી|पुष्टि बाकी'),date(9))+'</div>'
+ h+='<h3>'+t('દિવસ 15 થી 110|दिन 15 से 110')+'</h3>'+(start?date(15)+' – '+date(110):'')+'<p>'+t('ફોટાના બે અઠવાડિયાનો ક્રમ નીચે છે. પ્રથમ સોમવાર અને પુનરાવર્તનનો ક્રમ ખાતરી કરીને નક્કી કરો.|फोटो में दो हफ्तों का क्रम है। पहले सोमवार की तारीख और चक्र दोहराने की पुष्टि कर लें।')+'</p>'
+ for(let w=0;w<2;w++){
+ h+='<h3>'+t('અઠવાડિયું |सप्ताह ')+(w+1)+'</h3>'
+ t('સોમવાર,બુધવાર,શુક્રવાર,રવિવાર|सोमवार,बुधवार,शुक्रवार,रविवार').split(',').forEach((day,j)=>h+=block(2+w*4+j,day))
+ }
+ return h+block(10,t('દર 15 દિવસે|हर 15 दिन'),t('પ્રથમ તારીખ આપેલી નથી|पहली तारीख नहीं दी गई'))
+}
+
 function showPlan(){
  
  showNotes()
@@ -394,6 +420,7 @@ function showPlan(){
  $('dateTitle').textContent=tr(c.mode)+t('ની તારીખ (વૈકલ્પિક)| की तारीख (वैकल्पिक)')
  const start=$('datebox').hidden?'':$('start').value
  if(start&&!$('start').validity.valid){out.textContent=t('તારીખ તપાસો|तारीख जाँचें');return}
+ if(c===winterCrop){out.innerHTML=winterPlan(c,start);return}
  const m=micros[c.micro]
  const zone=/jau\.in|aau\.in|sdau\.edu/.test(src[c.ref])
  const tag=zone?t('ગુજરાત • વિસ્તાર મુજબ|गुजरात • क्षेत्र विशेष'):t('સંદર્ભ સમયપત્રક • ગુજરાતમાં સ્થાનિક પુષ્ટિ જરૂરી|संदर्भ समय • गुजरात में स्थानीय पुष्टि ज़रूरी')
@@ -458,6 +485,7 @@ $('add').onclick=()=>{
 }
 
 language();mode(false)
+if(typeof location!=='undefined'&&location.hash==='#winter-khira'){$('crop').value=String(winterCrop.id);view(true);showPlan()}
 })()
 </script>
 </body>
