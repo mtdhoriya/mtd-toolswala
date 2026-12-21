@@ -11,15 +11,11 @@ def api(path,body=None):
 def collect():
     masters=api('daily-price-arrival/filters')
     masters=masters.get('data',masters)
-    print('filters',list(masters)[:20],flush=True)
     states=masters['state_data']
-    print('state fields',list(states[0]),flush=True)
     state=next(x for x in states if 'gujarat' in str(x).lower())
     sid=state.get('state_id') or state.get('id')
     assert sid
-    print('Gujarat',sid,flush=True)
     commodities=masters['cmdt_data']
-    print('commodity',commodities[0],flush=True)
     ids=[r.get('cmdt_id') or r.get('id') for r in commodities]
     assert all(ids)
     for age in range(3):
@@ -29,16 +25,16 @@ def collect():
             obj=api('dashboard-data/',dict(dashboard='market_details_sp',date=day,commodity=ids,state=[sid],limit=500,page=page,format='json'))
             data=obj.get('data') or {}
             records=data.get('records',[])
-            print(day,page,len(records),str(records[:1])[:850],str(obj.get('message',''))[:120],flush=True)
+            print(day,page,len(records),flush=True)
             for r in records:
                 if 'gujarat' not in str(r.get('state') or r.get('state_name')).lower(): continue
-                if 'non' in str(r.get('status')).lower(): continue
+                if r.get('status')!='Reported Markets' or r.get('unit_name_price')!='Rs./Quintal': continue
                 crop=r.get('cmdt_name') or r.get('commodity') or r.get('commodity_name') or r.get('cmdt')
                 market=r.get('mkt_name') or r.get('market')
                 try: price=float(str(r.get('modal_price_wt') or r.get('modal_price')).replace(',',''))
                 except ValueError: continue
                 if not (0<price<=1000000 and crop and market): continue
-                yield [str(crop),str(market).removesuffix(' APMC'),'યાર્ડનો પ્રચલિત ભાવ',None,price,None,day,'agmarknet']
+                yield [str(crop),str(market).removesuffix(' APMC').strip(),'યાર્ડનો પ્રચલિત ભાવ',None,price,None,day,'agmarknet']
             if page>=int((obj.get('pagination') or {}).get('total_pages') or 1): break
 out=root/'prices.json'
 rows={}
