@@ -18,11 +18,15 @@ def collect():
     sid=state.get('state_id') or state.get('id')
     assert sid
     print('Gujarat',sid,flush=True)
+    commodities=masters['cmdt_data']
+    print('commodity',commodities[0],flush=True)
+    ids=[r.get('cmdt_id') or r.get('id') for r in commodities]
+    assert all(ids)
     for age in range(3):
         day=(today-timedelta(days=age)).isoformat()
         for page in range(1,16):
             time.sleep(3)
-            obj=api('dashboard-data/',dict(dashboard='market_details_sp',date=day,commodity=[100001],group=[100000],state=[sid],district=[100008],market=[100002],market_type=[100004],grades=[100011],limit=500,page=page,format='json'))
+            obj=api('dashboard-data/',dict(dashboard='market_details_sp',date=day,commodity=ids,state=[sid],limit=500,page=page,format='json'))
             data=obj.get('data') or {}
             records=data.get('records',[])
             print(day,page,len(records),str(records[:1])[:850],str(obj.get('message',''))[:120],flush=True)
