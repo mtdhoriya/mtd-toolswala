@@ -632,7 +632,8 @@ async function prices(){
  const day=new Date(Date.now()+19800000).toISOString().slice(0,10)
  const key=r=>[r[0],r[1],r[7]].join(':')
  const map=new Map(priceData.map(r=>[key(r),r]))
- const match=(list,s)=>{const simple=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');let n=list.findIndex(t=>simple(t[1])===simple(s));return n<0?list.push([s,s,null])-1:n}
+ const aliases=new Map(Object.entries({"Amla(Nelli Kai)":"આમળાં","Other Pulses":"અન્ય કઠોળ","Papaya(Raw)":"કાચાં પપૈયાં","Pineapple":"અનાનસ","Tender Coconut":"ત્રોફા","Water Melon":"તરબૂચ","Vadgam":"વડગામ","Rajkot(Veg.Sub Yard)":"રાજકોટ શાકમાર્કેટ","Dhoraji":"ધોરાજી","Bodeliu":"બોડેલી","Hadad":"હડાદ","Kalediya":"કાલેડિયા","Modasar":"મોદાસર","Limkheda":"લીમખેડા","Meghraj":"મેઘરજ","Davgadbaria(Piplod)":"દેવગઢ બારિયા (પીપલોદ)","Devgadhbaria":"દેવગઢ બારિયા","Prantij":"પ્રાંતિજ","Prantij(Salala)":"પ્રાંતિજ (સલાલ)","Vagodiya":"વાઘોડિયા"}))
+ const match=(list,s)=>{const simple=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');let n=list.findIndex(t=>simple(t[1])===simple(s));return n<0?list.push([aliases.get(s.trim())||s,s,null])-1:n}
  const add=(a,s)=>a.includes(s)?a.indexOf(s):a.push(s)-1
  let ok=false
  try{
@@ -647,8 +648,10 @@ async function prices(){
  }catch{}
  if(ok){
  priceData.length=0
- map.forEach(a=>priceData.push(a))
- priceData.sort((a,b)=>b[5].localeCompare(a[5])||rank(a)-rank(b))
+ const latest=new Map()
+ map.forEach(a=>{const k=a[0]+':'+a[1];if(!latest.has(k)||latest.get(k)<a[5])latest.set(k,a[5])})
+ map.forEach(a=>{if(a[5]===latest.get(a[0]+':'+a[1]))priceData.push(a)})
+ priceData.sort((a,b)=>b[5].localeCompare(a[5])||rank(a)-rank(b)||Number(rateSources[b[6]]==='agmarknet')-Number(rateSources[a[6]]==='agmarknet'))
  rebuild();resetPrices()
  }
  const newest=priceData.reduce((d,a)=>a[5]>d?a[5]:d,'')
