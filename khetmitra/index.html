@@ -73,7 +73,7 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:bold;color:#15583e}#n
 body:has(dialog[open]){overflow:hidden}
 @media(max-width:420px){#market td{font-size:13px}#market td:first-child{width:32%}#cropInfo{padding:16px}.filterbar{gap:6px}}
 #wxDays{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}#wxDays div{background:#ffffff12;border:1px solid #ffffff26;padding:10px 4px;border-radius:12px;text-align:center;white-space:pre-line;font-size:15px;line-height:1.8}#wxNow{margin-top:10px}@media(max-width:650px){#wxDays{grid-template-columns:repeat(2,1fr)}#wxDays div:first-child{grid-column:1/-1}}
-</style>
+.ng{background:#fff;border:1px solid #d7e7db;border-radius:18px;padding:clamp(14px,3vw,25px);margin:16px 0;line-height:1.7;overflow-wrap:anywhere}.ng summary{cursor:pointer;font-weight:700;color:#13593e;padding:9px 0}.ng [role=status]:not(:empty),.ngRow.here{background:#e1f4db;padding:12px;border-radius:10px;color:#13472f}.ngRow{display:grid;grid-template-columns:1fr 1.55fr;gap:6px;padding:9px 4px;border-bottom:1px solid #e3eee7}.ngRow small{display:block}.ngOpen{display:flex;justify-content:space-between;align-items:center;background:#124936;color:#fff!important;font-weight:bold;border-radius:14px;padding:15px 18px;text-decoration:none;margin:14px auto;gap:8px}.ngOpen span{color:#ffde87}.ng select,.ng input,.ng label{min-width:0;width:100%}.ng a{color:#116447}.ng b{color:#164b39}.ng details{margin:8px 0}#nutrition{max-width:840px;margin:auto}@media(max-width:500px){.ng .pair{grid-template-columns:100%}}@media print{.ngOpen{display:none}}</style>
 </head>
 <body>
 <header><nav><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="12" fill="#175b40"/><path fill="#c7e976" d="M18 27Q16 9 33 8Q34 24 18 27"/><path fill="white" d="M17 26Q5 25 6 14Q17 14 17 26M6 32Q17 23 34 31Q17 29 6 34"/></svg><div>MTD <span>KhetMitra</span></div></div><a id="phoneTop" style="color:#176242;font-weight:bold;text-decoration:none;font-size:14px" href="tel:18001801551">કિસાન હેલ્પલાઇન ↗</a><button id="lang">हिन्दी</button></nav></header>
@@ -92,14 +92,32 @@ body:has(dialog[open]){overflow:hidden}
 <g transform="translate(281 66)"><path d="M3 28H73V42H3ZM9 7H40V32H9Z" fill="#f6ad39"/><path fill="#204637" d="M5 4H43V9H5ZM14 10H35V26H14ZM59 15H63V30H59Z"/><circle cx="17" cy="39" r="17" fill="#183e30"/><circle cx="17" cy="39" r="8" fill="#f2d88a"/><circle cx="64" cy="43" r="11" fill="#183e30"/><circle cx="64" cy="43" r="5" fill="#f2d88a"/></g>
 <path fill="url(#fade)" d="M0 0H230V180H0Z"/></svg>
 <div><h1>ખેતીની વાત, ગુજરાતીમાં</h1><p>તમારા પાકના બજાર ભાવ જુઓ, ખાતરની માત્રા ગણો અને રોગ–જીવાતની તપાસ ક્યારે કરવી તે જાણો.</p></div></div>
-<div id="home">
+<div id="nutrition" hidden lang="gu">
+<section class="ng"><small>MTD ખેતીમિત્ર　/　પાક પોષણ</small><h2>પાક કયા તબક્કે છે?</h2>
+<div class="pair"><label>પાક પસંદ કરો<select id="ngCrop"></select></label><label><span id="ngOrigin"></span><input id="ngStart" type="date" min="1900-01-01" max="2100-12-31"></label></div>
+<p id="ngToday" role="status"></p><div id="ngList"></div><p id="ngAdvice"></p><div id="ngLinks" class="pills"></div>
+<small>20 ચિત્રો પરથી તૈયાર કરેલો ગુજરાતી સંદર્ભ • દિવસ 0 એટલે શરૂઆતની તારીખ. દિવસો અંદાજિત છે. જાત અને ઋતુ પ્રમાણે ફેરફાર થાય છે. મૂળ ચાર્ટની બ્રાન્ડ કે માત્રા અહીં ભલામણ તરીકે લીધી નથી.</small></section>
+<section class="ng"><h2>ડ્રિપથી ખાતરની ગણતરી</h2>
+<div class="pair"><label>ખેતરનું માપ<input id="ngArea" inputmode="decimal" value="1"></label><label>એકમ<select id="ngUnit"><option>એકર</option><option>વીઘા</option><option>હેક્ટર</option><option>ગુંઠા</option></select></label></div>
+<label id="ngLocal" hidden>તમારા ગામમાં વીઘા દીઠ ગુંઠા<input id="ngGun" inputmode="decimal" placeholder="સ્થાનિક માપ લખો"></label>
+<div id="ngData"></div>
+<details><summary>તમારી ભલામણ પ્રમાણે કિલો ગણો</summary><div class="pair"><label>કિલો પ્રતિ એકર પ્રતિ અઠવાડિયું<input id="ngKg" inputmode="decimal"></label><label>અઠવાડિયામાં સમાન હપ્તા<input id="ngParts" inputmode="numeric" value="1"></label></div><p id="ngResult" role="status"></p></details></section>
+<section class="ng"><h2>સ્પ્રે પંપનો હિસાબ</h2><p>પેકેટ પર તમારા પાક માટે આપેલો દર અને તેનું એકમ પસંદ કરો. આ માત્ર રૂપાંતર છે.</p>
+<div class="pair"><label>લેબલનો દર<input id="ngRate" inputmode="decimal" placeholder="દર લખો"></label><label>દરનું એકમ<select id="ngMeasure"><option>ગ્રામ / લિટર</option><option>મિલી / લિટર</option><option>ગ્રામ / 200 લિટર</option><option>મિલી / 200 લિટર</option><option>% વજન / ઘનફળ</option></select></label></div>
+<label>તૈયાર દ્રાવણનું પ્રમાણ (લિટર)<input id="ngTank" inputmode="decimal" value="15"></label><p id="ngSpray" role="status"></p>
+<details><summary>ચાર્ટમાં ટકાવારીની ભૂલ કેવી રીતે ઓળખવી?</summary><p>200 લિટરે 5 ગ્રામ એટલે 0.025 ગ્રામ પ્રતિ લિટર અથવા 0.0025% (વજન / ઘનફળ). ચિત્રમાં દર્શાવેલા 0.25% અને 0.5% સાથે તે મેળ ખાતું નથી. મૂળ લેબલની ખાતરી વિના આ આંકડા વાપરશો નહીં.</p></details></section>
+<section class="ng"><h2>ડ્રિપ કેટલો સમય ચલાવવો?</h2><div class="pair"><label>એક છોડ માટે જરૂરી લિટર પ્રતિ પિયત<input id="ngWater" inputmode="decimal"></label><label>એક ડ્રિપરનો પ્રવાહ (લિટર / કલાક)<input id="ngFlow" value="4" inputmode="decimal"></label><label>છોડ દીઠ ડ્રિપર<input id="ngN" value="1" inputmode="numeric"></label><label>એકસાથે પિયત આપવાના છોડ<input id="ngPlants" inputmode="numeric" placeholder="વૈકલ્પિક"></label></div><p id="ngTime" role="status"></p><small>દરેક ડ્રિપરનો પ્રવાહ સરખો હોવાનું માન્યું છે. તરબૂચના ચાર્ટમાં 80 દિવસનો સરવાળો છે. તેને 90 દિવસની જરૂરિયાત તરીકે ન ગણો.</small></section>
+<section class="ng"><h2>ખાતરની ઓળખ અને સાવચેતી</h2>
+<p><b>છાણિયું ખાતર, વર્મીકમ્પોસ્ટ, લીંબોળી અને રાયડાનો ખોળ</b> • પોષક તત્ત્વોનું પ્રમાણ અને છૂટવાની ગતિ બદલાય છે.</p><p><b>યુરિયા</b> • નાઇટ્રોજન. <b>DAP</b> • નાઇટ્રોજન અને ફોસ્ફરસ. <b>SSP</b> • ફોસ્ફરસ, કેલ્શિયમ અને સલ્ફર. <b>MOP</b> • પોટાશ. <b>19:19:19</b> • નાઇટ્રોજન, ફોસ્ફેટ અને પોટાશ. પોષક તત્ત્વના કિલો અને તૈયાર ખાતરના કિલો અલગ છે.</p>
+<p><b>હ્યુમિક એસિડ, ઝાઇમ અને સીવીડ</b> • ઉત્પાદનનું ઘટકપત્ર વાંચો. ફક્ત નામ પરથી સૂક્ષ્મ તત્ત્વો કે અસરના દિવસો નક્કી કરી શકાતા નથી.</p>
+<p>કેલ્શિયમ નાઇટ્રેટને ફોસ્ફેટ કે સલ્ફેટ ખાતર સાથે એક જ સાંદ્ર દ્રાવણમાં ન ભેળવો. <a href="https://extension.usu.edu/crops/research/fertigation-facts" target="_blank" rel="noopener">ડ્રિપમાં ખાતરની સુસંગતતા ↗</a></p></section></div><div id="home">
 <div class="shortcuts">
 <a href="#market"><svg viewBox="0 0 32 32"><path d="M4 27h24M7 22v-6m8 6V12m8 10V9M4 11l9-6 5 2 9-5"/></svg>બજાર ભાવ</a>
 <a href="#feed"><svg viewBox="0 0 32 32"><path d="M16 27V16Q14 4 28 4Q28 17 16 16M16 21Q3 21 3 10Q14 10 16 21M6 28Q16 23 26 28"/></svg>ખાતર કેલેન્ડર</a>
 <a href="#protect"><svg viewBox="0 0 32 32"><path d="M16 3L28 8Q28 24 16 29Q4 24 4 8ZM10 15l4 4 8-9"/></svg>રોગ અને જીવાત</a>
 <a href="#land"><svg viewBox="0 0 32 32"><rect x="6" y="3" width="20" height="26" rx="3"/><path d="M10 8h12v4H10ZM11 18h1m4 0h1m4 0h1M11 23h1m4 0h1m4 0h1"/></svg>જમીન અને ખર્ચ</a>
 </div>
-<section id="weather" style="margin:16px 0;background:#103f36;color:white;border-radius:20px;padding:18px">
+<a class="ngOpen" href="#nutrition">પાકના તબક્કા, ડ્રિપ અને સ્પ્રેની ગણતરી <span>11 પાક →</span></a><section id="weather" style="margin:16px 0;background:#103f36;color:white;border-radius:20px;padding:18px">
 <div class="topline"><h2 style="color:#ffdc87">હવામાન અને વરસાદ</h2><select style="width:auto;max-width:100%;color:#143d32;background:white" id="wxCity" aria-label="હવામાન માટે શહેર"></select></div>
 <div id="wxNow" role="status"></div><div id="wxDays"></div>
 <small style="color:#d9e9e0">દિવસનું લઘુતમ / મહત્તમ તાપમાન અને વરસાદની મહત્તમ શક્યતા · <a style="color:#ffdf92" href="https://open-meteo.com/">Open-Meteo</a> · <a style="color:#ffdf92" href="https://mausam.imd.gov.in/">IMD ચેતવણીઓ ↗</a></small></section>
@@ -148,7 +166,7 @@ body:has(dialog[open]){overflow:hidden}
 <label id="dateRateBox" hidden="hidden"><span data-t="ખારેક • આ મહિને પ્રતિ છોડ ખાતર (ગ્રામ), સ્થાનિક ભલામણ મુજબ|खजूर • इस महीने प्रति पौधा खाद (ग्राम), स्थानीय सलाह से"></span><input id="dateRate" inputmode="decimal"/></label>
 <label id="waterBox" hidden="hidden"><span data-t="સ્પ્રે ટાંકીમાં તૈયાર દ્રાવણ (લિટર)|स्प्रे टंकी में तैयार घोल (लीटर)"></span><input id="litres" value="15" inputmode="decimal"/></label>
 </div>
-<button id="toPest" data-t="આ પાકની જીવાત અને છંટકાવ જુઓ →|इस फसल की कीट और छिड़काव जानकारी (गुजराती) →"></button><div id="plan" aria-live="polite"></div>
+<a class="ngOpen" id="ngJump" href="#nutrition">પાકના તબક્કા અને ગણતરી →</a><button id="toPest" data-t="આ પાકની જીવાત અને છંટકાવ જુઓ →|इस फसल की कीट और छिड़काव जानकारी (गुजराती) →"></button><div id="plan" aria-live="polite"></div>
 <details id="extra"><summary data-t="સ્થાનિક નિષ્ણાતની સલાહ ઉમેરો|स्थानीय विशेषज्ञ की सलाह जोड़ें"></summary>
 <p data-t="આ નોંધ આ જ પાનાં પર રહેશે. પાનું બંધ કરતાં પહેલાં PDF સાચવો.|यह नोट इसी पेज पर रहेगा। पेज बंद करने से पहले PDF सेव करें।"></p>
 <div class="pair"><label><span data-t="ખાતર અથવા સૂક્ષ્મ તત્ત્વ|खाद या सूक्ष्म तत्व"></span><input id="advice" maxlength="120"/></label><label><span data-t="દિવસ, અલ્પવિરામથી અલગ કરો|दिन, कॉमा से अलग करें"></span><input id="days" placeholder="20, 40, 60"/></label></div>
@@ -506,6 +524,9 @@ function winterPlan(c,start){
 }
 
 function showPlan(){
+ const code=Number($('crop').value)
+ $('ngJump').hidden=![2,3,5,6,7,19,20,30,34,93,104].includes(code)
+ $('ngJump').href='#nutrition-'+(code===104?2:code)
  
  showNotes()
  $('toPest').hidden=!$('crop').value;const c=crops[$('crop').value],out=$('plan')
@@ -812,12 +833,66 @@ $('toFeed').onclick=()=>goPage('feed',$('pestCrop').value)
 $('toPest').onclick=()=>goPage('protect',$('crop').value)
 $('schedule').onclick=()=>goPage('feed',$('crop').value||0)
 $('calc').onclick=()=>goPage('land')
+const ng=(()=>{
+const profiles=[[2,"ખીરા • કાકડી","વાવણી","10 20 30 40 50 65 80 100","ઉગાવો|નવાં પાન|વેલનો વિકાસ|ફૂલ|ફળ બેસવાં|નાનાં ફળ|લંબાઈ વધવી|નિયમિત તોડણી|તોડણી ચાલુ","વેલને ટેકો આપો. જાત પરાગરજ વગર ફળ બેસાડતી હોય તો મધમાખી અંગેની સામાન્ય સૂચના લાગુ પડતી નથી."],[5,"ટામેટાં","રોપણી","15 30 40 50 65 80 95 120","સ્થાપના|ડાળીઓ|કળી|ફૂલ|ફળ બેસવાં|ફળવૃદ્ધિ|કદ વધવું|ફળનો ભાર|પાકવું","ફળના નીચેના છેડે કાળો ડાઘ હોય તો જમીનના ભેજમાં વધઘટ તપાસો. માત્ર લક્ષણ પરથી કેલ્શિયમનો ડોઝ નક્કી ન કરો."],[3,"મરચાં","રોપણી","15 30 40 50 65 80 95 120","સ્થાપના|શાખાઓ|કળી|ફૂલ|ફળ બેસવાં|ફળવૃદ્ધિ|લંબાઈ વધવી|ફળનો ભાર|તોડણી","ફૂલ ખરતાં હોય તો ગરમી, પાણીનો તાણ અને જીવાત તપાસો. બોરોનનો છંટકાવ આપમેળે ન કરો."],[7,"શિમલા મરચાં • કેપ્સિકમ","રોપણી","10 25 35 45 60 75 90 110","સ્થાપના|પાનનો વિકાસ|કળી|ફૂલ|ફળ બેસવાં|ફળવૃદ્ધિ|કદ વધવું|ફળનો ભાર|રંગ અને તોડણી","બે ચાર્ટમાં શરૂઆતના દિવસ અને માત્રા જુદા છે. બંનેના ડોઝ ભેગા ન કરો. ફળના છેડાની સ્થિતિ અને ભેજ તપાસો."],[19,"તરબૂચ","વાવણી","7 15 25 35 45 60 70","ઉગાવો|વૃદ્ધિ|વેલનો વિસ્તાર|ફૂલ અને પરાગણ|નાનાં ફળ|ફળ ભરાવું|પરિપક્વતા|જાત મુજબ તોડણી","માદા ફૂલ નીચે નાનું ફળ દેખાય છે. ફૂલના સમયે મધમાખીની અવરજવર નોંધો. ઠંડી સામેના આવરણમાં પરાગણ માટે જગ્યા રાખો. ભેજ અને હવામાન પ્રમાણે પિયત બદલો. 50 ટન પ્રતિ એકરનો દાવો ખાતરીપૂર્વકનું ઉત્પાદન નથી."],[20,"શક્કરટેટી","વાવણી","4 12 22 30 38 45 60 70 90","ઉગાવો|મૂળ|વેલ|શાખાઓ|ફૂલ પહેલાં|ફળ બેસવાં|ફળવૃદ્ધિ|કદ વધવું|પાકવું|તોડણી","ફૂલ અને ફળની અવસ્થા એકસાથે આવી શકે છે. વેલનો વિસ્તાર અને ફળનો ભાર જોઈને પિયત ગોઠવો."],[30,"ડુંગળી","રોપણી","30 45 60 75 90","સ્થાપના|પાનનો વિકાસ|ગાંઠની શરૂઆત|ગાંઠનો વિકાસ|કદ અને ગુણવત્તા|જાત પ્રમાણે પરિપક્વતા","પાન વચ્ચે થ્રિપ્સ અને ભેજ તપાસો. ગાંઠ બનતી વખતે પાણી ભરાય નહીં તેનું ધ્યાન રાખો. સંગ્રહ પહેલાં ડુંગળી યોગ્ય રીતે સુકવો."],[34,"મૂળા","વાવણી","7 14 20 27 34 38 45","ઉગાવો|પાંદડાં|મૂળની શરૂઆત|મૂળની વૃદ્ધિ|જાડાઈ|કદ તપાસો|તોડણીની તપાસ|જાત મુજબ તોડણી","મૂળના આકાર અને કદ માટે નમૂનો કાઢીને જુઓ. ચાર્ટની તોડણીનો સમય બધી જાતમાં એકસરખો હોતો નથી."],[6,"ફૂલકોબી • ફ્લાવર","રોપણી","15 30 45 60 80","સ્થાપના|પાનની વૃદ્ધિ|દડાની શરૂઆત|દડાનો વિકાસ|દડો ભરાવો|તોડણી તપાસો","નર્સરીના દિવસો અલગ ગણો. દડો બનતાં એકસરખો ભેજ જાળવો. બોરોનની જરૂરિયાત માટે સ્થાનિક સલાહ લો."],[93,"સ્ટ્રોબેરી","રોપણી","15 30 40 50 60 75 90 105","મૂળ|શરૂઆતની વૃદ્ધિ|પાન|કળી|ફૂલ|ફળ બેસવાં|ફળવૃદ્ધિ|રંગ અને કદ|તોડણી","બેડમાં પાણીનો નિકાલ તપાસો. જમીનમાં અને કોકોપીટમાં પોષણ પદ્ધતિ જુદી પડે છે."],[null,"નાગપુરી સંતરા","ફળનું કદ 1–2 ઇંચ થાય તે તારીખ","7 14 21 30","ફળની ગણતરી|પાણી અને ભેજ|પાન અને ફળની તપાસ|કદની સરખામણી|ફરી મૂલ્યાંકન","આ ચાર અઠવાડિયાંનું નિરીક્ષણ 3–5 વર્ષનાં ઝાડ માટેના ચિત્ર પરથી છે. મોસંબીનું કેલેન્ડર અહીં લાગુ કરેલું નથી. ઝાડની ઉંમર, બહાર અને પાનના રિપોર્ટ પ્રમાણે સ્થાનિક ભલામણ લો."]]
+const data={
+5:[1,1172,[[19,65.78,27.77,8.44],[12,40.98,222.22,100.27],[19,65.78,138.88,63.9],[12,20.49,111.11,50.14]]],
+3:[3,375,[[19,21.05,8.88,14.86],[12,13.11,71.04,80.72],[19,21.05,44.4,56.91],[12,6.52,35.52,40.38]]],
+19:[9,0,[[19,26.81,11,29.03],[12,12.28,66,109],[12,12.28,44,115],[19,26.31,78,97.52]]]}
+const sel=$('ngCrop'),start=$('ngStart'),day=86400000
+profiles.forEach(([id,n])=>sel.add(new Option(n,id??999)))
+sel.onchange=()=>location.hash='nutrition-'+sel.value
+let current
+function stages(){
+ const [id,name,origin,ends,labels,note]=current
+ const base=start.validity.valid?start.valueAsNumber:NaN
+ const age=Math.floor((Date.now()+19800000-base)/day)
+ const dt=i=>new Date(base+i*day).toLocaleDateString('en-GB',{timeZone:'UTC'})
+ const limits=ends.split(' ').map(Number)
+ $('ngOrigin').textContent=origin+(id?'ની તારીખ':'')
+ $('ngAdvice').textContent=note
+ $('ngToday').textContent=Number.isNaN(age)?'તારીખ પસંદ કરશો તો આજનો તબક્કો દેખાશે.':age<0?'શરૂ થવામાં '+(-age)+' દિવસ બાકી':'આજે દિવસ '+age
+ $('ngList').innerHTML=labels.split('|').map((label,i)=>{
+ const a=i?limits[i-1]+1:0,b=limits[i],here=age>=a&&(!b||age<=b)
+ if(here)$('ngToday').textContent+=' • '+label
+ return '<div class="ngRow '+(here?'here':'')+'"><b>દિવસ '+a+(b?'–'+b:'+')+'</b><div>'+label+(Number.isFinite(base)?'<small>'+dt(a)+(b?' – '+dt(b):' પછી')+'</small>':'')+'</div></div>'
+ }).join('')
+ $('ngLinks').innerHTML=id?'<a href="#feed-'+id+'">ખાતર અને માત્રા →</a>　<a href="#protect-'+id+'">રોગ અને જીવાત →</a>'+(id===2?'　<a href="#winter-khira">શિયાળુ નેટહાઉસ →</a>':''):''
+}
+function calc(){
+ const idx=$('ngUnit').selectedIndex,ha=.40468564224,ac=num('ngArea')*[1,num('ngGun')/40,1/ha,1/40][idx]
+ $('ngLocal').hidden=idx!==1
+ const parts=num('ngParts'),total=num('ngKg')*ac
+ $('ngResult').textContent=Number.isFinite(total)&&Number.isSafeInteger(parts)?'અઠવાડિયે '+fmt(total)+' કિલો • હપ્તા દીઠ '+fmt(total/parts)+' કિલો':'વિસ્તાર, દર અને હપ્તાની પૂર્ણ સંખ્યા આપો.'
+ const m=$('ngMeasure').selectedIndex,r=num('ngRate')*[1,1,.005,.005,10][m],u=m%2?' મિલી':' ગ્રામ',v=r*num('ngTank')
+ $('ngSpray').textContent=Number.isFinite(v)?fmt(r,7)+u+' પ્રતિ લિટર • પંપ દીઠ '+fmt(v,6)+u:'દર અને લિટર ભરો.'
+ const w=num('ngWater'),n=num('ngN'),p=num('ngPlants'),mins=60*w/(num('ngFlow')*n)
+ $('ngTime').textContent=Number.isFinite(mins)&&Number.isSafeInteger(n)?fmt(mins,2)+' મિનિટ'+(!$('ngPlants').value?'':Number.isSafeInteger(p)?' • કુલ '+fmt(w*p)+' લિટર':' • છોડની પૂર્ણ સંખ્યા આપો'):'પાણી, પ્રવાહ અને ડ્રિપરની પૂર્ણ સંખ્યા ભરો.'
+ const id=current[0],ref=data[id],box=$('ngData'),kg=x=>fmt(x*ha*ac,3)+' કિગ્રા'
+ if(!ref){box.textContent=id?'પાકની માત્રા માટે ઉપરની ખાતર અને માત્રા લિંક ખોલો. ત્યાં વિસ્તાર અલગથી ભરો.':'સંતરા માટે ઝાડ દીઠ સ્થાનિક ભલામણ તપાસો.';return}
+ const [page,base,table]=ref,expanded=box.querySelector('details')?.open
+ const names=id===19?['સ્થાપના (10 દિવસ)','વેલ (30 દિવસ)','ફૂલથી પ્રથમ તોડણી (30 દિવસ)','તોડણી (45 દિવસ)']:['સ્થાપના','કળીથી ફૂલ','ફૂલથી ફળ બેસવા સુધી','તોડણી']
+ box.innerHTML=!Number.isFinite(ac)?'વિસ્તાર અને સ્થાનિક માપ તપાસો.':'<details '+(expanded?'open':'')+'><summary>TNAU સંદર્ભ • '+current[1]+' • '+fmt(ac)+' એકર</summary><p>તમિલનાડુની '+(base?'સંકર પાકની':'115 દિવસના પાકની')+' અલગ પદ્ધતિ છે. ઉપરના દિવસો સાથે જોડશો નહીં. <b>હાલના કેલેન્ડરમાં આ માત્રા ઉમેરશો નહીં.</b> સ્થાનિક કૃષિ નિષ્ણાત પાસે જમીન અને પાણી પ્રમાણે ચકાસાવો.</p><p>'+(base?'પાયામાં સુપર ફોસ્ફેટ '+kg(base):'ડ્રિપનો ભાગ ફોસ્ફરસની જરૂરિયાતના 25% માટે છે. પાયાનું ખાતર આ ગણતરીમાં સામેલ નથી.')+'</p><b>દરેક તબક્કાનું કુલ ખાતર • એક જ વારમાં કે દર અઠવાડિયે આટલું આપવાનું નથી.</b>'+table.map(([g,x,y,z],i)=>'<div class="ngRow"><b>'+names[i]+'</b><div>'+(g===19?'19:19:19':'12:61:0')+' • '+kg(x)+'<br>13:0:45 • '+kg(y)+'<br>યુરિયા • '+kg(z)+'</div></div>').join('')+'<a target="_blank" rel="noopener" href="https://agritech.tnau.ac.in/horticulture/pdf/ferti_schedule.pdf#page='+page+'">મૂળ કોષ્ટક • પાનું '+page+' ↗</a></details>'
+}
+start.oninput=stages
+$('nutrition').oninput=e=>{if(e.target!==sel&&e.target!==start)calc()}
+return {open(key){
+ const next=profiles.find(x=>(x[0]??999)===Number(key))||profiles[0]
+ if(next!==current){for(const k of ['ngStart','ngRate','ngWater','ngKg','ngPlants'])$(k).value=''
+ $('ngData').innerHTML=''}
+ current=next;sel.value=String(current[0]??999);stages();calc()
+}}
+})()
+
 function routePage(){
  const hash=location.hash.slice(1),match=/^(feed|protect)(?:-(\d+))?$/.exec(hash)
  const section=hash==='winter-khira'?'feed':match?match[1]:hash==='land'?'land':'home'
  let id=hash==='winter-khira'?104:Number(match?.[2]??($('choice').value||49))
  if(!crops[id])id=49
- const home=section==='home',tool=section==='land'||section==='feed'
+ const nutr=/^nutrition(?:-(\d+))?$/.exec(hash)
+ $('nutrition').hidden=!nutr
+ if(nutr)ng.open(nutr[1])
+ const home=!nutr&&section==='home',tool=section==='land'||section==='feed'
  $('home').hidden=$('banner').hidden=!home
  $('shield').hidden=section!=='protect'
  $('tools').hidden=$('lang').hidden=!tool
