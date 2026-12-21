@@ -110,7 +110,7 @@ body:has(dialog[open]){overflow:hidden}
 <div class="topline"><small id="matches" role="status"></small><button id="clearPrices">શોધ સાફ કરો</button></div>
 <table><thead><tr><th>પાક / યાર્ડ</th><th>નીચો</th><th>ઊંચો</th><th>પ્રચલિત</th></tr></thead><tbody id="quotes"></tbody></table>
 <div class="topline" id="pager"><button id="prevPage">← પહેલાં</button><small id="pageNum"></small><button id="nextPage">વધુ ભાવ →</button></div>
-<p>પાકના નામ પર દબાવીને માહિતી જુઓ. ભાવ ₹માં છે. તારીખ પર દબાવીને સ્રોતમાં તાજો ભાવ ચકાસો. સ્રોત · <a href="https://www.livemandirates.com/mandi-rates/gujarat">Live Mandi Rates</a>. સોદા પહેલાં યાર્ડમાં ભાવ ચકાસો.</p>
+<p>પાકના નામ પર દબાવીને માહિતી જુઓ. ભાવ ₹માં છે. તારીખ પર દબાવીને સ્રોતમાં તાજો ભાવ ચકાસો. <a href="https://agmarknet.gov.in/">Agmarknet</a>ના યાર્ડના ભાવમાં ‘—’ એટલે માહિતી મળી નથી. અગાઉના જાતવાર ભાવ · <a href="https://www.livemandirates.com/mandi-rates/gujarat">Live Mandi Rates</a>. સોદા પહેલાં યાર્ડમાં ભાવ ચકાસો.</p>
 <div class="pills"><a href="https://www.apmcrajkot.com/daily_rates/">રાજકોટ APMC ↗</a><a href="https://www.enam.gov.in/web/dashboard/live_price">અન્ય યાર્ડ • e-NAM ↗</a></div>
 </section>
 <div class="sidecol">
@@ -587,8 +587,8 @@ const priority=[ [2,43],[20,11],[0,50],[7,17],[12,38] ]
 function rank(r){const i=priority.findIndex(([a,b])=>a===r[0]&&b===r[1]);return i<0?99:i}
 priceData.sort((a,b)=>rank(a)-rank(b)||b[5]-a[5])
 let page=0,exactGoods=null
-const sourceURL=u=>u.startsWith('https://')?u:'https://www.livemandirates.com/mandi-rates/gujarat/'+u
-const rate=x=>'₹'+fmt(x/Number($('weight').value),2)
+const sourceURL=u=>u==='agmarknet'?'https://agmarknet.gov.in/':u.startsWith('https://')?u:'https://www.livemandirates.com/mandi-rates/gujarat/'+u
+const rate=x=>x===null?'—':'₹'+fmt(x/Number($('weight').value),2)
 const places=[['બોટાદ',22.17,71.67],['અમદાવાદ',23.02,72.57],['રાજકોટ',22.3,70.8],['ભાવનગર',21.76,72.15],['ગોંડલ',21.96,70.8],['અમરેલી',21.6,71.22],['જૂનાગઢ',21.52,70.46],['સુરત',21.17,72.83],['વડોદરા',22.31,73.18],['જામનગર',22.47,70.07],['મોરબી',22.81,70.84],['સુરેન્દ્રનગર',22.73,71.64],['ઊંઝા',23.8,72.39],['મહેસાણા',23.59,72.37],['આણંદ',22.56,72.93],['ભુજ',23.24,69.67],['પાલનપુર',24.17,72.43],['હિંમતનગર',23.6,72.96],['ભરૂચ',21.71,73],['નવસારી',20.95,72.92],['વલસાડ',20.61,72.93],['ગાંધીનગર',23.22,72.64],['પાટણ',23.85,72.13],['વેરાવળ',20.91,70.36],['પોરબંદર',21.64,69.61],['દાહોદ',22.84,74.25],['ગોધરા',22.78,73.61],['મહુવા',21.09,71.76]]
 const wx=$('wxCity')
 places.forEach(([name],i)=>wx.add(new Option(name,i)))
@@ -639,7 +639,7 @@ async function prices(){
  const r=await fetch('https://raw.githubusercontent.com/mtdhoriya/mtd-toolswala/main/khetmitra/prices.json',{cache:'no-cache',signal:AbortSignal.timeout(16000)})
  if(!r.ok)throw Error()
  for(const [g,y,v,l,p,h,d,s] of await r.json()){
- if(![g,y,v].every(t=>typeof t==='string'&&t.length<=120&&!/[<>&]/.test(t))||!g||!y||!/^[-a-z]+$/.test(s)||!/^\d{4}-\d\d-\d\d$/.test(d)||d>day||!Number.isFinite(Date.parse(d))||![l,p,h].every(Number.isFinite)||!(0<l&&l<=p&&p<=h&&h<=1000000))continue
+ if(![g,y,v].every(t=>typeof t==='string'&&t.length<=120&&!/[<>&]/.test(t))||!g||!y||!/^[-a-z]+$/.test(s)||!/^\d{4}-\d\d-\d\d$/.test(d)||d>day||!Number.isFinite(Date.parse(d))||!(Number.isFinite(p)&&p>0&&p<=1000000&&((s==='agmarknet'&&l===null&&h===null)||([l,h].every(Number.isFinite)&&0<l&&l<=p&&p<=h&&h<=1000000))))continue
  const a=[match(goods,g),match(yards,y),l,p,h,d,add(rateSources,s),add(kinds,v||'Other')]
  if(!map.has(key(a))||map.get(key(a))[5]<=d)map.set(key(a),a)
  ok=true
@@ -660,7 +660,7 @@ function market(){
  const all=priceData.filter(([i,j],k)=>(!y||j===+y)&&(exactGoods!==null?exactGoods.includes(i):q.split(' ').every(word=>searchKeys[k].includes(word))))
  const total=all.length,start=page*5
  $('matches').textContent=total?new Set(all.map(r=>r[1])).size+' યાર્ડ · '+total+' ભાવ':'ભાવ મળ્યા નથી. બીજી શોધ અજમાવો.'
- $('quotes').innerHTML=all.slice(start,start+5).map(([i,j,l,p,h,d,s,v])=>'<tr><td><button class="openInfo" data-item="'+i+'" data-yard="'+j+'" data-var="'+v+'">'+goods[i][0]+' ›</button><small>'+yards[j][0]+'</small><small><a target="_blank" rel="noopener noreferrer" href="'+sourceURL(rateSources[s])+'">'+when(d)+' ↗</a></small></td>'+[l,h,p].map(x=>'<td>'+rate(x)+'</td>').join('')+'</tr>').join('')
+ $('quotes').innerHTML=all.slice(start,start+5).map(([i,j,l,p,h,d,s,v])=>'<tr><td><button class="openInfo" data-item="'+i+'" data-yard="'+j+'" data-var="'+v+'">'+goods[i][0]+' ›</button><small>'+yards[j][0]+'</small><small>'+kinds[v]+'</small><small><a target="_blank" rel="noopener noreferrer" href="'+sourceURL(rateSources[s])+'">'+when(d)+' ↗</a></small></td>'+[l,h,p].map(x=>'<td>'+rate(x)+'</td>').join('')+'</tr>').join('')
  $('pager').hidden=total<=5
  $('pageNum').textContent=(page+1)+' / '+Math.ceil(total/5)
  $('prevPage').disabled=page===0;$('nextPage').disabled=start+5>=total
