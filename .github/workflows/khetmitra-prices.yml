@@ -1,0 +1,27 @@
+name: Gujarat mandi updates
+on:
+  schedule:
+    - cron: '17 5,13 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'khetmitra/refresh.py'
+      - 'khetmitra/index.html'
+permissions:
+  contents: write
+concurrency: khetmitra-prices
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 khetmitra/refresh.py
+        if: hashFiles('khetmitra/refresh.py') != ''
+      - run: |
+          if test -s khetmitra/prices.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add khetmitra/prices.json
+            git diff --cached --quiet || (git commit -m 'Refresh Gujarat yard prices' && git push)
+          fi
