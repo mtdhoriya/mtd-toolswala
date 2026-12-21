@@ -72,6 +72,7 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:bold;color:#15583e}#n
 .ratecard b{font-size:16px}
 body:has(dialog[open]){overflow:hidden}
 @media(max-width:420px){#market td{font-size:13px}#market td:first-child{width:32%}#cropInfo{padding:16px}.filterbar{gap:6px}}
+#wxDays{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}#wxDays div{background:#ffffff12;border:1px solid #ffffff26;padding:10px 4px;border-radius:12px;text-align:center;white-space:pre-line;font-size:15px;line-height:1.8}#wxNow{margin-top:10px}@media(max-width:650px){#wxDays{grid-template-columns:repeat(2,1fr)}#wxDays div:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -98,14 +99,18 @@ body:has(dialog[open]){overflow:hidden}
 <a href="#protect"><svg viewBox="0 0 32 32"><path d="M16 3L28 8Q28 24 16 29Q4 24 4 8ZM10 15l4 4 8-9"/></svg>રોગ અને જીવાત</a>
 <a href="#land"><svg viewBox="0 0 32 32"><rect x="6" y="3" width="20" height="26" rx="3"/><path d="M10 8h12v4H10ZM11 18h1m4 0h1m4 0h1M11 23h1m4 0h1m4 0h1"/></svg>જમીન અને ખર્ચ</a>
 </div>
+<section id="weather" style="margin:16px 0;background:#103f36;color:white;border-radius:20px;padding:18px">
+<div class="topline"><h2 style="color:#ffdc87">હવામાન અને વરસાદ</h2><select style="width:auto;max-width:100%;color:#143d32;background:white" id="wxCity" aria-label="હવામાન માટે શહેર"></select></div>
+<div id="wxNow" role="status"></div><div id="wxDays"></div>
+<small style="color:#d9e9e0">દિવસનું લઘુતમ / મહત્તમ તાપમાન અને વરસાદની મહત્તમ શક્યતા · <a style="color:#ffdf92" href="https://open-meteo.com/">Open-Meteo</a> · <a style="color:#ffdf92" href="https://mausam.imd.gov.in/">IMD ચેતવણીઓ ↗</a></small></section>
 <div class="hubgrid">
 <section id="market"><div class="topline"><h2>માર્કેટ યાર્ડના ભાવ</h2><select id="weight" aria-label="ભાવનું એકમ"><option value="5">૨૦ કિલો</option><option value="1">૧ ક્વિન્ટલ</option></select></div>
-<p>૨૦ ડિસેમ્બર ૨૦૨૬ સુધીના ભાવ · દરેક નોંધ સાથે હરાજીની તારીખ છે.</p>
+<p id="priceDate" role="status">સાચવેલા ભાવ 20/12/2026 સુધી · નવી નોંધ તપાસીએ છીએ…</p>
 <div class="filterbar"><label>શહેર / માર્કેટ યાર્ડ<select id="yard"></select></label><label>પાક અથવા સ્થળ<input id="lookup" type="search" placeholder="કપાસ, બોટાદ, surat…"/></label></div>
 <div class="topline"><small id="matches" role="status"></small><button id="clearPrices">શોધ સાફ કરો</button></div>
 <table><thead><tr><th>પાક / યાર્ડ</th><th>નીચો</th><th>ઊંચો</th><th>પ્રચલિત</th></tr></thead><tbody id="quotes"></tbody></table>
 <div class="topline" id="pager"><button id="prevPage">← પહેલાં</button><small id="pageNum"></small><button id="nextPage">વધુ ભાવ →</button></div>
-<p>પાકના નામ પર દબાવીને માહિતી જુઓ. ભાવ ₹માં છે. તારીખ પર દબાવીને સ્રોતમાં તાજો ભાવ ચકાસો. અહીંના ભાવ આપમેળે બદલાતા નથી.</p>
+<p>પાકના નામ પર દબાવીને માહિતી જુઓ. ભાવ ₹માં છે. તારીખ પર દબાવીને સ્રોતમાં તાજો ભાવ ચકાસો. સ્રોત · <a href="https://www.livemandirates.com/mandi-rates/gujarat">Live Mandi Rates</a>. સોદા પહેલાં યાર્ડમાં ભાવ ચકાસો.</p>
 <div class="pills"><a href="https://www.apmcrajkot.com/daily_rates/">રાજકોટ APMC ↗</a><a href="https://www.enam.gov.in/web/dashboard/live_price">અન્ય યાર્ડ • e-NAM ↗</a></div>
 </section>
 <div class="sidecol">
@@ -581,18 +586,81 @@ const normal=s=>s.toLowerCase().replace(/[ંઁ઼]/g,'').replace(/ૂ/g,'ુ')
 const priority=[ [2,43],[20,11],[0,50],[7,17],[12,38] ]
 function rank(r){const i=priority.findIndex(([a,b])=>a===r[0]&&b===r[1]);return i<0?99:i}
 priceData.sort((a,b)=>rank(a)-rank(b)||b[5]-a[5])
-const byYard=yards.map((r,i)=>[r[0],i]).sort((a,b)=>a[0].localeCompare(b[0],'gu'))
-$('yard').replaceChildren(new Option('બધાં યાર્ડ',''),...byYard.map(([name,i])=>new Option(name,String(i))))
 let page=0,exactGoods=null
 const sourceURL=u=>u.startsWith('https://')?u:'https://www.livemandirates.com/mandi-rates/gujarat/'+u
 const rate=x=>'₹'+fmt(x/Number($('weight').value),2)
-const searchKeys=priceData.map(([i,j,l,p,h,d,s,v])=>normal([goods[i][0],goods[i][1],crops[goods[i][2]]?.key,...yards[j],kinds[v],rateSources[s].split('/')[0]].join(' ')))
+const places=[['બોટાદ',22.17,71.67],['અમદાવાદ',23.02,72.57],['રાજકોટ',22.3,70.8],['ભાવનગર',21.76,72.15],['ગોંડલ',21.96,70.8],['અમરેલી',21.6,71.22],['જૂનાગઢ',21.52,70.46],['સુરત',21.17,72.83],['વડોદરા',22.31,73.18],['જામનગર',22.47,70.07],['મોરબી',22.81,70.84],['સુરેન્દ્રનગર',22.73,71.64],['ઊંઝા',23.8,72.39],['મહેસાણા',23.59,72.37],['આણંદ',22.56,72.93],['ભુજ',23.24,69.67],['પાલનપુર',24.17,72.43],['હિંમતનગર',23.6,72.96],['ભરૂચ',21.71,73],['નવસારી',20.95,72.92],['વલસાડ',20.61,72.93],['ગાંધીનગર',23.22,72.64],['પાટણ',23.85,72.13],['વેરાવળ',20.91,70.36],['પોરબંદર',21.64,69.61],['દાહોદ',22.84,74.25],['ગોધરા',22.78,73.61],['મહુવા',21.09,71.76]]
+const wx=$('wxCity')
+places.forEach(([name],i)=>wx.add(new Option(name,i)))
+try{const i=places.findIndex(p=>p[0]===localStorage.kmCity);if(i>=0)wx.selectedIndex=i}catch{}
+let wxId=0
+async function weather(){
+ const seq=++wxId,[city,lat,lon]=places[wx.selectedIndex]
+ $('wxNow').textContent='આગાહી મેળવી રહ્યા છીએ…';$('wxDays').replaceChildren()
+ const measure=(x,u)=>Number.isFinite(x)?Math.round(x)+u:'—'
+ try{
+ const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,relative_humidity_2m,wind_speed_10m&daily=temperature_2m_min,temperature_2m_max,precipitation_probability_max&timezone=Asia%2FKolkata&forecast_days=5',{signal:AbortSignal.timeout(15000)})
+ if(!r.ok)throw Error()
+ const {daily:d,current:c}=await r.json()
+ if(seq!==wxId)return
+ if(!Number.isFinite(c.temperature_2m)||!d.time.length)throw Error()
+ $('wxNow').textContent=city+' · '+measure(c.temperature_2m,'°C')+' · ભેજ '+measure(c.relative_humidity_2m,'%')+' · પવન '+measure(c.wind_speed_10m,' કિમી/કલાક')+' · '+c.time.slice(0,10).split('-').reverse().join('/')+' '+c.time.slice(11,16)+' IST'
+ d.time.forEach((t,i)=>{
+ let box=document.createElement('div')
+ box.textContent=new Date(t+'T12:00:00').toLocaleDateString('gu-IN',{weekday:'short',day:'numeric',month:'short'})+'\n'+measure(d.temperature_2m_min[i],'°')+' / '+measure(d.temperature_2m_max[i],'°')+'\nવરસાદ '+measure(d.precipitation_probability_max[i],'%')
+ $('wxDays').append(box)
+ })
+ }catch{if(seq===wxId)$('wxNow').textContent='હવામાન હાલ મળતું નથી. નીચેની IMD લિંક જુઓ.'}
+}
+wx.onchange=()=>{try{localStorage.kmCity=places[wx.selectedIndex][0]}catch{}weather()}
+weather();setInterval(()=>{if(!document.hidden)weather()},1800000)
+const when=d=>d.split('-').reverse().join('/')
+priceData.forEach(r=>r[5]='2026-12-'+r[5])
+let searchKeys
+function rebuild(){
+ const chosen=$('yard').value
+ const byYard=yards.map((r,i)=>[r[0],i]).sort((a,b)=>a[0].localeCompare(b[0],'gu'))
+$('yard').replaceChildren(new Option('બધાં યાર્ડ',''),...byYard.map(([name,i])=>new Option(name,String(i))))
+
+ $('yard').value=chosen
+ searchKeys=priceData.map(([i,j,l,p,h,d,s,v])=>normal([goods[i][0],goods[i][1],crops[goods[i][2]]?.key,...yards[j],kinds[v],rateSources[s].split('/')[0]].join(' ')))
+
+}
+rebuild()
+async function prices(){
+ const label=$('priceDate')
+ const day=new Date(Date.now()+19800000).toISOString().slice(0,10)
+ const key=r=>[r[0],r[1],r[7]].join(':')
+ const map=new Map(priceData.map(r=>[key(r),r]))
+ const match=(list,s)=>{const simple=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');let n=list.findIndex(t=>simple(t[1])===simple(s));return n<0?list.push([s,s,null])-1:n}
+ const add=(a,s)=>a.includes(s)?a.indexOf(s):a.push(s)-1
+ let ok=false
+ try{
+ const r=await fetch('https://raw.githubusercontent.com/mtdhoriya/mtd-toolswala/main/khetmitra/prices.json',{cache:'no-cache',signal:AbortSignal.timeout(16000)})
+ if(!r.ok)throw Error()
+ for(const [g,y,v,l,p,h,d,s] of await r.json()){
+ if(![g,y,v].every(t=>typeof t==='string'&&t.length<=120&&!/[<>&]/.test(t))||!g||!y||!/^[-a-z]+$/.test(s)||!/^\d{4}-\d\d-\d\d$/.test(d)||d>day||!Number.isFinite(Date.parse(d))||![l,p,h].every(Number.isFinite)||!(0<l&&l<=p&&p<=h&&h<=1000000))continue
+ const a=[match(goods,g),match(yards,y),l,p,h,d,add(rateSources,s),add(kinds,v||'Other')]
+ if(!map.has(key(a))||map.get(key(a))[5]<=d)map.set(key(a),a)
+ ok=true
+ }
+ }catch{}
+ if(ok){
+ priceData.length=0
+ map.forEach(a=>priceData.push(a))
+ priceData.sort((a,b)=>b[5].localeCompare(a[5])||rank(a)-rank(b))
+ rebuild();resetPrices()
+ }
+ const newest=priceData.reduce((d,a)=>a[5]>d?a[5]:d,'')
+ label.textContent=(ok?'':'નવી ફાઇલ મળી નથી. સાચવેલા ભાવ · ')+'છેલ્લી નોંધ '+when(newest)+(newest!==day?' · આજના ભાવની પુષ્ટિ નથી.':'')+' દરેક યાર્ડની તારીખ જુદી હોઈ શકે છે.'
+}
+prices();setInterval(()=>{if(!document.hidden)prices()},3600000)
 function market(){
  const y=$('yard').value,q=normal($('lookup').value)
  const all=priceData.filter(([i,j],k)=>(!y||j===+y)&&(exactGoods!==null?exactGoods.includes(i):q.split(' ').every(word=>searchKeys[k].includes(word))))
  const total=all.length,start=page*5
  $('matches').textContent=total?new Set(all.map(r=>r[1])).size+' યાર્ડ · '+total+' ભાવ':'ભાવ મળ્યા નથી. બીજી શોધ અજમાવો.'
- $('quotes').innerHTML=all.slice(start,start+5).map(([i,j,l,p,h,d,s,v])=>'<tr><td><button class="openInfo" data-item="'+i+'" data-yard="'+j+'" data-var="'+v+'">'+goods[i][0]+' ›</button><small>'+yards[j][0]+'</small><small><a target="_blank" rel="noopener noreferrer" href="'+sourceURL(rateSources[s])+'">'+d+'/12/26 ↗</a></small></td>'+[l,h,p].map(x=>'<td>'+rate(x)+'</td>').join('')+'</tr>').join('')
+ $('quotes').innerHTML=all.slice(start,start+5).map(([i,j,l,p,h,d,s,v])=>'<tr><td><button class="openInfo" data-item="'+i+'" data-yard="'+j+'" data-var="'+v+'">'+goods[i][0]+' ›</button><small>'+yards[j][0]+'</small><small><a target="_blank" rel="noopener noreferrer" href="'+sourceURL(rateSources[s])+'">'+when(d)+' ↗</a></small></td>'+[l,h,p].map(x=>'<td>'+rate(x)+'</td>').join('')+'</tr>').join('')
  $('pager').hidden=total<=5
  $('pageNum').textContent=(page+1)+' / '+Math.ceil(total/5)
  $('prevPage').disabled=page===0;$('nextPage').disabled=start+5>=total
@@ -616,7 +684,7 @@ function info(id,item=null,selected=null){
  if(rows.length){
  html+='<h3>બજાર ભાવ · '+($('weight').value==='5'?'૨૦ કિલો':'૧ ક્વિન્ટલ')+'</h3>'
  for(const [i,j,l,p,h,d,s,v] of rows.slice(0,3)){
- html+='<div class="ratecard"><b>'+yards[j][0]+' · '+rate(p)+'</b><small>'+goods[i][0]+(v?' · '+kinds[v]:'')+' · '+d+'/12/2026</small>નીચો '+rate(l)+' · ઊંચો '+rate(h)+'</div>'
+ html+='<div class="ratecard"><b>'+yards[j][0]+' · '+rate(p)+'</b><small>'+goods[i][0]+(v?' · '+kinds[v]:'')+' · '+when(d)+'</small>નીચો '+rate(l)+' · ઊંચો '+rate(h)+'</div>'
  }
  }else html+='<p>આ પાકનો તાજેતરનો ભાવ મળ્યો નથી.</p>'
  if(c){
