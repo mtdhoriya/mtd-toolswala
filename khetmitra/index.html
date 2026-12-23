@@ -73,7 +73,7 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:bold;color:#15583e}#n
 body:has(dialog[open]){overflow:hidden}
 @media(max-width:420px){#market td{font-size:13px}#market td:first-child{width:32%}#cropInfo{padding:16px}.filterbar{gap:6px}}
 #wxDays{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}#wxDays div{background:#ffffff12;border:1px solid #ffffff26;padding:10px 4px;border-radius:12px;text-align:center;white-space:pre-line;font-size:15px;line-height:1.8}#wxNow{margin-top:10px}@media(max-width:650px){#wxDays{grid-template-columns:repeat(2,1fr)}#wxDays div:first-child{grid-column:1/-1}}
-.ng{background:#fff;border:1px solid #d7e7db;border-radius:18px;padding:clamp(14px,3vw,25px);margin:16px 0;line-height:1.7;overflow-wrap:anywhere}.ng summary{cursor:pointer;font-weight:700;color:#13593e;padding:9px 0}.ng [role=status]:not(:empty),.ngRow.here{background:#e1f4db;padding:12px;border-radius:10px;color:#13472f}.ngRow{display:grid;grid-template-columns:1fr 1.55fr;gap:6px;padding:9px 4px;border-bottom:1px solid #e3eee7}.ngRow small{display:block}.ngOpen{display:flex;justify-content:space-between;align-items:center;background:#124936;color:#fff!important;font-weight:bold;border-radius:14px;padding:15px 18px;text-decoration:none;margin:14px auto;gap:8px}.ngOpen span{color:#ffde87}.ng select,.ng input,.ng label{min-width:0;width:100%}.ng a{color:#116447}.ng b{color:#164b39}.ng details{margin:8px 0}#nutrition{max-width:840px;margin:auto}@media(max-width:500px){.ng .pair{grid-template-columns:100%}}@media print{.ngOpen{display:none}}</style>
+.ng{background:#fff;border:1px solid #d7e7db;border-radius:18px;padding:clamp(14px,3vw,25px);margin:16px 0;line-height:1.7;overflow-wrap:anywhere}.ng summary{cursor:pointer;font-weight:700;color:#13593e;padding:9px 0}.ng [role=status]:not(:empty),.ngRow.here{background:#e1f4db;padding:12px;border-radius:10px;color:#13472f}.ngRow{display:grid;grid-template-columns:1fr 1.55fr;gap:6px;padding:9px 4px;border-bottom:1px solid #e3eee7}.ngRow small{display:block}.ngOpen{display:flex;justify-content:space-between;align-items:center;background:#124936;color:#fff!important;font-weight:bold;border-radius:14px;padding:15px 18px;text-decoration:none;margin:14px auto;gap:8px}.ngOpen span{color:#ffde87}.ng select,.ng input,.ng label{min-width:0;width:100%}.ng a{color:#116447}.ng b{color:#164b39}.ng details{margin:8px 0}#nutrition{max-width:840px;margin:auto}@media(max-width:500px){.ng .pair{grid-template-columns:100%}}@media print{.ngOpen{display:none}}.ng .event{display:grid;grid-template-columns:minmax(95px,1fr) 2fr;gap:12px;border-bottom:1px solid #d8e6df;padding:12px 0}.ng .event small,.ng .dose,.ng .dose em,.ng .dose strong{display:block}.ng .dose strong{color:#125b3e}.ng .dose em{font-size:14px}.ng input,.ng select{max-width:100%}#fgFound{display:block;margin:6px 0 12px}#wmRows .ngRow{align-items:center;gap:14px}@media(max-width:480px){.ng .event{grid-template-columns:1fr;gap:3px}}</style>
 </head>
 <body>
 <header><nav><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="12" fill="#175b40"/><path fill="#c7e976" d="M18 27Q16 9 33 8Q34 24 18 27"/><path fill="white" d="M17 26Q5 25 6 14Q17 14 17 26M6 32Q17 23 34 31Q17 29 6 34"/></svg><div>MTD <span>KhetMitra</span></div></div><a id="phoneTop" style="color:#176242;font-weight:bold;text-decoration:none;font-size:14px" href="tel:18001801551">કિસાન હેલ્પલાઇન ↗</a><button id="lang">हिन्दी</button></nav></header>
@@ -93,16 +93,38 @@ body:has(dialog[open]){overflow:hidden}
 <path fill="url(#fade)" d="M0 0H230V180H0Z"/></svg>
 <div><h1>ખેતીની વાત, ગુજરાતીમાં</h1><p>તમારા પાકના બજાર ભાવ જુઓ, ખાતરની માત્રા ગણો અને રોગ–જીવાતની તપાસ ક્યારે કરવી તે જાણો.</p></div></div>
 <div id="nutrition" hidden lang="gu">
-<section class="ng"><small>MTD ખેતીમિત્ર　/　પાક પોષણ</small><h2>પાક કયા તબક્કે છે?</h2>
+<section class="ng"><small>MTD ખેતીમિત્ર　/　પાક પોષણ</small><h2>પાકનું પોષણ અને સમયપત્રક</h2><p>નામ લખીને યાદીમાંથી પાક પસંદ કરો. જમીનનું માપ બદલતાં નીચેની માત્રા બદલાશે.</p><label>પાક શોધો<input type="search" id="fgFind" placeholder="ખીરા, ભીંડા, cotton…"></label><small id="fgFound"></small>
 <div class="pair"><label>પાક પસંદ કરો<select id="ngCrop"></select></label><label><span id="ngOrigin"></span><input id="ngStart" type="date" min="1900-01-01" max="2100-12-31"></label></div>
-<p id="ngToday" role="status"></p><div id="ngList"></div><p id="ngAdvice"></p><div id="ngLinks" class="pills"></div>
-<small>20 ચિત્રો પરથી તૈયાર કરેલો ગુજરાતી સંદર્ભ • દિવસ 0 એટલે શરૂઆતની તારીખ. દિવસો અંદાજિત છે. જાત અને ઋતુ પ્રમાણે ફેરફાર થાય છે. મૂળ ચાર્ટની બ્રાન્ડ કે માત્રા અહીં ભલામણ તરીકે લીધી નથી.</small></section>
-<section class="ng"><h2>ડ્રિપથી ખાતરની ગણતરી</h2>
+<p id="ngToday" role="status"></p><div id="ngList"></div><p id="ngAdvice"></p><div id="ngLinks" class="pills"></div><div id="fgRead"></div>
+<small>11 પાકના તબક્કા માટે ચિત્રો અને સ્થાનિક અનુભવનો સંદર્ભ. અન્ય પાકમાં નીચે ખાતરનું સમયપત્રક જુઓ • દિવસ 0 એટલે શરૂઆતની તારીખ. દિવસો અંદાજિત છે. જાત અને ઋતુ પ્રમાણે ફેરફાર થાય છે. મૂળ ચાર્ટની બ્રાન્ડ કે માત્રા અહીં ભલામણ તરીકે લીધી નથી.</small></section>
+<section class="ng"><h2>વિસ્તાર અને ખાતરની ગણતરી</h2>
 <div class="pair"><label>ખેતરનું માપ<input id="ngArea" inputmode="decimal" value="1"></label><label>એકમ<select id="ngUnit"><option>એકર</option><option>વીઘા</option><option>હેક્ટર</option><option>ગુંઠા</option></select></label></div>
 <label id="ngLocal" hidden>તમારા ગામમાં વીઘા દીઠ ગુંઠા<input id="ngGun" inputmode="decimal" placeholder="સ્થાનિક માપ લખો"></label>
 <div id="ngData"></div>
 <details><summary>તમારી ભલામણ પ્રમાણે કિલો ગણો</summary><div class="pair"><label>કિલો પ્રતિ એકર પ્રતિ અઠવાડિયું<input id="ngKg" inputmode="decimal"></label><label>અઠવાડિયામાં સમાન હપ્તા<input id="ngParts" inputmode="numeric" value="1"></label></div><p id="ngResult" role="status"></p></details></section>
-<section class="ng"><h2>સ્પ્રે પંપનો હિસાબ</h2><p>પેકેટ પર તમારા પાક માટે આપેલો દર અને તેનું એકમ પસંદ કરો. આ માત્ર રૂપાંતર છે.</p>
+<section class="ng" id="farmGuide">
+<small>પાક મુજબ હિસાબ</small><h2 id="fgName"></h2>
+<label id="fgCountBox" hidden><span id="fgLabel"></span><input id="fgCount" inputmode="numeric" placeholder="કુલ સંખ્યા"></label>
+<label id="fgTankBox" hidden>પંપનું તૈયાર દ્રાવણ (લિટર)<input id="fgTank" inputmode="decimal" value="15"></label>
+<div id="fgPlan"></div>
+<details><summary>પરીક્ષણમાં મળેલો પોષક તત્ત્વનો દર ખાતરમાં ફેરવો</summary>
+<p>એક તત્ત્વ માટે જ ગણો. બીજા ખાતરથી મળતું એ જ તત્ત્વ પહેલાં બાદ કરો. P અને P₂O₅ કે K અને K₂Oના એકમ સરખા હોવા જોઈએ.</p>
+<label>બાકી જરૂરિયાત (કિલો પ્રતિ હેક્ટર)<input id="fgNeed" inputmode="decimal"></label>
+<label>પેકેટ પર એ જ તત્ત્વનું પ્રમાણ (%)<input id="fgPct" inputmode="decimal"></label>
+<p id="fgAns" role="status"></p></details></section><section id="melonGuide" class="ng" hidden>
+<small>તરબૂચ • શિયાળુ પિયત</small><h2>90 દિવસનું પાણી અને ડ્રિપ આયોજન</h2>
+<p>રેતાળ ગોરાડુ જમીન અને મલ્ચ માટે ચિત્રમાં આપેલો દાખલો છે. ખેતરનો ભેજ, વરસાદ અને સ્થાનિક સલાહ પ્રમાણે લિટર બદલો. દરરોજ આટલું પાણી આપવું ફરજિયાત નથી.</p>
+<div class="pair"><label>કુલ છોડ<input id="wmPlants" inputmode="numeric" value="3630"></label><label>છોડ દીઠ કુલ પ્રવાહ (લિટર/કલાક)<input id="wmFlow" inputmode="decimal" value="4"></label></div>
+<p>6 × 2 ફૂટે એક એકરમાં અંદાજે 3,630 છોડ. દરેક પંક્તિમાં એક છોડ માટે દિવસના લિટર લખો. પિયતની મિનિટ આખા જૂથ માટે એકસાથે ગણાય છે.</p>
+<div id="wmRows"></div><p id="wmTotal" role="status"></p>
+<small>મૂળ ચિત્રમાં પહેલા 80 દિવસના જ આંકડા છે. પાક ચાલુ હોય તો છેલ્લા 10 દિવસની જરૂરિયાત જાતે ભરો. તોડણી પૂરી થઈ હોય તો 0 લખો.</small>
+<details open><summary>ફૂલ આવે ત્યારે પરાગણ કેવી રીતે તપાસવું?</summary>
+<p>માદા ફૂલની પાછળ નાનું તરબૂચ દેખાય છે. સવારે ખૂલેલાં ફૂલ પર મધમાખીની અવરજવર જુઓ. થોડાં માદા ફૂલ પાસે તારીખની નિશાની રાખો અને પછી નાનું ફળ વધે છે કે ખરી જાય છે તે જુઓ. બીજ વગરની જાત માટે પણ પરાગ આપતી યોગ્ય જાત જરૂરી છે.</p>
+<p>ફળ ઓછાં બેસે તો ભેજ, ગરમી અને પરાગણ તપાસો. મધમાખી કામ કરતી હોય ત્યારે હાનિકારક છંટકાવ ટાળો. ફક્ત ફળ ખરવાને આધારે બોરોનનો ડોઝ ન આપો.</p></details>
+<details><summary>ઠંડી, ભેજ અને તોડણીની તપાસ</summary>
+<p>ઠંડીનો સંકેત મળે ત્યારે સાંજ પહેલાં નાના છોડ ઉપર કમાન સાથે કૃષિ આવરણ ગોઠવો. કિનારી બાંધો, દિવસે અંદર ગરમી તપાસો અને ફૂલ આવે ત્યારે પરાગણ માટે આવરણ ખોલો. ડ્રિપથી એકલા પાનને હિમ સામે રક્ષણ મળતું નથી.</p>
+<p>લાઇનની શરૂઆત અને છેડે સમાન સમય સુધી પાણી વાસણમાં ભરી પ્રવાહ સરખાવો. ફળ ભરાય ત્યારે મૂળ પાસે ભેજ તપાસો. તોડતા પહેલાં ફળની જમીનને અડતી બાજુ પીળી પડવી અને નજીકનો વેલાનો તંતુ સૂકાવા જેવા સંકેતો સાથે જુઓ.</p></details>
+<p><a href="https://extension.umn.edu/fruit/growing-melons-home-garden" target="_blank" rel="noopener">પરાગણ અને આવરણ ↗</a> · <a href="https://site.extension.uga.edu/lincoln/watermelon-a-sweet-summer-treat/" target="_blank" rel="noopener">ભેજ અને પિયત ↗</a></p></section><section class="ng"><h2>સ્પ્રે પંપનો હિસાબ</h2><p>પેકેટ પર તમારા પાક માટે આપેલો દર અને તેનું એકમ પસંદ કરો. આ માત્ર રૂપાંતર છે.</p>
 <div class="pair"><label>લેબલનો દર<input id="ngRate" inputmode="decimal" placeholder="દર લખો"></label><label>દરનું એકમ<select id="ngMeasure"><option>ગ્રામ / લિટર</option><option>મિલી / લિટર</option><option>ગ્રામ / 200 લિટર</option><option>મિલી / 200 લિટર</option><option>% વજન / ઘનફળ</option></select></label></div>
 <label>તૈયાર દ્રાવણનું પ્રમાણ (લિટર)<input id="ngTank" inputmode="decimal" value="15"></label><p id="ngSpray" role="status"></p>
 <details><summary>ચાર્ટમાં ટકાવારીની ભૂલ કેવી રીતે ઓળખવી?</summary><p>200 લિટરે 5 ગ્રામ એટલે 0.025 ગ્રામ પ્રતિ લિટર અથવા 0.0025% (વજન / ઘનફળ). ચિત્રમાં દર્શાવેલા 0.25% અને 0.5% સાથે તે મેળ ખાતું નથી. મૂળ લેબલની ખાતરી વિના આ આંકડા વાપરશો નહીં.</p></details></section>
@@ -117,7 +139,7 @@ body:has(dialog[open]){overflow:hidden}
 <a href="#protect"><svg viewBox="0 0 32 32"><path d="M16 3L28 8Q28 24 16 29Q4 24 4 8ZM10 15l4 4 8-9"/></svg>રોગ અને જીવાત</a>
 <a href="#land"><svg viewBox="0 0 32 32"><rect x="6" y="3" width="20" height="26" rx="3"/><path d="M10 8h12v4H10ZM11 18h1m4 0h1m4 0h1M11 23h1m4 0h1m4 0h1"/></svg>જમીન અને ખર્ચ</a>
 </div>
-<a class="ngOpen" href="#nutrition">પાકના તબક્કા, ડ્રિપ અને સ્પ્રેની ગણતરી <span>11 પાક →</span></a><section id="weather" style="margin:16px 0;background:#103f36;color:white;border-radius:20px;padding:18px">
+<a class="ngOpen" href="#nutrition">પાકના તબક્કા, ડ્રિપ અને સ્પ્રેની ગણતરી <span>બધા પાક →</span></a><section id="weather" style="margin:16px 0;background:#103f36;color:white;border-radius:20px;padding:18px">
 <div class="topline"><h2 style="color:#ffdc87">હવામાન અને વરસાદ</h2><select style="width:auto;max-width:100%;color:#143d32;background:white" id="wxCity" aria-label="હવામાન માટે શહેર"></select></div>
 <div id="wxNow" role="status"></div><div id="wxDays"></div>
 <small style="color:#d9e9e0">દિવસનું લઘુતમ / મહત્તમ તાપમાન અને વરસાદની મહત્તમ શક્યતા · <a style="color:#ffdf92" href="https://open-meteo.com/">Open-Meteo</a> · <a style="color:#ffdf92" href="https://mausam.imd.gov.in/">IMD ચેતવણીઓ ↗</a></small></section>
@@ -409,7 +431,8 @@ const special={
 23:'પિયત|सिंचित',24:'પિયત|सिंचित',53:'સામાન્ય જાત, હાઇબ્રિડ નહીં|सामान्य किस्म, हाइब्रिड पर लागू नहीं',55:'કાવેરી ડેલ્ટાનું ઉદાહરણ, ગુજરાતની માત્રા માટે સ્થાનિક સલાહ લો.|कावेरी डेल्टा का उदाहरण, गुजरात के लिए स्थानीय मात्रा लें।',58:'દરિયાકાંઠો અથવા ખાતરીવાળી વહેતી સિંચાઈ • જમીન દ્વારા ત્રણ હપ્તા|तटीय या सुनिश्चित प्रवाह सिंचाई • मिट्टी में तीन किस्तें',61:'વરસાદ આધારિત, જૈવિક કલ્ચર વિના|वर्षा आधारित, जैव उर्वरक उपचार के बिना',62:'પિયત પદ્ધતિ|सिंचित विधि',64:'વરસાદ આધારિત|वर्षा आधारित',65:'સમયસર વાવણી|समय पर बुवाई',73:'સંદર્ભમાં છાણિયું ખાતર 20–25 ટન/હે. છે.|स्रोत में गोबर खाद 20–25 टन/हेक्टेयर है।',
 77:'છઠ્ઠા વર્ષથી|छठे वर्ष से',78:'બગીચાની જમીન • નેન્દ્રન સિવાય • N અને K ત્રણ સરખા ભાગમાં ગણીને|बाग की भूमि • नेन्द्रन को छोड़कर • N और K तीन बराबर हिस्सों में मानकर',80:'5 વર્ષથી વધુ ઉંમર|5 वर्ष से अधिक उम्र',81:'છઠ્ઠા વર્ષથી|छठे वर्ष से',82:'છઠ્ઠા વર્ષથી|छठे वर्ष से',84:'છઠ્ઠા વર્ષથી|छठे वर्ष से',85:'મસ્કત • ત્રીજું વર્ષ • માત્ર પોટાશ|मस्कट • तीसरा वर्ष • केवल पोटाश',87:'બીજા વર્ષથી|दूसरे वर्ष से',88:'છઠ્ઠા વર્ષથી, બે સમાન ભાગનો અંદાજ|छठे वर्ष से, दो बराबर भागों का अनुमान',89:'છાણિયું ખાતર વાવેતરની ઘનતા મુજબ અલગ ગણો.|गोबर खाद रोपण घनत्व के अनुसार अलग गिनें।',92:'પાંચમા વર્ષથી, બે સમાન હપ્તા|पाँचवें वर्ष से, दो बराबर किस्तें',93:'પ્રતિ છોડ સંદર્ભ, અરજી પહેલાં સ્થાનિક હપ્તો ચકાસો.|प्रति पौधा संदर्भ, देने से पहले स्थानीय किस्त जाँचें।'
 }
-const sprays={chil:{Zn:[5,'g']},sun:{Zn:[5,'g']},cabb:{Zn:[5,'g']},ok:{IV:[1,'%']},cot:{IV:[1,'%']},br:{Novel:[15,'ml'],IV:[10,'ml']},tom:{Novel:[15,'ml'],IV:[10,'ml']},cuz:{II:[10,'g']},zm:{I:[1,'%']}}
+micros.lime[2]='march,july,october:Zn'
+const sprays={lime:{Zn:[5,'g']},chil:{Zn:[5,'g']},sun:{Zn:[5,'g']},cabb:{Zn:[5,'g']},ok:{IV:[1,'%']},cot:{IV:[1,'%']},br:{Novel:[15,'ml'],IV:[10,'ml']},tom:{Novel:[15,'ml'],IV:[10,'ml']},cuz:{II:[10,'g']},zm:{I:[1,'%']}}
 function scaleFor(c){
  const plant=doses[c.id].plant,pit=(c.id>=9&&c.id<=15)||[27,44].includes(c.id)
  const count=num('plants'),index=$('plotUnit').selectedIndex
@@ -423,9 +446,9 @@ function mass(kg){
  if(kg<1)return fmt(kg*1000,2)+t(' ગ્રામ| ग्राम')
  return fmt(kg,3)+kgLabel()
 }
-function doseText(c,position,kind,main){
+function doseText(c,position,kind,main,ctx){
  if(kind==='custom')return ''
- const {plant,scale,ref}=scaleFor(c)
+ const {plant,scale,ref}=ctx||scaleFor(c)
  if(!main){
  const sp=sprays[c.micro]?.[kind]
  if(!sp){
@@ -435,14 +458,15 @@ function doseText(c,position,kind,main){
  }
  const [rate,unit]=sp
  if(unit==='%')return '<span class="dose">1% · '+t('ગ્રેડ અને ઉત્પાદનના લેબલ પરથી વજન કે વોલ્યુમ ચકાસો.|ग्रेड और उत्पाद लेबल से वजन या आयतन की पुष्टि करें।')+'</span>'
- const water=num('litres')
+ const water=ctx?ctx.water:num('litres')
  const name=unit==='ml'?t(' મિલી| मिली'):t(' ગ્રામ| ग्राम')
  const prep=(r)=>fmt(r)+name+' / 1 L'+(water?' → '+fmt(water*r)+name+' / '+fmt(water)+' L':'')
  return '<span class="dose">'+(kind==='II'?'Grade II '+prep(10)+t(' અથવા FeSO₄ | या FeSO₄ ')+prep(5):prep(rate))+(water?'':' · '+t('લિટર તપાસો|लीटर जाँचें'))+'</span>'
  }
  const raw=doses[c.id].values[position]
+ if(c.id===93)return '<small>'+t('સ્ત્રોતમાં N, P, K દરેક 8 ગ્રામ પ્રતિ છોડ. ઓક્ટોબર અને ફેબ્રુઆરીમાં વહેંચણી સ્પષ્ટ નથી. બંને વખતે પૂરી માત્રા ન આપો.|स्रोत में N, P, K प्रत्येक 8 ग्राम प्रति पौधा। अक्टूबर और फरवरी का बंटवारा स्पष्ट नहीं है। दोनों बार पूरी मात्रा न दें।')+'</small>'
  if(c.id===91){
- const input=num('dateRate')
+ const input=ctx?NaN:num('dateRate')
  return input&&scale?'<span class="dose">'+t('તમારા દર મુજબ આ હપ્તો • |आपकी दर से यह किस्त • ')+mass(input*scale/1000)+'</span>':'<small>'+t('દર મહિને મૂળ કોષ્ટકમાં દર્શાવેલો દર ભરો.|हर महीने का दर मूल तालिका से भरें।')+'</small>'
  }
  if(raw==='-')return '<small>'+t('ચોક્કસ માત્રા માટે મૂળ કોષ્ટક અથવા સ્થાનિક સલાહ લો.|सटीक मात्रा मूल तालिका या स्थानीय सलाह से लें।')+'</small>'
@@ -470,7 +494,7 @@ function qtyHeader(c){
 for(const id of ['plot','plotUnit','vigha','plants','litres','dateRate'])$(id).oninput=$(id).onchange=showPlan
 
 words.winter='ડિસેમ્બર–જાન્યુઆરી|दिसंबर–जनवरी'
-function events(list,c,start){
+function events(list,c,start,ctx){
  let doseIndex=0
  const main=list===c.events
 
@@ -490,7 +514,7 @@ function events(list,c,start){
  return [String(d.getDate()).padStart(2,'0'),String(d.getMonth()+1).padStart(2,'0'),d.getFullYear()].join('/')
  }).join(' – ')
  }
- const amount=doseText(c,doseIndex,nutrients,main)
+ const amount=doseText(c,doseIndex,nutrients,main,ctx)
  if(main&&(c.id===90||times.split(',').at(-1)===when))doseIndex++
  const info=nutrients.split('+').map(k=>tr(k==='P'?'Pnut':k)).join(' + ')
  rows.push({order:day?parseInt(when):999,html:'<div class="event"><b>'+label+'<small>'+date+'</small></b><span>'+info+amount+'</span></div>'})
@@ -525,8 +549,8 @@ function winterPlan(c,start){
 
 function showPlan(){
  const code=Number($('crop').value)
- $('ngJump').hidden=![2,3,5,6,7,19,20,30,34,93,104].includes(code)
- $('ngJump').href='#nutrition-'+(code===104?2:code)
+ $('ngJump').hidden=!$('crop').value
+ $('ngJump').href='#nutrition-'+code
  
  showNotes()
  $('toPest').hidden=!$('crop').value;const c=crops[$('crop').value],out=$('plan')
@@ -836,11 +860,79 @@ $('calc').onclick=()=>goPage('land')
 const ng=(()=>{
 const profiles=[[2,"ખીરા • કાકડી","વાવણી","10 20 34 40","ઉગાવો|નવાં પાન અને વેલનો વિકાસ|ફૂલ અને ફળનો વિકાસ તપાસો|પહેલી તોડણીની શરૂઆત|ફળ તૈયાર થાય તેમ નિયમિત તોડણી","વહેલી તોડણીવાળા નેટહાઉસ ખીરામાં સ્થાનિક ખેડૂતના અનુભવ મુજબ વાવણી પછી 35થી 40 દિવસે પહેલી તોડણી શરૂ થાય છે. જાત, ઋતુ અને ફળના કદ પ્રમાણે સમય બદલાય છે. વેલને ટેકો આપો. જાત પરાગરજ વગર ફળ બેસાડતી હોય તો મધમાખી અંગેની સામાન્ય સૂચના લાગુ પડતી નથી."],[5,"ટામેટાં","રોપણી","15 30 40 50 65 80 95 120","સ્થાપના|ડાળીઓ|કળી|ફૂલ|ફળ બેસવાં|ફળવૃદ્ધિ|કદ વધવું|ફળનો ભાર|પાકવું","ફળના નીચેના છેડે કાળો ડાઘ હોય તો જમીનના ભેજમાં વધઘટ તપાસો. માત્ર લક્ષણ પરથી કેલ્શિયમનો ડોઝ નક્કી ન કરો."],[3,"મરચાં","રોપણી","15 30 40 50 65 80 95 120","સ્થાપના|શાખાઓ|કળી|ફૂલ|ફળ બેસવાં|ફળવૃદ્ધિ|લંબાઈ વધવી|ફળનો ભાર|તોડણી","ફૂલ ખરતાં હોય તો ગરમી, પાણીનો તાણ અને જીવાત તપાસો. બોરોનનો છંટકાવ આપમેળે ન કરો."],[7,"શિમલા મરચાં • કેપ્સિકમ","રોપણી","10 25 35 45 60 75 90 110","સ્થાપના|પાનનો વિકાસ|કળી|ફૂલ|ફળ બેસવાં|ફળવૃદ્ધિ|કદ વધવું|ફળનો ભાર|રંગ અને તોડણી","બે ચાર્ટમાં શરૂઆતના દિવસ અને માત્રા જુદા છે. બંનેના ડોઝ ભેગા ન કરો. ફળના છેડાની સ્થિતિ અને ભેજ તપાસો."],[19,"તરબૂચ","વાવણી","7 15 25 35 45 60 70","ઉગાવો|વૃદ્ધિ|વેલનો વિસ્તાર|ફૂલ અને પરાગણ|નાનાં ફળ|ફળ ભરાવું|પરિપક્વતા|જાત મુજબ તોડણી","માદા ફૂલ નીચે નાનું ફળ દેખાય છે. ફૂલના સમયે મધમાખીની અવરજવર નોંધો. ઠંડી સામેના આવરણમાં પરાગણ માટે જગ્યા રાખો. ભેજ અને હવામાન પ્રમાણે પિયત બદલો. 50 ટન પ્રતિ એકરનો દાવો ખાતરીપૂર્વકનું ઉત્પાદન નથી."],[20,"શક્કરટેટી","વાવણી","4 12 22 30 38 45 60 70 90","ઉગાવો|મૂળ|વેલ|શાખાઓ|ફૂલ પહેલાં|ફળ બેસવાં|ફળવૃદ્ધિ|કદ વધવું|પાકવું|તોડણી","ફૂલ અને ફળની અવસ્થા એકસાથે આવી શકે છે. વેલનો વિસ્તાર અને ફળનો ભાર જોઈને પિયત ગોઠવો."],[30,"ડુંગળી","રોપણી","30 45 60 75 90","સ્થાપના|પાનનો વિકાસ|ગાંઠની શરૂઆત|ગાંઠનો વિકાસ|કદ અને ગુણવત્તા|જાત પ્રમાણે પરિપક્વતા","પાન વચ્ચે થ્રિપ્સ અને ભેજ તપાસો. ગાંઠ બનતી વખતે પાણી ભરાય નહીં તેનું ધ્યાન રાખો. સંગ્રહ પહેલાં ડુંગળી યોગ્ય રીતે સુકવો."],[34,"મૂળા","વાવણી","7 14 20 27 34 38 45","ઉગાવો|પાંદડાં|મૂળની શરૂઆત|મૂળની વૃદ્ધિ|જાડાઈ|કદ તપાસો|તોડણીની તપાસ|જાત મુજબ તોડણી","મૂળના આકાર અને કદ માટે નમૂનો કાઢીને જુઓ. ચાર્ટની તોડણીનો સમય બધી જાતમાં એકસરખો હોતો નથી."],[6,"ફૂલકોબી • ફ્લાવર","રોપણી","15 30 45 60 80","સ્થાપના|પાનની વૃદ્ધિ|દડાની શરૂઆત|દડાનો વિકાસ|દડો ભરાવો|તોડણી તપાસો","નર્સરીના દિવસો અલગ ગણો. દડો બનતાં એકસરખો ભેજ જાળવો. બોરોનની જરૂરિયાત માટે સ્થાનિક સલાહ લો."],[93,"સ્ટ્રોબેરી","રોપણી","15 30 40 50 60 75 90 105","મૂળ|શરૂઆતની વૃદ્ધિ|પાન|કળી|ફૂલ|ફળ બેસવાં|ફળવૃદ્ધિ|રંગ અને કદ|તોડણી","બેડમાં પાણીનો નિકાલ તપાસો. જમીનમાં અને કોકોપીટમાં પોષણ પદ્ધતિ જુદી પડે છે."],[null,"નાગપુરી સંતરા","ફળનું કદ 1–2 ઇંચ થાય તે તારીખ","7 14 21 30","ફળની ગણતરી|પાણી અને ભેજ|પાન અને ફળની તપાસ|કદની સરખામણી|ફરી મૂલ્યાંકન","આ ચાર અઠવાડિયાંનું નિરીક્ષણ 3–5 વર્ષનાં ઝાડ માટેના ચિત્ર પરથી છે. મોસંબીનું કેલેન્ડર અહીં લાગુ કરેલું નથી. ઝાડની ઉંમર, બહાર અને પાનના રિપોર્ટ પ્રમાણે સ્થાનિક ભલામણ લો."]]
 const data={
+0:[2,703,[[19,39.47,5.5,25.65],[12,24.5,88.89,142.4],[19,39.47,50,100],[12,12.3,44.4,71.13]]],
+7:[0,703,[[19,39.47,16.66,33.28],[12,24.6,133.33,173],[19,39.47,83.33,122.97],[12,12.3,66.66,86.51]]],
 5:[1,1172,[[19,65.78,27.77,8.44],[12,40.98,222.22,100.27],[19,65.78,138.88,63.9],[12,20.49,111.11,50.14]]],
 3:[3,375,[[19,21.05,8.88,14.86],[12,13.11,71.04,80.72],[19,21.05,44.4,56.91],[12,6.52,35.52,40.38]]],
 19:[9,0,[[19,26.81,11,29.03],[12,12.28,66,109],[12,12.28,44,115],[19,26.31,78,97.52]]]}
 const sel=$('ngCrop'),start=$('ngStart'),day=86400000
-profiles.forEach(([id,n])=>sel.add(new Option(n,id??999)))
+const waterRows=[[1,10,'ઉગાવો',0.89],[11,25,'વેલ',1.67],[26,35,'ફૂલ',2.79],[36,55,'ફળ બેસવાં અને વિકાસ',3.9],[56,70,'ફળ ભરાવું',3.34],[71,80,'તોડણી',1.67],[81,90,'જો પાક ચાલુ હોય','']]
+$('wmRows').innerHTML=waterRows.map(([a,b,n,x],i)=>'<div class="ngRow"><label>'+a+'–'+b+' • '+n+'<input aria-label="દિવસ '+a+' થી '+b+' લિટર પ્રતિ છોડ" inputmode="decimal" value="'+x+'" id="wmL'+i+'"></label><span id="wmOut'+i+'"></span></div>').join('')
+function waterPlan(){
+ let total=0,days=0
+ const p=num('wmPlants'),f=num('wmFlow')
+ waterRows.forEach(([a,b],i)=>{
+ const v=$('wmL'+i).value.trim(),lit=/^[0૦०]$/.test(v)?0:num('wmL'+i),ok=Number.isSafeInteger(p)&&f&&Number.isFinite(lit)
+ if(ok){total+=lit*(b-a+1);days+=b-a+1}
+ $('wmOut'+i).textContent=ok?fmt(60*lit/f,1)+' મિનિટ / દિવસ • '+fmt(lit*p,1)+' લિ. / દિવસ • આ તબક્કે '+fmt(lit*p*(b-a+1),1)+' લિ.':'માન્ય માપ આપો'
+ })
+ $('wmTotal').textContent=days?(days===90?'90 દિવસનું કુલ':'ફક્ત ભરેલા '+days+' દિવસ')+' • છોડ દીઠ '+fmt(total,2)+' લિટર • ખેતર માટે '+fmt(total*p,1)+' લિટર':'છોડની સંખ્યા અને પ્રવાહ તપાસો.'
+}
+$('melonGuide').oninput=waterPlan
+waterPlan()
+for(const c of crops)if(!profiles.some(r=>r[0]===c.id))profiles.push([c.id,c.gu,c.id===104?'શરૂઆત':words[c.mode].split('|')[0],'','',watchFor(c.id)])
+
+function menu(filter=''){
+ const q=filter.toLowerCase().trim()
+ sel.replaceChildren()
+ for(const [i,g] of groups.entries()){
+ const group=document.createElement('optgroup')
+ group.label=g.split('|')[0]
+ for(const c of crops){
+ const label=profiles.find(x=>x[0]===c.id)[1]
+ if(c.group!==i+1||![c.gu,c.key,c.hindi,label].join(' ').toLowerCase().includes(q))continue
+ group.append(new Option(label,c.id))
+ }
+ if(group.children.length)sel.append(group)
+ }
+ if('નાગપુરી સંતરા orange nagpur mandarin संतरा'.includes(q))sel.add(new Option('નાગપુરી સંતરા',999))
+ const count=sel.options.length
+ $('fgFound').textContent=count?count+' વિકલ્પ':'પાક મળ્યો નથી. શોધ બદલો.'
+ sel.prepend(new Option('પાક પસંદ કરો',''));sel.value=current&&[...sel.options].some(o=>o.value===String(current[0]??999))?String(current[0]??999):''
+ sel.options[0].disabled=true
+}
+$('fgFind').oninput=()=>menu($('fgFind').value)
+function farm(ac){
+ const id=current[0],c=crops[id],area=ac*.40468564224,plant=c&&doses[id].plant,pit=(id>=9&&id<=15)||[27,44].includes(id)
+ const qty=num('fgCount'),scale=plant?(Number.isSafeInteger(qty)?qty:NaN):area
+ const need=num('fgNeed'),pct=num('fgPct')
+ $('fgAns').textContent=pct<=100&&need&&area?fmt(need*area*100/pct,4)+' કિલો ઉત્પાદન • આખા વિસ્તાર માટે':'માન્ય વિસ્તાર, દર અને 0 કરતાં વધુ, 100 સુધીની ટકાવારી ભરો.'
+ $('melonGuide').hidden=id!==19
+ $('fgCountBox').hidden=!plant
+ $('fgLabel').textContent=pit?'કુલ ખાડા':'કુલ છોડ અથવા ઝાડ'
+ $('fgTankBox').hidden=!Object.values(sprays[c?.micro]||{}).some(s=>s[1]!=='%')
+ $('fgName').textContent=current[1]+' • ખાતર અને સૂક્ષ્મ તત્ત્વો'
+ const out=$('fgPlan')
+ if(!c){out.innerHTML='<p>3–5 વર્ષનાં સંતરાંનાં ઝાડ માટે ફોટામાં આપેલા વાર્ષિક દરની ખાતરી થઈ નથી. ઝાડની ઉંમર અને પાનના પૃથક્કરણ સાથે બાગાયત અધિકારી પાસે દર ચકાસાવો. 8–10 વર્ષનાં ઝાડના આંકડા અહીં વાપરશો નહીં.</p><a href="https://nhb.gov.in/NHBDPR/MANDARIN_DPR.pdf#page=77" target="_blank" rel="noopener">રાષ્ટ્રીય બાગાયત બોર્ડ • મેન્ડરિન ↗</a>';return}
+ if(id===104){out.innerHTML='<p>શિયાળુ નેટહાઉસની મૂળ નોંધમાં દિવસ 5 અને 9 પછી દિવસ 15–110ના બે અઠવાડિયાના ફેરા છે. તેને ખુલ્લા ખેતરના ખાતર સાથે જોડશો નહીં.</p><a href="#winter-khira">તારીખ અને માત્રા સાથે શિયાળુ નોંધ ખોલો →</a>';return}
+ const ctx={plant,scale,ref:plant?(pit?'ખાડો':'છોડ'):'હેક્ટર',water:num('fgTank')},m=micros[c.micro],base=start.validity.valid?start.value:''
+ const oldLang=hi
+ try{
+ hi=0
+ let html='<p class="note">'+(c.scope?tr(c.scope)+'<br>':'')+(special[id]?t(special[id])+'<br>':'')+'સ્થાનિક પુષ્ટિ જરૂરી. N, P, K અને S પોષક તત્ત્વોની માત્રા છે. તેને તૈયાર ખાતરની થેલીનું વજન ગણશો નહીં. તારીખની રેન્જમાં એક જ હપ્તો ગણો.</p>'
+ html+=scale?'<b>હિસાબ • '+fmt(scale)+' '+ctx.ref+'</b>':'<p>માત્રા માટે '+(plant?'કુલ સંખ્યા':'વિસ્તાર અને એકમ')+' ભરો.</p>'
+ html+=events(c.events,c,base,ctx)+'<p>મૂળ સમયપત્રક • '+link(c.ref)+'</p><h3>સૂક્ષ્મ તત્ત્વો અને પૂરક પોષણ</h3>'
+ html+=m?t(m[1])+(m[2]?events(m[2],c,base,ctx):'')+'<p>'+link(m[0]||c.ref)+'</p>':'આ પદ્ધતિ માટે નિશ્ચિત સૂક્ષ્મ તત્ત્વનો દર અહીં મળ્યો નથી. અગાઉના ખાતરની નોંધ, જમીન અને પાણીનો રિપોર્ટ તથા લક્ષણવાળાં પાન તપાસાવો.'
+ if(id===83)html+='<p>જામફળ • બોરોનની ઉણપની પુષ્ટિ પછી ફૂલ અને ફળ બેસતી વખતે TNAUનો 0.3% બોરેક્સ સંદર્ભ. શુદ્ધ બોરોન અને બોરેક્સનો દર જુદો છે.</p>'
+ if(scale&&id===74)html+='<p>હળદર • TNAUના પાયાના સંદર્ભમાં ફેરસ સલ્ફેટ 30 કિલો/હે. ('+mass(30*scale)+') અને ઝિંક સલ્ફેટ 15 કિલો/હે. ('+mass(15*scale)+'). માટીની તપાસ પછી સ્થાનિક દર લાગુ કરો.</p>'
+ if(scale&&id===30)html+='<p>બેલારી ડુંગળી • TNAU સંદર્ભ મુજબ છેલ્લી ખેડમાં જમીનમાં ઝિંક સલ્ફેટ 50 કિલો/હે. • આ વિસ્તારમાં '+mass(50*scale)+' ઉત્પાદન. સ્થાનિક ઉણપ અને ગ્રેડની પુષ્ટિ પછી જ.</p>'
+ if(scale&&id===28)html+='<p>TNAU • પાયામાં મેગ્નેશિયમ સલ્ફેટ 60 કિલો/હે. • આ વિસ્તારમાં '+mass(60*scale)+' ઉત્પાદન. જમીન પરીક્ષણ પ્રમાણે જ.</p>'
+ if(id===6)html+='<p>ફૂલકોબીમાં બોરોનની ઉણપની પુષ્ટિ થાય ત્યારે જ TNAUનો એક વિકલ્પ બોરેક્સ 0.5%ના બે છંટકાવ, વચ્ચે 14 દિવસનો ગાળો. જમીન અને છંટકાવની બંને પદ્ધતિ ભેગી ન કરો. સ્થાનિક દર અને લેબલ ચકાસો.</p>'
+ html+='<small>ઉણપની ખાતરી વિના સૂક્ષ્મ તત્ત્વો આપશો નહીં. જુદી પદ્ધતિઓની માત્રા ભેગી ન કરો. ચોક્કસ ગ્રેડ અને ઉપયોગ લેબલ પર તપાસો.</small>'
+ out.innerHTML=html
+ }finally{hi=oldLang}
+}
+
 sel.onchange=()=>location.hash='nutrition-'+sel.value
 let current
 function stages(){
@@ -849,15 +941,21 @@ function stages(){
  const age=Math.floor((Date.now()+19800000-base)/day)
  const dt=i=>new Date(base+i*day).toLocaleDateString('en-GB',{timeZone:'UTC'})
  const limits=ends.split(' ').map(Number)
- $('ngOrigin').textContent=origin+(id?'ની તારીખ':'')
+ $('ngOrigin').textContent=origin+(id!==null?'ની તારીખ':'')
  $('ngAdvice').textContent=note
+ const guide={"2":["પહેલી તોડણી વખતે શું નોંધવું?","વાવણી અને રોપણીની તારીખો અલગ લખો. વહેલી તોડણીનો 35–40 દિવસનો અંદાજ વાવણીથી ગણ્યો છે. દરેક તોડણી વખતે તૈયાર ફળ, નાનાં સૂકાતાં ફળ અને ડાઘવાળાં ફળની સંખ્યા જુદી નોંધો.","સૂકાતાં ફળ એક જ લાઇનમાં હોય તો શરૂઆત અને છેડાના ડ્રિપરનો પ્રવાહ સરખાવો. ફળ પર સફેદ પરત દેખાય તો પાનની બંને બાજુ અને ફળના ડાઘનો ફોટો લઈ નિદાન કરાવો."],"3":["મરચાંમાં ફૂલ ખરતાં હોય ત્યારે","ફૂલની નીચેની ડાળીઓ, નવી કૂંપળ અને પાનની નીચેનો ભાગ જુઓ. ફૂલ ખરવાની શરૂઆત કયા દિવસે થઈ અને તે પહેલાં વરસાદ, ગરમી કે પિયતમાં ફેરફાર થયો હતો કે નહીં તે નોંધો.","ઝિંક સલ્ફેટનો દર અન્ય ઝિંક મિશ્રણ માટે વાપરશો નહીં. પાન પરનો દર પંપના લિટરથી ગણો. ડ્રિપનો હપ્તો જમીનના વિસ્તારથી ગણો."],"5":["ટામેટાંના ફળની તપાસ","ફળ પર ડાઘ હોય તો ડીંટાની બાજુ છે કે સામેના છેડે તે નોંધો. એક જ લાઇનમાં વધુ અસર હોય તો પિયતની સરખામણી કરો. નવાં અને જૂનાં ફળ જુદાં તપાસો.","સંકર ટામેટાં માટે નીચે આપેલો ડ્રિપનો વિકલ્પ પસંદ કરો તો તે તબક્કાનું કુલ વાંચો. અઠવાડિયા દીઠ આટલું આપવાથી હિસાબ બદલાઈ જશે."],"6":["ફૂલકોબીમાં દડાની સંભાળ","દડો બંધાવાની શરૂઆત ક્યારે થઈ તે નોંધો. દડાનો રંગ, બંધારણ અને નવાં પાન કુમળાં કે વળેલાં છે તે તપાસો.","ભૂરા ડાઘના આધારે બોરેક્સ ન આપો. ઉણપની પુષ્ટિ કરાવો. નર્સરી અને ખેતરમાં ફેરરોપણીના દિવસો અલગ રાખો."],"7":["શિમલા મરચાંના બે ચાર્ટ કેમ જુદા છે?","એક ચિત્રમાં નવ તબક્કા છે અને બીજામાં છ. એકમાં અઠવાડિયા દીઠ દર છે, બીજામાં માત્ર પ્રતિ એકર લખ્યું છે. બે આંકડાની સરેરાશ કાઢવાથી સાચો દર મળતો નથી.","ફળનો રંગ અને તોડણી જાત પ્રમાણે જુઓ. નીચેનું 165 દિવસનું F1 ઉદાહરણ પોતાનું અલગ સમયપત્રક છે."],"19":["ઉત્પાદનનો અંદાજ કેવી રીતે કાઢવો?","તોડણીમાં વેચાણલાયક ફળોની સંખ્યા અને તેમનું સરેરાશ વજન નોંધો. બંનેનો ગુણાકાર એટલે વેચાણલાયક કુલ કિલો. કુલ કિલોને ખરેખર વાવેલા એકરથી ભાગો.","3,630 છોડમાંથી 50,000 કિલો મેળવવા સરેરાશ 13.77 કિલો પ્રતિ છોડ જોઈએ. આ લક્ષ્યનું ગણિત છે. વાસ્તવિક ઉપજ માટે દરેક તોડણીનું વજન ઉમેરો."],"20":["શક્કરટેટીમાં ફૂલથી તોડણી સુધી","સવારે ખૂલેલાં ફૂલ અને મધમાખીની મુલાકાત જુઓ. જે ફૂલ નીચે નાનું ફળ છે તેની તારીખ લખો. થોડા દિવસ પછી ફળનો વિકાસ તપાસો.","ફળ વધતાં પાણીનો જથ્થો બદલતાં પહેલાં મલ્ચની નીચે ભેજ તપાસો. તોડણીમાં જાતને અનુરૂપ રંગ, સુગંધ અને ડીંટાની સ્થિતિ નોંધો."],"30":["ડુંગળીમાં ગાંઠ અને સંગ્રહ","નર્સરીની વાવણીને બદલે અહીં ખેતરમાં રોપણીની તારીખ દાખલ કરો. ગાંઠ બંધાતી વખતે જુદી જુદી જગ્યાએ છોડનું કદ અને ભેજ જુઓ.","તોડણી પછી ઈજાવાળી અને સડી ગયેલી ગાંઠો અલગ કરો. સુકવણી બાદ ગરદન અને બહારના પડની સ્થિતિ જોઈને સંગ્રહ કરો. નાની ડુંગળીની યોજના અલગ છે."],"34":["મૂળામાં તોડણીની તૈયારી","તમારી જાતના પેકેટ પર આપેલો સમય અને વાવણીની તારીખ નોંધો. જુદા પટ્ટામાંથી નમૂના કાઢીને મૂળની લંબાઈ, જાડાઈ અને અંદરની કઠણતા જુઓ.","ચિત્રનો 40–45 દિવસનો ગાળો અંદાજ છે. મૂળ બજાર માટે તૈયાર હોય તો માત્ર ચાર્ટમાં બાકી રહેલા હપ્તા પૂરા કરવા તોડણી અટકાવશો નહીં."],"93":["સ્ટ્રોબેરીના બેડની તપાસ","એક પટ્ટામાં પાણી ભરાય છે કે ઝડપથી સુકાઈ જાય છે તે તપાસો. ફૂલ, લીલાં ફળ અને તોડણીલાયક ફળ એક જ સમયે હોઈ શકે છે.","ચિત્રમાં પ્રતિ એકરનો દર છે અને જમીનની પદ્ધતિના સ્ત્રોતમાં છોડ દીઠ સંદર્ભ છે. કોકોપીટમાં આ બંનેમાંથી કોઈ દર સીધો વાપરશો નહીં."],"999":["સંતરામાં ફળનું કદ કેવી રીતે માપવું?","ઝાડની ઉંમર અને બહાર લખો. બગીચાના જુદા ભાગોમાંથી ઝાડ પસંદ કરીને થોડાં ફળ પર નિશાની કરો. દર અઠવાડિયે એ જ ફળની પહોળાઈ માપો અને ખરેલાં ફળ નોંધો.","ફળ નાનું હોય તો એક ઝાડ પરનો ભાર, પાનની સ્થિતિ અને પાણીનો પ્રવાહ પણ સરખાવો. વાર્ષિક પોષણની માત્રા એક મહિને પૂરી કરવાની નથી."]}[id===104?2:id??999]
+ $('fgRead').innerHTML=guide?'<details><summary>'+guide[0]+'</summary><p>'+guide[1]+'</p><p>'+guide[2]+'</p></details>':''
  $('ngToday').textContent=Number.isNaN(age)?'તારીખ પસંદ કરશો તો આજનો તબક્કો દેખાશે.':age<0?'શરૂ થવામાં '+(-age)+' દિવસ બાકી':'આજે દિવસ '+age
- $('ngList').innerHTML=labels.split('|').map((label,i)=>{
+ if(!labels){
+ const upcoming=crops[id].events.split(' ').flatMap(x=>x.split(':')[0].split(',')).filter(x=>/^\d+(-\d+)?$/.test(x)&&Number(x.split('-').at(-1))>=age).sort((a,b)=>parseInt(a)-parseInt(b))[0]
+ $('ngToday').textContent=Number.isFinite(age)?(age>=0?'આજે દિવસ '+age:'શરૂ થવામાં '+(-age)+' દિવસ બાકી')+(upcoming?' • સમયપત્રક તપાસો • દિવસ '+upcoming+' ('+dt(Math.max(age,parseInt(upcoming)))+')':' • નીચેના તબક્કા તપાસો.'):'નીચે પાક પ્રમાણે ખાતરના હપ્તા જુઓ.'
+ }
+ $('ngList').innerHTML=!labels?'':labels.split('|').map((label,i)=>{
  const a=i?limits[i-1]+1:0,b=limits[i],here=age>=a&&(!b||age<=b)
  if(here)$('ngToday').textContent+=' • '+label
  return '<div class="ngRow '+(here?'here':'')+'"><b>દિવસ '+a+(b?'–'+b:'+')+'</b><div>'+label+(Number.isFinite(base)?'<small>'+dt(a)+(b?' – '+dt(b):' પછી')+'</small>':'')+'</div></div>'
  }).join('')
- $('ngLinks').innerHTML=id?'<a href="#feed-'+id+'">ખાતર અને માત્રા →</a>　<a href="#protect-'+id+'">રોગ અને જીવાત →</a>'+(id===2?'　<a href="#winter-khira">શિયાળુ નેટહાઉસ →</a>':''):''
+ $('ngLinks').innerHTML=id!==null?'<a href="#feed-'+id+'">ખાતર અને માત્રા →</a>　<a href="#protect-'+id+'">રોગ અને જીવાત →</a>'+(id===2?'　<a href="#winter-khira">શિયાળુ નેટહાઉસ →</a>':''):''
 }
 function calc(){
  const idx=$('ngUnit').selectedIndex,ha=.40468564224,ac=num('ngArea')*[1,num('ngGun')/40,1/ha,1/40][idx]
@@ -869,18 +967,23 @@ function calc(){
  const w=num('ngWater'),n=num('ngN'),p=num('ngPlants'),mins=60*w/(num('ngFlow')*n)
  $('ngTime').textContent=Number.isFinite(mins)&&Number.isSafeInteger(n)?fmt(mins,2)+' મિનિટ'+(!$('ngPlants').value?'':Number.isSafeInteger(p)?' • કુલ '+fmt(w*p)+' લિટર':' • છોડની પૂર્ણ સંખ્યા આપો'):'પાણી, પ્રવાહ અને ડ્રિપરની પૂર્ણ સંખ્યા ભરો.'
  const id=current[0],ref=data[id],box=$('ngData'),kg=x=>fmt(x*ha*ac,3)+' કિગ્રા'
- if(!ref){box.textContent=id?'પાકની માત્રા માટે ઉપરની ખાતર અને માત્રા લિંક ખોલો. ત્યાં વિસ્તાર અલગથી ભરો.':'સંતરા માટે ઝાડ દીઠ સ્થાનિક ભલામણ તપાસો.';return}
+ farm(ac)
+ if(id===20){
+ const was=box.querySelector('details')?.open
+ box.innerHTML=ac?'<details '+(was?'open':'')+'><summary>શક્કરટેટી • ઉત્તર ગુજરાત ઝોન IV • વૈકલ્પિક ડ્રિપ પદ્ધતિ</summary><p>આ યોજના નીચેના કેલેન્ડરમાં ઉમેરશો નહીં. 90–30 × 60 સેમી જોડિયા હાર, 25 માઇક્રોન મલ્ચ, લેટરલ 120 સેમી, ડ્રિપર 40 સેમી, 4 લિટર/કલાક, દબાણ 1.2 કિગ્રા/સેમી² અને 0.8 PEF માટેનો સંદર્ભ છે.</p><p>તમારા વિસ્તાર માટે પોષક તત્ત્વો • પાયામાં N '+kg(20)+', K₂O '+kg(10)+'. મૂળ કોષ્ટકના ગુજરાતી અને અંગ્રેજી ભાગમાં પાયાના ફોસ્ફરસના આંકડા જુદા છે. તેનો દર સ્થાનિક કચેરીથી ચકાસો. વાવણીથી દર 15 દિવસના અંતરે ચાર હપ્તા (15, 30, 45, 60). દરેક વખતે N '+kg(20)+' અને K₂O '+kg(10)+'. આ યુરિયા અને પોટાશની થેલીનું વજન નથી.</p><p>એક દિવસ છોડીને પિયત • દિવસ 1–10 માટે 60 મિનિટ, 11–40 માટે 75, 41–70 માટે 90 અને તોડણીમાં 45 મિનિટ. આપેલી ગોઠવણ અને વિસ્તાર બહાર આ સમય સીધો ન અપનાવો.</p><a target="_blank" rel="noopener" href="https://new.jau.in/storage/document/dynamic_document/21st_agresco_proceeding_20251226_776.pdf#page=225">ગુજરાત કૃષિ યુનિવર્સિટીઓ • 21.5.1.21 ↗</a></details>':'વિસ્તાર તપાસો.'
+ return}
+ if(!ref){box.textContent=id!==null?'નીચે પાકવાર ખાતરનો હિસાબ જુઓ. છોડ કે ખાડા દીઠ દર હોય તો તેમની સંખ્યા ભરો.':'સંતરા માટે ઝાડ દીઠ સ્થાનિક ભલામણ તપાસો.';return}
  const [page,base,table]=ref,expanded=box.querySelector('details')?.open
- const names=id===19?['સ્થાપના (10 દિવસ)','વેલ (30 દિવસ)','ફૂલથી પ્રથમ તોડણી (30 દિવસ)','તોડણી (45 દિવસ)']:['સ્થાપના','કળીથી ફૂલ','ફૂલથી ફળ બેસવા સુધી','તોડણી']
- box.innerHTML=!Number.isFinite(ac)?'વિસ્તાર અને સ્થાનિક માપ તપાસો.':'<details '+(expanded?'open':'')+'><summary>TNAU સંદર્ભ • '+current[1]+' • '+fmt(ac)+' એકર</summary><p>તમિલનાડુની '+(base?'સંકર પાકની':'115 દિવસના પાકની')+' અલગ પદ્ધતિ છે. ઉપરના દિવસો સાથે જોડશો નહીં. <b>હાલના કેલેન્ડરમાં આ માત્રા ઉમેરશો નહીં.</b> સ્થાનિક કૃષિ નિષ્ણાત પાસે જમીન અને પાણી પ્રમાણે ચકાસાવો.</p><p>'+(base?'પાયામાં સુપર ફોસ્ફેટ '+kg(base):'ડ્રિપનો ભાગ ફોસ્ફરસની જરૂરિયાતના 25% માટે છે. પાયાનું ખાતર આ ગણતરીમાં સામેલ નથી.')+'</p><b>દરેક તબક્કાનું કુલ ખાતર • એક જ વારમાં કે દર અઠવાડિયે આટલું આપવાનું નથી.</b>'+table.map(([g,x,y,z],i)=>'<div class="ngRow"><b>'+names[i]+'</b><div>'+(g===19?'19:19:19':'12:61:0')+' • '+kg(x)+'<br>13:0:45 • '+kg(y)+'<br>યુરિયા • '+kg(z)+'</div></div>').join('')+'<a target="_blank" rel="noopener" href="https://agritech.tnau.ac.in/horticulture/pdf/ferti_schedule.pdf#page='+page+'">મૂળ કોષ્ટક • પાનું '+page+' ↗</a></details>'
+ const names=id===0||id===7?['સ્થાપના (10 દિવસ)','વૃદ્ધિ (30 દિવસ)','ફૂલથી પ્રથમ તોડણી (30 દિવસ)','તોડણી ('+(id===7?95:80)+' દિવસ)']:id===19?['સ્થાપના (10 દિવસ)','વેલ (30 દિવસ)','ફૂલથી પ્રથમ તોડણી (30 દિવસ)','તોડણી (45 દિવસ)']:['સ્થાપના','કળીથી ફૂલ','ફૂલથી ફળ બેસવા સુધી','તોડણી']
+ box.innerHTML=!Number.isFinite(ac)?'વિસ્તાર અને સ્થાનિક માપ તપાસો.':'<details '+(expanded?'open':'')+'><summary>TNAU સંદર્ભ • '+current[1]+' • '+fmt(ac)+' એકર</summary><p>તમિલનાડુની '+(base?'સંકર પાકની':'115 દિવસના પાકની')+' અલગ પદ્ધતિ છે. ઉપરના દિવસો સાથે જોડશો નહીં. <b>હાલના કેલેન્ડરમાં આ માત્રા ઉમેરશો નહીં.</b> સ્થાનિક કૃષિ નિષ્ણાત પાસે જમીન અને પાણી પ્રમાણે ચકાસાવો.</p><p>'+(base?'પાયામાં સુપર ફોસ્ફેટ '+kg(base):'પાયામાં સુપર ફોસ્ફેટ '+kg(469)+' • ફોસ્ફરસનો બાકી 25% ભાગ ડ્રિપમાં.')+'</p><b>દરેક તબક્કાનું કુલ ખાતર • એક જ વારમાં કે દર અઠવાડિયે આટલું આપવાનું નથી.</b>'+table.map(([g,x,y,z],i)=>'<div class="ngRow"><b>'+names[i]+'</b><div>'+(g===19?'19:19:19':'12:61:0')+' • '+kg(x)+'<br>13:0:45 • '+kg(y)+'<br>યુરિયા • '+kg(z)+'</div></div>').join('')+'<a target="_blank" rel="noopener" href="'+(page?'https://agritech.tnau.ac.in/horticulture/pdf/ferti_schedule.pdf#page='+page:'https://agritech.tnau.ac.in/horticulture/horti_vegetables_capsicum_Drip.html')+'">મૂળ કોષ્ટક '+(page?'• પાનું '+page:'')+' ↗</a></details>'
 }
-start.oninput=stages
-$('nutrition').oninput=e=>{if(e.target!==sel&&e.target!==start)calc()}
+start.oninput=()=>{stages();calc()}
+$('nutrition').oninput=e=>{if(!['ngCrop','ngStart','fgFind'].includes(e.target.id)&&!$('melonGuide').contains(e.target))calc()}
 return {open(key){
  const next=profiles.find(x=>(x[0]??999)===Number(key))||profiles[0]
- if(next!==current){for(const k of ['ngStart','ngRate','ngWater','ngKg','ngPlants'])$(k).value=''
+ if(next!==current){for(const k of ['ngStart','ngRate','ngWater','ngKg','ngPlants','fgCount','fgNeed','fgPct'])$(k).value=''
  $('ngData').innerHTML=''}
- current=next;sel.value=String(current[0]??999);stages();calc()
+ current=next;$('fgFind').value='';menu();sel.value=String(current[0]??999);stages();calc()
 }}
 })()
 
